@@ -1,0 +1,19 @@
+<iscomment>
+    This template displays a Component with an Image and Image-with-Link in widts of 60% and 40%
+</iscomment>
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceLayouts/component1r2c6040.css');
+</isscript>
+
+<div class="my-5 container">
+    <div class="component-container px-5">
+        <div class="row justify-content-around">
+            <isprint value="${pdict.regions.image.setClassName(" col-lg-7 col-12 row p-0").render()}"
+                encoding="off" />
+            <isprint value="${pdict.regions.imagewithlink.setClassName(" col-lg-5 col-12 row p-0").render()}"
+                encoding="off" />
+        </div>
+    </div>
+</div>

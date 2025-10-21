@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+
+    <!-- phone is mandatory for addresses -->
+    <field formid="phone" label="label.input.phonenumber" description="address.phone.example" type="string" mandatory="true"
+           binding="phone" min-length="10" max-length="20"
+           missing-error="address.phone.missing"
+           range-error="error.message.between10and20"
+           parse-error="error.message.parse.phone"
+           validation="${require('*/cartridge/scripts/forms/formValidation').validatePhone(formfield)}"/>
+    <!-- fields for email -->
+    <field formid="email" label="label.input.email.profile" type="string" mandatory="false"
+           missing-error="error.message.required" range-error="error.message.50orless" />
+
+</form>

@@ -1,0 +1,242 @@
+{
+    "step-types": {
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.CommitAvalaraTransactions",
+                "description": "Commit Avalara Transactions",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "@supports-parallel-execution": "false",
+                "module": "bm_providio/cartridge/scripts/jobsteps/CommitAvalaraTransactions.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "chunk-size": 1000,
+                "transactional": "false",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "Hours",
+                            "description": "X Hours",
+                            "@type": "double",
+                            "@required": false,
+                            "@trim": true,
+                            "default-value": "1"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.CreateProductOptions",
+                "description": "Create a catalog data with product options",
+                "@supports-site-context": "false",
+                "@supports-organization-context": "true",
+                "@supports-parallel-execution": "false",
+                "module": "bm_providio/cartridge/scripts/jobsteps/CreateProductOptions.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "chunk-size": 1000,
+                "transactional": "false",
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.updateProductAttributes",
+                "description": "It updates preorder flag & isnew attributes of a product based on the products street date.",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "@supports-parallel-execution": "false",
+                "module": "bm_providio/cartridge/scripts/jobsteps/UpdateProductAttribute.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "after-chunk-function": "afterChunk",
+                "write-function": "write",
+                "after-step-function": "afterStep",
+                "chunk-size": 1000,
+                "transactional": "true",
+                "status-codes": {
+                    "status": [{
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ],
+        "script-module-step": [
+			{
+				"@type-id": "custom.scorchers.generateImportFiles",
+				"@supports-parallel-execution": "false",
+				"@supports-site-context": "true",
+				"@supports-organization-context": "false",
+				"description": "Generates catalog import files to replace scorcher deals.",
+				"module": "bm_providio/cartridge/scripts/jobsteps/scorcherDeals.js",
+				"function": "generateCatalogImportXmls",
+				"transactional": "true",
+				"parameters": {
+					"parameter": [
+						{
+							"@name": "storefrontCatalogID",
+							"description": "Storefront catalog ID",
+							"@type": "string",
+							"@required": "true"
+						},
+						{
+							"@name": "masterCatalogID",
+							"description": "Master catalog ID",
+							"@type": "string",
+							"@required": "true"
+						},
+						{
+							"@name": "categoryID",
+							"description": "Scorcher Category ID",
+							"@type": "string",
+							"@required": "true"
+						},
+						{
+							"@name": "directory",
+							"description": "Scorcher Files Directory",
+							"@type": "string",
+							"@required": "false",
+							"@trim": "true",
+							"default-value": "/src/scorchers"
+						},
+						{
+							"@name": "csvFileName",
+							"description": "CSV File Name",
+							"@type": "string",
+							"@required": "true",
+							"@trim": "true",
+							"default-value": "scorchers.csv"
+						},
+						{
+							"@name": "csvHeaderRows",
+							"description": "CSV header rows (ignored)",
+							"@type": "long",
+							"@required": "true",
+							"default-value": "1"
+						},
+						{
+							"@name": "csvSkuColumn",
+							"description": "CSV SKU Column #",
+							"@type": "long",
+							"@required": "true",
+							"default-value": "1"
+						},
+						{
+							"@name": "csvScorcherPriceColumn",
+							"description": "CSV Scorcher Price Column #",
+							"@type": "long",
+							"@required": "true",
+							"default-value": "6"
+						},
+						{
+							"@name": "categoryUnassignmentFileName",
+							"description": "Category Unassignment File Name",
+							"@type": "string",
+							"@required": "true",
+							"default-value": "Scorcher_Category_UnAssignments.xml"
+						},
+						{
+							"@name": "categoryAssignmentFileName",
+							"description": "Category Assignment File Name",
+							"@type": "string",
+							"@required": "true",
+							"default-value": "Scorcher_Category_Assignments.xml"
+						},
+						{
+							"@name": "priceUnAssignmentFileName",
+							"description": "Price Un Assignment File Name (optional)",
+							"@type": "string",
+							"@required": "false",
+							"default-value": "Scorcher_Price_UnAssignments.xml"
+						},
+						{
+							"@name": "priceAssignmentFileName",
+							"description": "Price Assignment File Name",
+							"@type": "string",
+							"@required": "true",
+							"default-value": "Scorcher_Price_Assignments.xml"
+						}
+					]
+				},
+				"status-codes": {
+					"status": [
+						{
+							"@code": "OK",
+							"description": "Completed without errors."
+						},
+						{
+							"@code": "WARN",
+							"description": "Completed with warnings."
+						},
+						{
+							"@code": "ERROR",
+							"description": "Error occurred."
+						}
+					]
+				}
+			},
+
+			{
+				"@type-id": "custom.scorchers.cleanCustomCache",
+				"@supports-parallel-execution": "false",
+				"@supports-site-context": "true",
+				"@supports-organization-context": "false",
+				"description": "Clean scorchers custom cache.",
+				"module": "bm_providio/cartridge/scripts/jobsteps/scorcherDeals.js",
+				"function": "cleanScorcherCustomCache",
+				"transactional": "true",
+				"status-codes": {
+					"status": [
+						{
+							"@code": "OK",
+							"description": "Completed without errors."
+						},
+						{
+							"@code": "ERROR",
+							"description": "Error occurred."
+						}
+					]
+				}
+			}
+		]
+    }
+}

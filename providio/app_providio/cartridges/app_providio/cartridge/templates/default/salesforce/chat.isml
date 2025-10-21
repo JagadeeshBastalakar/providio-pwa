@@ -1,0 +1,111 @@
+<isset name="sfPref" value="${pdict.saleforceChatPreference}" scope="page" />
+
+<script type='text/javascript' src='https://service.force.com/embeddedservice/5.0/esw.min.js'></script>
+
+<script type='text/javascript'>
+    var initESW = function(gslbBaseURL) {
+        embedded_svc.settings.displayHelpButton = true; //Or false
+        embedded_svc.settings.language = 'en'; //For example, enter 'en' or 'en-US'
+
+        embedded_svc.settings.prepopulatedPrechatFields = {
+            FirstName: "${pdict.salesforceChatData && pdict.salesforceChatData.firstName || ''}",
+            LastName: "${pdict.salesforceChatData && pdict.salesforceChatData.lastName || ''}",
+            Email: "${pdict.salesforceChatData && pdict.salesforceChatData.email || ''}",
+            Phone: "${pdict.salesforceChatData && pdict.salesforceChatData.phone || ''}"
+        }; //Sets the auto-population of pre-chat form fields
+
+        embedded_svc.settings.enabledFeatures = ['LiveAgent'];
+        embedded_svc.settings.entryFeature = 'LiveAgent';
+
+        embedded_svc.settings.extraPrechatInfo = [{
+            "entityFieldMaps": [{
+                "doCreate":false,
+                "doFind":false,
+                "fieldName":"LastName",
+                "isExactMatch":false,
+                "label":"Last Name"
+            }, {
+                "doCreate":false,
+                "doFind":false,
+                "fieldName":"FirstName",
+                "isExactMatch":true,
+                "label":"First Name"
+            }, {
+                "doCreate":false,
+                "doFind":true,
+                "fieldName":"Email",
+                "isExactMatch":true,
+                "label":"Email"
+            }],
+            "entityName":"Contact" ,
+            "saveToTranscript": "ContactId"
+        }, {
+            "entityFieldMaps": [{
+                "doCreate":true,
+                "doFind": false,
+                "fieldName": "LastName",
+                "isExactMatch":false,
+                "label": "Last Name"
+            },{
+                "doCreate": true,
+                "doFind": false,
+                "fieldName": "FirstName",
+                "isExactMatch": false,
+                "label": "First Name"
+            },{
+                "doCreate": true,
+                "doFind": true,
+                "fieldName": "PersonEmail",
+                "isExactMatch": true,
+                "label": "Email"
+            },
+            {
+                "doCreate": true,
+                "doFind": false,
+                "fieldName": "Phone",
+                "isExactMatch": false,
+                "label": "Phone"
+            },
+            {
+                "doCreate": true,
+                "doFind": false,
+                "fieldName": "EmailAddress__c",
+                "isExactMatch": false,
+                "label": "Email"
+            }
+            ],
+
+            "entityName": "Account",
+            "saveToTranscript": "AccountId",
+            "linkToEntityName": "Case",
+            "linkToEntityField": "AccountId"
+        }];
+
+        embedded_svc.init(
+            '${sfPref.salesforceChatInstanceUrl}', // CONFIG: SF instance url
+            '${sfPref.salesforceChatPublicUrl}', // CONFIG: SF public site
+            gslbBaseURL,
+            '${sfPref.salesforceChatOrgId}', // CONFIG: SF OrgId
+            '${sfPref.salesforceChatDeveloperName}', // CONFIG: SF Omni channel Presence Configurations DeveloperName
+            {
+                baseLiveAgentContentURL: '${sfPref.salesforceChatDeploymentUrl}', // CONFIG: SF Chat Deployments url
+                deploymentId: '${sfPref.salesforceChatDeploymentId}', // CONFIG
+                buttonId: '${sfPref.salesforceChatButtonId}', // CONFIG
+                baseLiveAgentURL: '${sfPref.salesforceChatApiEndPoint}', // CONFIG: SF Chat API Endpoint
+                eswLiveAgentDevName: '${sfPref.salesforceChatDeveloperName}', // CONFIG: Duplicate SF Omni channel Presence Configurations DeveloperName
+                isOfflineSupportEnabled: ${sfPref.salesforceChatOfflineSupportEnabled}  // CONFIG:  Needs config var
+            }
+        );
+    };
+
+    if (!window.embedded_svc) {
+        var s = document.createElement('script');
+        s.setAttribute('src', '${sfPref.salesforceChatScriptSRC}'); // CONFIG: EWS script(.js file)
+        s.onload = function() {
+            initESW(null);
+        };
+        document.body.appendChild(s);
+    } else {
+        initESW('https://service.force.com');
+    }
+</script>

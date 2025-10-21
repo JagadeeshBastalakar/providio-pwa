@@ -1,0 +1,31 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceLayouts/percentageOffers.css');
+</isscript>
+<div class="container percentage-offers mt-4 mb-3">
+    <isscript>
+        var percentageTiles = pdict.regions.percentageTiles;
+        percentageTiles.setComponentClassName("col-lg-2 col-sm-6 col-6");
+    </isscript>
+
+    <div class="headings text-center py-4">
+        <isif condition="${pdict.textHeadline}">
+            <h2 class="text-uppercase font-weight-bold">${pdict.textHeadline}</h3>
+        </isif>
+        <isif condition="${pdict.description}">
+            <div class="description mb-2 font-weight-bold">${pdict.description}</div>
+        </isif>
+        <isif condition="${pdict.couponCode}">
+            <div class="coupon mb-2">${Resource.msg('experiance.text.usecoupon', 'common', null)} <strong> ${pdict.couponCode}</strong></div>
+        </isif>
+        <isif condition="${pdict.exclusionNote}">
+            <div class="exclusion-note mb-2"> ${pdict.exclusionNote}</div>
+        </isif>
+    </div>
+
+    <a class="region-link" href="${pdict.categoryLink}">
+        <div class="tiles-wrapper">
+            <isprint value="${pdict.regions.percentageTiles.setClassName("row d-flex justify-content-center").render()}" encoding="off"/>
+        </div>
+    </a>
+</div>

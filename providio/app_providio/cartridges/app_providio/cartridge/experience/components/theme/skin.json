@@ -1,0 +1,393 @@
+{
+    "name": "Skin (Main theme)",
+    "description": "Editable style overload of the theme",
+    "group": "theming",
+    "attribute_definition_groups": [
+        {
+            "id": "colors",
+            "name": "Colors to be used",
+            "description": "Change #ffffff initial loaded value to #FFFFFF to avoid null",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor1",
+                    "name": "Page Background Color",
+                    "description": "Used in body, .card, .card-header, .hero",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "backgroundColor2",
+                    "name": "Secondary Background Color",
+                    "description": "Used in footer, accordion, PD comps searchBrand, carouselSlider textOverlay, and Blog",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "mainTextColor1",
+                    "name": "Primary text color",
+                    "description": "Default Text color appears on any page",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "btnTextColor",
+                    "name": "Button Text Color",
+                    "description": "Solid button text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "btnBackgroundColor",
+                    "name": "Button Background Color",
+                    "description": "Solid button background color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "btnBackgroundHover",
+                    "name": "Button Background Hover",
+                    "description": "Solid button on hover color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "btnBorderColor",
+                    "name": "Button Border Color",
+                    "description": "Solid button border color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "header",
+            "name": "Header",
+            "description": "Styles for the header",
+            "attribute_definitions": [
+                {
+                    "id": "headerBgColor",
+                    "name": "Header Background Color",
+                    "description": "Background color for the header",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "headerTextColor",
+                    "name": "Header Text Color",
+                    "description": "Text color for the header",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "bannerTextColor1",
+                    "name": "Promo Banner Text Color",
+                    "description": "Preheader Banner text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "menuColor1",
+                    "name": "Menu Link Color",
+                    "description": "Meganav text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "menuColor1Invert",
+                    "name": "Menu Color Invert",
+                    "description": "Inverted Meganav text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "menuColor2",
+                    "name": "Secondary Menu Link Color",
+                    "description": "Meganav Group heading color (subcategory Heading)",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "primaryColor2",
+                    "name": "Search suggestion text color",
+                    "description": "Search suggest box text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "selectboxBackgroundColor1",
+                    "name": "Meganav Dropdown Color",
+                    "description": "Meganav Dropdown background and .custom-select",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "selectboxTextColor1",
+                    "name": "Meganav Text Color",
+                    "description": "Meganav Text color, overridden to black from code",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "bannerBackgroundColor1",
+                    "name": "Meganav Background",
+                    "description": "Applies to Header Meganav Background and Minified header (if not transparent header)",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "body",
+            "name": "Body",
+            "description": "Styles for the body",
+            "attribute_definitions": [
+                {
+                    "id": "bodyBgColor",
+                    "name": "Body Background Color",
+                    "description": "Background color for the body",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "bodyTextColor",
+                    "name": "Body Text Color",
+                    "description": "Text color for the body",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "promotionalTextColor",
+                    "name": "Promotional Text Color",
+                    "description": "Promo text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "primaryColor1",
+                    "name": "Primary Link Color ",
+                    "description": "ProductName, Minicart qty, Outline Button, ProductTile Outline etc",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "linkColor1",
+                    "name": " Secondary Link Color",
+                    "description": "Back to cart, store-details, etc.",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "linkColorInverse",
+                    "name": "Link Color Invert",
+                    "description": "Invert link color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "headingColor1",
+                    "name": "Page-title background color",
+                    "description": "Page-title background color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "headingColor1Invert",
+                    "name": "Heading Color Invert",
+                    "description": "Page-title text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "priceColor1",
+                    "name": "Price Color",
+                    "description": "Price color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "inputBorderColor",
+                    "name": "Input Field Border Color",
+                    "description": "Input border color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "inputTextColor",
+                    "name": "Input Field Text Color",
+                    "description": "Input field text color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "reviewStarsColor",
+                    "name": "Review Stars Color",
+                    "description": "Power review Rating star color",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "footer",
+            "name": "Footer",
+            "description": "Styles for the footer",
+            "attribute_definitions": [
+                {
+                    "id": "footerBgColor",
+                    "name": "Footer Background Color",
+                    "description": "Background color for the footer",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "footerTextColor",
+                    "name": "Footer Text Color",
+                    "description": "Text color for the footer",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                },
+                {
+                    "id": "mainTextColor2",
+                    "name": "Secondary Text Color",
+                    "description": "Used in Footer links color, minicart, btn-outline",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                        "type": "themer.colorpicker"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "fonts",
+            "name": "Fonts to be used",
+            "description": "Fonts to be used on the page",
+            "attribute_definitions": [
+                {
+                    "id": "headerfont",
+                    "name": "Header Font",
+                    "description": "The Header Font",
+                    "type": "enum",
+                    "values": [
+                        "Dosis",
+                        "Roboto",
+                        "Nunito Sans",
+                        "Source Sans Pro",
+                        "Comic Sans MS"
+                    ],
+                    "default_value": "Source Sans Pro",
+                    "required": true
+                },
+                {
+                    "id": "bodyfont",
+                    "name": "Body Font",
+                    "description": "The Main Font",
+                    "type": "enum",
+                    "values": [
+                        "Dosis",
+                        "Roboto",
+                        "Nunito Sans",
+                        "Source Sans Pro",
+                        "Comic Sans MS"
+                    ],
+                    "default_value": "Source Sans Pro",
+                    "required": true
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

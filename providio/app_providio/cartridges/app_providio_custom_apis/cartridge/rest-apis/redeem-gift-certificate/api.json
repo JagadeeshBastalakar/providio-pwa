@@ -1,0 +1,9 @@
+{
+    "endpoints": [
+        {
+            "endpoint": "redeemGiftCertificate",
+            "schema": "schema.yaml",
+            "implementation": "script"
+        }
+    ]
+}

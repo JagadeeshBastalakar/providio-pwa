@@ -1,0 +1,24 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets');
+    assets.addJs('/js/razorpay.js');
+    assets.addCss('/css/razor/razorStyle.css');
+</isscript>
+
+<div class="razorpayContainer">
+    <div class="razorpayImageContainer">
+        <input type="radio" name="payment" checked>
+        <img class="razorPayImg" alt="razor-pay-img"
+            src="${URLUtils.staticURL('/images/razorpay_logo.png')}" />
+        <div class="razorpayPaymentText">${Resource.msg('label.payment.paymentTypes','payment',null)}</div>
+    </div>
+
+    <div class="razorpayRedirectText" >
+        ${Resource.msg('label.payment.razorpayRedirect','payment',null)}
+    </div>
+
+    <button class="rzp-pay-button" data-url="${URLUtils.https('Razorpay-CreateOrder')}">
+        ${Resource.msg('label.payment.proceedPayment','payment',null)}
+    </button>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</div>

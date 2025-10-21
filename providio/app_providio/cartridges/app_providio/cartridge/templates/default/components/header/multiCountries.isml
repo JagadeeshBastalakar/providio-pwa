@@ -1,0 +1,4 @@
+<script type="text/javascript">
+    window.Countries=<isprint value="${pdict.countryData}" encoding="off" />
+    window.CountriesCodes=<isprint value="${pdict.countryCodeData}" encoding="off" />
+</script>

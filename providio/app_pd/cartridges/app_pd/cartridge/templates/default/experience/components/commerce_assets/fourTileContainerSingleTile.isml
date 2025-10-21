@@ -1,0 +1,21 @@
+<div class="category-tiles">
+    <isif condition="${pdict.titleBadge != null}">
+        <div class="category-tile-badge">
+            ${pdict.titleBadge}
+        </div>
+    </isif>
+    <img class="img-responsive" src="${pdict.categoryImage.src.desktop}" alt="${pdict.imageAltTag}"/>
+    <div class="category-footer">
+        <isif condition="${pdict.categoryTitle}">
+            <h3 class="category-title">${pdict.categoryTitle}</h3>
+        </isif>
+        <isif condition="${pdict.categoryDescription}">
+            <p class="category-description">${pdict.categoryDescription}</p>
+        </isif>
+        <isif condition="${pdict.categoryCTALink != null && pdict.categoryCTAText != null}">
+            <div class="category-action">
+                <a class="priamry-link" href="${pdict.categoryCTALink}">${pdict.categoryCTAText}</a>
+            </div>
+        </isif>
+    </div>
+</div>

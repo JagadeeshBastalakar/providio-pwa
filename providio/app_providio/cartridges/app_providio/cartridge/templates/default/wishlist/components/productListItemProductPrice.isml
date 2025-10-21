@@ -1,0 +1,10 @@
+<!---item unit price --->
+<div class="col-3">
+    <p class="line-item-price-info">${Resource.msg('label.each.item.price', 'cart', null)}</p>
+    <isset name="price" value="${item.priceObj}" scope="page" />
+    <isinclude template="/product/components/pricing/main" />
+</div>
+<!--- quantity --->
+<div class="col-4 line-item-quantity">
+    <isinclude template="wishlist/components/productCardQuantitySelector" />
+</div>

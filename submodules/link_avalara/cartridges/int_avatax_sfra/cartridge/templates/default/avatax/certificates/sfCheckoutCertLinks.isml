@@ -1,0 +1,104 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Resource.msg('title.page', 'avcertificates', null)}</title>
+    <isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+    <isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+    <link rel="stylesheet"
+        href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/buttons.datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/avstorefrontcustomerdetail.css')}" />
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+
+</head>
+
+<isif condition="${!!pdict.errormsg}">
+    <!-- or any other useful error condition -->
+    <div class="card">
+        <div class="card-footer card-footer-border text-center">
+            <p>
+                <isprint value="${pdict.errormsg}" />
+                <br />
+            </p>
+        </div>
+    </div>
+<iselse/>
+    <div class="card">
+        <div class="card-footer card-footer-border text-center">
+            <div id="checkoutgencard" data-tkn="${pdict.token}" data-envtype="${pdict.envtype}" data-customercode="${pdict.customerCode}">
+                <isif condition="${!pdict.customerCode}">
+                    <iscomment> guest user </iscomment>
+                    <p class="col text-center">${Resource.msg('label.guestuser', 'avcertificates', null)}</p>
+                <iselse/>
+                        <p><a data-toggle="modal" data-target="#exampleModalCenter" href="#"
+                        aria-label="Add a new Sales Tax Certificate" title="${Resource.msg('tooltip.addexemptionbtn', 'avcertificates', null)}">
+                        ${Resource.msg('label.addnewsalestaxcert', 'avcertificates', null)}</a></p>
+
+                        <p> <a href="${URLUtils.url('Account-Show')}" class="profile-back-to-account-link"
+                        aria-label="Manage existing Certificate" title="${Resource.msg('tooltip.viewexistingcert', 'avcertificates', null)}">
+                        ${Resource.msg('label.manageexistingcert', 'avcertificates', null)}</a></p>
+
+                        <iscomment> for modals show </iscomment>
+                        <div id="dummy-div" class="dummy-div"></div>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle">${Resource.msg('label.addcertificate', 'avcertificates', null)}</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-field">
+                <iscomment> Exposure Zone </iscomment>
+                <label for="exposureZone" class="input-element required">${Resource.msg('label.exposureZone', 'avcertificates', null)}:*</label>
+                <select required id="gencert-exposureZone"
+                    class="gencert-exposureZone input-element required editable-field" name="exposureZone"
+                    placeholder="e.g. Washington" title="${Resource.msg('tooltip.exposureZone', 'avcertificates', null)}" value="${pdict.exposureZones}">
+                    <option value="">- Select -</option>
+                    <isloop items="${pdict.exposureZones}" var="reason" status="loopstatus">
+                        <option <isprint
+                            value="${reason.toLowerCase() === pdict.exposureZones.toLowerCase() ? 'selected' : ''}"
+                            encoding="on" /> value="${reason}">
+                        ${reason}</option>
+                    </isloop>
+                </select>
+            </div>
+            <div class="new-certificate" >
+            </div>
+            <isif condition="${!!pdict.isExemptionEnabled}">
+                <div class="main-div" id="main-div">
+                    <div id="form_container"></div>
+                </div>
+            <iselse/> 
+                <div class="card-body">
+                    <p class="col text-center">${Resource.msg('label.exemptiondisabledbyadmin', 'avcertificates', null)}</p>
+                </div>
+            </isif> 
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">${Resource.msg('label.close', 'avcertificates', null)}</button>
+        </div>
+        </div>
+    </div>
+    </div>
+</isif>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"
+    integrity="sha512-hktawXAt9BdIaDoaO9DlLp6LYhbHMi5A36LcXQeHgVKUH6kJMOQsAtIw2kmQ9RERDpnSTlafajo6USh9JUXckw=="
+    crossorigin="anonymous"></script>
+<script src="${URLUtils.staticURL('/js/jquery-ui.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/notify.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.buttons.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/checkoutpggencert.js')}"></script>

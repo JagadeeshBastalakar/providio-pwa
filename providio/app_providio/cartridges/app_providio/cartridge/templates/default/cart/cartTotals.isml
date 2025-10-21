@@ -1,0 +1,71 @@
+<!--- Subtotal --->
+<div class="row leading-lines subtotal-item">
+    <div class="col-5 start-lines">
+        <p class="order-receipt-label"><span>${Resource.msg('label.order.subtotal','confirmation', null)}</span></p>
+    </div>
+    <div class="col-7 end-lines">
+        <p class="text-right"><span class="sub-total">${pdict.totals.subTotal}</span></p>
+    </div>
+</div>
+
+<!--- Product Discount --->
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('displayProductLevelDiscounts') && pdict.totals.productLevelDiscountTotal}">
+    <div class="row product-discount <isif condition="${pdict.totals.productLevelDiscountTotal.value === 0}">hide-product-discount</isif>">
+        <div class="col-6">
+            <p>${Resource.msg('label.product.discount', 'common', null)}</p>
+        </div>
+        <div class="col-6">
+            <p class="text-right product-discount-total"> - ${pdict.totals.productLevelDiscountTotal.formatted}</p>
+        </div>
+    </div>
+</isif>
+
+<!--- Shipping Cost --->
+<div class="row">
+    <div class="col-6">
+        <p>${Resource.msg('label.shipping.cost','cart',null)}</p>
+    </div>
+    <div class="col-6">
+        <p class="text-right shipping-cost">${pdict.totals.totalShippingCost}</p>
+    </div>
+</div>
+
+<!--- Shipping Discount --->
+<div class="row shipping-discount <isif condition="${pdict.totals.shippingLevelDiscountTotal.value === 0}">hide-shipping-discount</isif>">
+    <div class="col-6">
+        <p>${Resource.msg('label.shipping.discount', 'common', null)}</p>
+    </div>
+    <div class="col-6">
+        <p class="text-right shipping-discount-total">- ${pdict.totals.shippingLevelDiscountTotal.formatted}</p>
+    </div>
+</div>
+
+<!-- Sales Tax -->
+<div class="row">
+    <div class="col-6">
+        <p>${Resource.msg('label.sales.tax','cart',null)}</p>
+    </div>
+    <div class="col-6">
+        <p class="text-right tax-total">${pdict.totals.totalTax}</p>
+    </div>
+</div>
+
+<!--- Order Discount --->
+<div class="row order-discount <isif condition="${pdict.totals.orderLevelDiscountTotal.value === 0}">hide-order-discount</isif>">
+    <div class="col-6">
+        <p>${Resource.msg('label.order.discount', 'common', null)}</p>
+    </div>
+    <div class="col-6">
+        <p class="text-right order-discount-total"> - ${pdict.totals.orderLevelDiscountTotal.formatted}</p>
+    </div>
+</div>
+
+<!--- Grand Total --->
+<div class="row">
+    <div class="col-5">
+        <strong>${Resource.msg('label.estimatedtotal','cart',null)}</strong>
+    </div>
+    <div class="col-7">
+        <p class="text-right grand-total">${pdict.totals.grandTotal}</p>
+    </div>
+</div>

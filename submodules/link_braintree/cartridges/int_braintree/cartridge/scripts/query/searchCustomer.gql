@@ -1,0 +1,23 @@
+query SearchCustomer($input: CustomerSearchInput!) {
+  search {
+    customers(input: $input) {
+      edges {
+        node {
+          legacyId
+          defaultPaymentMethod {
+            details {
+              __typename
+            }
+          }
+          paymentMethods {
+                edges {
+                    node {
+                        ...paymentMethodFields
+                    }
+                }
+            }
+        }
+      }
+    }
+  }
+}

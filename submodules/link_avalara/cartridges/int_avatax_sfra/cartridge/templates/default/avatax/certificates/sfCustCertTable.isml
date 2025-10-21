@@ -1,0 +1,224 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Resource.msg('title.page', 'avcertificates', null)}</title>
+    <isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+    <isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+    <link rel="stylesheet"
+        href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/buttons.datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/avstorefrontcustomerdetail.css')}" />
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+</head>
+
+<isdecorate template="common/layout/page">
+<div class="container">
+    <!---Breadcrumbs--->
+    <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+
+<div class="card">
+    <div class="card-header clearfix">
+        <h2 class="pull-left profile-header">${Resource.msg('heading.page', 'avcertificates', null)}</h2>
+    </div>
+    <div class="card-body">
+    </div>
+
+    <iscontent type="text/html" charset="UTF-8" />
+
+    <div id="main-pane" class="main-pane" data-ajax="false" data-img="${URLUtils.staticURL('/icons/spinner.gif')}">
+        <!-- errors -->
+        <isif condition="${!!pdict.errormsg}">
+            <!-- or any other useful error condition -->
+            <table border="0" cellspacing="0" cellpadding="4" width="100%" class="error_box n s e w">
+                <tr valign="top">
+                    <td class="error_icon top e">
+                        <img src="${URLUtils.webRoot()}/images/error.gif" width="16" height="15" alt="" border="0" />
+                    </td>
+                    <td class="error top" width="100%">
+                        <p>
+                            Error:
+                            <isprint value="${pdict.errormsg}" />
+                            <br />
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        <iselse/>
+            <div class="card-body">
+                <div id="main-area" class="main-area">
+                    <isif condition="${!pdict.customerObject}">
+                        <p>${Resource.msg('text.customernotfound', 'avcertificates', null)}</p>
+                    <iselse/>
+                        <isif condition="${!pdict.customerDetails}">
+                            <div>
+                                <p class="note-msg">
+                                    ${pdict.message || 'No certificates data found for this customer.'}
+                                </p>
+                            </div>
+                        <iselse/>
+                            <p>
+
+                            <form id="view-cert-form" class="view-cert-form">
+                                <div class="div-with-title cert-details-div">
+                                    <p>
+                                        <isprint
+                                            value="${Resource.msg('instructions.sfcustomerdetails.one', 'avcertificates', null)}"
+                                            encoding="off" />
+                                    </p>
+                                    <p>
+                                        <isprint
+                                            value="${Resource.msg('instructions.sfcustomerdetails.two', 'avcertificates', null)}"
+                                            encoding="off" />
+                                    </p>
+                                    <p>
+                                        <isprint
+                                            value="${Resource.msg('instructions.sfcustomerdetails.three', 'avcertificates', null)}"
+                                            encoding="off" />
+                                    </p>
+                                    <p>
+                                        <isprint
+                                            value="${Resource.msg('instructions.sfcustomerdetails.four', 'avcertificates', null)}"
+                                            encoding="off" />
+                                    </p>
+                                    <p>
+                                        <isprint
+                                            value="${Resource.msg('instructions.sfcustomerdetails.five', 'avcertificates', null)}"
+                                            encoding="off" />
+                                    </p>
+                                    <div class="certificate-action-btns">
+                                            <!-- Modal -->
+                                        <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLongTitle">${Resource.msg('label.addcertificate', 'avcertificates', null)}</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <h3>
+                                                        <span class="div-title">${Resource.msg('label.selectexposurezone', 'avcertificates', null)}</span>
+                                                    </h3>
+                                                    <div class="form-field">
+                                                        <iscomment> Exposure Zone </iscomment>
+                                                        <label for="exposureZone" class="input-element required">${Resource.msg('label.exposureZone', 'avcertificates', null)}:*</label>
+                                                        <select required id="gencert-exposureZone"
+                                                            class="gencert-exposureZone input-element required editable-field" name="exposureZone"
+                                                            placeholder="e.g. Washington" title="${Resource.msg('tooltip.exposureZone', 'avcertificates', null)}" value="${pdict.exposureZone}">
+                                                            <option value="">- Select -</option>
+                                                            <isloop items="${pdict.exposureZones}" var="reason" status="loopstatus">
+                                                                <option <isprint
+                                                                    value="${reason.toLowerCase() === pdict.exposureZone.toLowerCase() ? 'selected' : ''}"
+                                                                    encoding="on" /> value="${reason}">
+                                                                ${reason}</option>
+                                                            </isloop>
+                                                        </select>
+                                                    </div>
+                                                    <iscomment> To display Gencert : DO NOT remove </iscomment>
+                                                    <div id="form_container" class="form_container"></div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-primary" data-dismiss="modal">${Resource.msg('label.close', 'avcertificates', null)}</button>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="dummy-div" class="dummy-div"></div>
+                                </div>
+                            </form>
+
+                                 <!-- Button trigger modal -->
+                                 <div>
+                                    <button id="add-exemption-zone-btn" type="button" class="btn btn-primary pull-right" data-toggle="modal" 
+                                    data-target="#exampleModalCenter" data-isexemptionenabled="${pdict.isExemptionEnabled}" data-tkn="${pdict.token}" 
+                                    data-envtype="${pdict.envtype}" title="${Resource.msg('tooltip.addexemptionbtn', 'avcertificates', null)}">
+                                    ${Resource.msg('label.button.addexemption', 'avcertificates', null)}
+                                    </button>
+                                </div>
+                            </p>
+
+                            <table class="table table-striped customer-details-table" id="customer-details-table" >
+                                <thead>
+                                    <tr>
+                                        <th scope="col"></th>
+                                        <th scope="col">${Resource.msg('label.column.exposurezone', 'avcertificates', null)}</th>
+                                        <th scope="col">${Resource.msg('label.column.signeddate', 'avcertificates', null)}</th>
+                                        <th scope="col">${Resource.msg('label.column.expirationdate', 'avcertificates', null)}</th>
+                                        <th scope="col">${Resource.msg('label.column.status', 'avcertificates', null)}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <isloop items="${pdict.customerDetails.value}" var="record" status="loopstatus">
+                                        <tr>
+                                            <td>
+                                                <iscomment>
+                                                    Placeholder td \\ DO NOT REMOVE
+                                                </iscomment>
+                                                <input type="hidden" id="certificate-id" name="certificate-id"
+                                                    value="${record.id}">
+                                            </td>
+                                            <td>
+                                                <span title="${record.exposureZone.description}">
+                                                    ${record.exposureZone.name || record.exposureZone.region} |
+                                                    ${record.exposureZone.country}
+                                                </span>
+                                            </td>
+                                            <td>${record.signedDate || '-'}</td>
+                                            <td>${record.expirationDate || '-'}</td>
+                                            <td>${record.status || '-'}</td>
+                                        </tr>
+                                    </isloop>
+                                </tbody>
+                            </table>
+
+                            <div id="module-title" class="certificate-action-btns" data-email="${pdict.customerObject.email}"
+                                data-profileuuid="${pdict.customerObject.UUID}">
+
+                                <iscomment> btn btn-block btn-primary </iscomment>
+                                <p id="view-btn" class="custom-button view-btn disabled"
+                                    data-url="${URLUtils.url('AVCertificates-ViewStorefrontCertificateTemplate')}"
+                                    title="${Resource.msg('tooltip.viewbtn', 'avcertificates', null)}">
+                                    ${Resource.msg('label.button.view', 'avcertificates', null)}
+                                    
+                                </p>
+
+                                <p id="invalidate-btn" class="custom-button-red invalidate-btn disabled"
+                                    data-url="${URLUtils.url('AVCertificates-InvalidateStorefrontCertificate')}"
+                                    title="${Resource.msg('tooltip.invalidatebtn', 'avcertificates', null)}">
+                                    ${Resource.msg('label.button.invalidate', 'avcertificates', null)}
+                                </p> 
+                            </div>
+                        </isif>
+                    </isif>
+
+                </div>
+            </div>
+            </div>
+    </div>
+    <iscomment> To display modals </iscomment>
+    <div id="dummy-div" class="dummy-div"></div>
+    </isif>
+
+    <div class="row">
+        <div class=" card-body col text-center">
+            <a href="${URLUtils.url('Account-Show')}" class="profile-back-to-account-link">${Resource.msg('link.profile.backtomyaccount','account',null)}</a>
+        </div>
+    </div>
+</div>
+</div> <!---End container--->
+    
+</isdecorate> 
+
+<iscomment> Scripts </iscomment>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"
+    integrity="sha512-hktawXAt9BdIaDoaO9DlLp6LYhbHMi5A36LcXQeHgVKUH6kJMOQsAtIw2kmQ9RERDpnSTlafajo6USh9JUXckw=="
+    crossorigin="anonymous"></script>
+<script src="${URLUtils.staticURL('/js/jquery-ui.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/notify.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.buttons.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/avacertificates.js')}"></script>

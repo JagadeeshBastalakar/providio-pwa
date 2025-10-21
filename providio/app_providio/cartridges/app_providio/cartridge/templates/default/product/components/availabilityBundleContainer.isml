@@ -1,0 +1,13 @@
+<div class="row">
+    <isinclude template="product/components/availability" />
+</div>
+<!-- Prices -->
+<div class="prices">
+    <isset name="price" value="${product.price}" scope="page" />
+    <isinclude template="product/components/pricing/main" />
+</div>
+<div class="row">
+    <div class="col">
+        <isinclude template="wishlist/components/addToWishListButton" />
+    </div>
+</div>

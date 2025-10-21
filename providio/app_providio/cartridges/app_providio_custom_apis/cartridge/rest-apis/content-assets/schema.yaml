@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Content Asset API
+  description: Retrieve a content asset by ID from Salesforce Commerce Cloud.
+servers:
+  - url: https://{shortCode}.api.commercecloud.salesforce.com/shopper/custom/v1/organizations/{organizationId}
+    description: Dynamic server with organization and shortCode as variables
+    variables:
+      shortCode:
+        default: kv7kzm78
+        description: The shortcode for the environment
+      organizationId:
+        default: f_ecom_zzqi_002
+        description: The organization ID
+components:
+  securitySchemes:
+    ShopperToken:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: '{server}/oauth2/authorize'
+          tokenUrl: '{server}/oauth2/token'
+          scopes:
+            c_content_asset: Read Content Assets
+        clientCredentials:
+          tokenUrl: '{server}/oauth2/token'
+          scopes:
+            c_content_asset: Read Content Assets
+paths:
+  /content-asset:
+    get:
+      summary: Get Content Asset
+      operationId: getContentAsset
+      parameters:
+        - in: query
+          name: c_asset_id
+          required: true
+          schema:
+            type: array
+            items:
+              type: string
+        - in: query
+          name: siteId
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Content Asset successfully retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  content:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                      name:
+                        type: string
+                      body:
+                        type: string
+        "400":
+          description: Invalid request, missing parameters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Missing content ID
+        "404":
+          description: Content Asset not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Content not found
+security:
+  - ShopperToken: ["c_content_asset"]

@@ -1,0 +1,57 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"extension.prophet.upload.enabled": true,
+		"terminal.integrated.rendererType": "experimentalWebgl",
+		"editor.formatOnSave": false,
+		"files.eol": "\n",
+		"git.ignoreLimitWarning": true,
+		"extension.prophet.htmlhint.enabled": false,
+		"extension.prophet.script.server.disable.diagnostics": true,
+		"files.exclude": {
+			".vscode/*.ts": true,
+			"**/.circleci": true,
+			"**/.DS_Store": true,
+			"**/.git": true,
+			"**/.hg": true,
+			"**/.metadata": true,
+			"**/.svn": true,
+			"**/CVS": true,
+			"**/documentation": true,
+			"**/jest": true,
+			"**/metadata": true,
+			"**/node_modules": false,
+			"**/RemoteSystemsTempFiles": true,
+			"**/site_template": true,
+			"**/test": true,
+			"**/Thumbs.db": true
+		},
+		"explorerExclude.backup": null,
+		"search.exclude": {
+			"**/.git": true,
+			"**/.svn": true,
+			"**/.hg": true,
+			"**/CVS": true,
+			"**/.DS_Store": true,
+			"**/Thumbs.db": true,
+			"**/node_modules": false,
+			"**/metadata": true,
+			"**/documentation": true,
+			"**/jest": true,
+			"**/site_template": true,
+			"**/test": true,
+			"**/RemoteSystemsTempFiles": true,
+			".vscode/*.ts": true,
+			"**/.circleci": true,
+			"**/bower_components": true,
+			"**/*.code-search": true
+		},
+		"editor.codeActionsOnSave": {
+			"source.fixAll.eslint": "explicit"
+		}
+	}
+}

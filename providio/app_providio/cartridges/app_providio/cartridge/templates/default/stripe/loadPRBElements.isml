@@ -1,0 +1,15 @@
+<isset name="prb" value="${pdict.stripePRBObject}" scope="page" />
+<isif condition="${prb.stripeEnabled && prb.prbEnabled}">
+    <input type="hidden" id="stripe_order_amount" value="${prb.amount}">
+    <input type="hidden" id="stripe_order_currency" value="${prb.currency}">
+    <input type="hidden" id="stripeAccountCountry" value="${prb.country}" />
+    <input type="hidden" id="stripe_page_action" value="${prb.action}" />
+    <input type="hidden" id="stripe_shipping_options" value="${JSON.stringify(prb.shippingOptions)}" />
+    <input type="hidden" id="stripe_process_payment" value="${prb.actions.processPayment}" />
+    <input type="hidden" id="stripe_load_shipping_methods" value="${prb.actions.loadShippingMethods}" />
+    <input type="hidden" id="stripe_update_shipping_method" value="${prb.actions.updateShippingMethod}" />
+    <input type="hidden" id="stripe_clear_basket" value="${prb.actions.clearBasket}" />
+    <input type="hidden" id="stripe_supported_countries" value="${JSON.stringify(prb.actions.supportedCountries)}" />
+
+    <div id="payment-request-button" class="payment-request-button"><!-- A Stripe Element will be inserted here. --></div>
+</isif>

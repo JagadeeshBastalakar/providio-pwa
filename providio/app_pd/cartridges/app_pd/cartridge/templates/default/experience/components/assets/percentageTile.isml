@@ -1,0 +1,16 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/percentageTile.css');
+</isscript>
+
+<div class="percentage-tile text-center">
+    <div class="outer-padding">
+        <div class="inner-padding justify-content-center d-flex">
+            <div class="circle flex-column justify-content-center d-flex">
+                <div class="percentage"><isprint value="${pdict.percentage}"/><span>&#37;</span></div>
+                <span class="off-text text-uppercase"><isprint value="${Resource.msg('experiance.text.off', 'common', null)}" encoding="off"/></span>
+            </div>
+        </div>
+        <span class="d-block my-3"><isprint value="${pdict.description}"/></span>
+    </div>
+</div>

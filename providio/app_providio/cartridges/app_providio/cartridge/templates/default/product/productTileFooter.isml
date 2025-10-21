@@ -1,0 +1,5 @@
+<div class="tile-body-footer">
+    <div class="ratings ">
+        <isinclude template="product/components/ratings" />
+    </div>
+</div>

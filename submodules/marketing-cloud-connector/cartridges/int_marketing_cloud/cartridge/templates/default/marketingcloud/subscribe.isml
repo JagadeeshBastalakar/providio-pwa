@@ -1,0 +1,47 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<isdecorate template="${pdict.DecoratorTemplate}">
+    <isslot id="mcsubscription-banner" description="Banner for Marketing Cloud Subscribe/Unsubscribe forms" context="global" />
+    <isif condition="${pdict.formSubmitted}">
+        <isif condition="${pdict.subscribed}">
+            ${Resource.msg('mcsubscribe.subscribed','forms',null)}
+        <iselse/>
+            ${Resource.msg('mcsubscribe.unsubscribed','forms',null)}
+        </isif>
+    <iselse/>
+        <form action="${URLUtils.httpsContinue()}" method="post" class="form-horizontal" id="MCSubscriptionForm">
+            <fieldset>
+                <div class="input-group-prepend mb-3 mb-md-0">
+                    <div class="d-flex flex-nowrap w-100 ${pdict.CurrentForms.mcsubscribe.email.mandatory ? 'required' : ''}">
+                        <label class="form-control-label input-group-text rounded-0" for="${pdict.CurrentForms.mcsubscribe.email.htmlName}">
+                            <isif condition="${pdict.CurrentForms.mcsubscribe.email.mandatory === true}">
+                                <i class="fa fa-envelope"></i>
+                            </isif>
+                            <div class="d-none"><isprint value="${Resource.msg(pdict.CurrentForms.mcsubscribe.email.label, 'forms', null)}" encoding="htmlcontent" /></div>
+                        </label>
+                        <div class="field-wrapper w-100">
+                            <input type="text" class="input-text form-control ${pdict.CurrentForms.mcsubscribe.email.mandatory ? 'required' : ''}"
+                            id="${pdict.CurrentForms.mcsubscribe.email.htmlName}" name="${pdict.CurrentForms.mcsubscribe.email.htmlName}"
+                            parse-error = "${Resource.msg('mcsubscribe.email.parse-error', 'forms', '')}"
+                            placeholder="<isprint value="${Resource.msg('email.signup.footer', 'forms', '')}"/>"
+                            value="<isprint value="${pdict.CurrentForms.mcsubscribe.email.htmlValue}" encoding="htmldoublequote"/>" >
+                        </div>
+                        <input type="hidden" name="${pdict.CurrentForms.mcsubscribe[pdict.formAction].htmlName}" value="${pdict.formAction}"/>
+                        <div class="invalid-feedback"></div>
+                        <div class="input-group-append">
+                            <isif condition="${pdict.formAction === 'subscribe' || pdict.formAction === 'subscribeFooter'}">
+                                <button type="submit" class="btn btn-outline-secondary rounded-0 subscribe-email" value="${Resource.msg('mcsubscribe.subscribe','forms',null)}" name="${pdict.CurrentForms.mcsubscribe[pdict.formAction].htmlName}" data-href="${URLUtils.httpsContinue()}" >
+                                    <i class="fa fa-arrow-right"></i>
+                                </button>
+                            <iselse/>
+                                <button class="btn btn-outline-secondary rounded-0 subscribe-email" type="submit" value="${Resource.msg('mcsubscribe.unsubscribe','forms',null)}" name="${pdict.CurrentForms.mcsubscribe[pdict.formAction].htmlName}" data-href="${URLUtils.httpsContinue()}" >
+                                    <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </isif>
+                        </div>
+                    </div>
+                    <input type="hidden" name="${dw.web.CSRFProtection.getTokenName()}" value="${dw.web.CSRFProtection.generateToken()}"/>
+                </div>
+            </fieldset>
+        </form>
+    </isif>
+</isdecorate>

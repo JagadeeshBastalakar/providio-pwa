@@ -1,0 +1,16 @@
+<isset name="dropinConfigs"  value="${pdict.braintree.dropinConfigs}" scope="page" />
+
+<div class="js_braintreeDropinLoader braintree-loader-container">
+    <i class="braintree-loader"></i>
+</div>
+
+<div id="dropin-container"  data-braintree="${JSON.stringify(pdict.braintree)}" <isif condition="${dropinConfigs.pageFlow !== 'pdp'}">data-amount="${dropinConfigs.amount}"</isif>></div>
+
+<button id="submit-button" class="dropin-addCard-btn js_dropin-addCard-btn button--small button--primary hide">
+    ${Resource.msg('braintree.dropin.addcard.button.label', 'locale', null)}
+</button>
+
+<button id="cart-submit-button" class="dropin-submit-btn ${'js_dropin-' + dropinConfigs.pageFlow + '-submit-btn'} button--small button--primary hide">
+    ${Resource.msg('braintree.dropin.paypal.checkout.submit.button.label', 'locale', null)}
+</button>
+

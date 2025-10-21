@@ -1,0 +1,11 @@
+<isset name="braintreeApplePayPaymentMehtodId" value="${paymentOption.ID}" scope="page" />
+
+<div data-method-id="${braintreeApplePayPaymentMehtodId}" class="tab-pane applepay-content js_dropin_applepayContent" id="applepay-content" role="tabpanel" data-paypal-is-hide-continue-button="${true}">
+    <fieldset class="payment-form-fields">
+        <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="ApplePay" />
+        <input type="hidden" id="braintreeApplePayNonce" name="braintreeApplePayNonce"/>
+        <input type="hidden" id="braintreeApplePayBillingAddress" name="braintreeApplePayBillingAddress"/>
+        <input type="hidden" id="braintreeApplePayDeviceData" name="braintreeApplePayDeviceDataInput" value=""/>
+    </fieldset>
+</div>

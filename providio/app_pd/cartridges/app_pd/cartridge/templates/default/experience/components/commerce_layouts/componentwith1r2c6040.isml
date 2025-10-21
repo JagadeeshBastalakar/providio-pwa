@@ -1,0 +1,19 @@
+<iscomment>
+    This template displays a Category Tiles in Col-7 and Col-5.
+</iscomment>
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceLayouts/categoryTiles1r2c.css');
+</isscript>
+
+<div class="my-5 container">
+    <div class="category-tile-container px-5">
+        <div class="row justify-content-around">
+            <isprint value="${pdict.regions.image.setClassName(" col-lg-7 col-12 row p-0").render()}"
+                encoding="off" />
+            <isprint value="${pdict.regions.imagewithlink.setClassName(" col-lg-5 col-12 row p-0").render()}"
+                encoding="off" />
+        </div>
+    </div>
+</div>

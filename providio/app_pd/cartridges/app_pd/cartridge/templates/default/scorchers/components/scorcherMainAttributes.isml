@@ -1,0 +1,22 @@
+<div class="scorcher-deals__details">
+    <div class="row">
+        <isloop items="${product.attributes}" var="attributeGroup" status="level1LoopState">
+            <isif condition="${attributeGroup.ID === 'bsMainAttributes'}">
+                <isloop items="${attributeGroup.attributes}" var="attribute" status="level2LoopState">
+                    <isif condition="${attribute.label && attribute.value}">                        
+                        <div class="scorcher-deals__detail col-6">
+                            <span class="scorcher-deals__details-label">
+                                ${attribute.label}:
+                            </span>
+                            <isloop items="${attribute.value}" var="value" status="level3LoopState">
+                                <span class="scorcher-deals__details-value">
+                                    ${value}
+                                </span>
+                            </isloop>
+                        </div>
+                    </isif>
+                </isloop>
+            </isif>
+        </isloop>
+    </div>
+</div>

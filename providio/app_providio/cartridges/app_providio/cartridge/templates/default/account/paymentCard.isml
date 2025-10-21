@@ -1,0 +1,23 @@
+<div class="card">
+    <div class="card-body">
+        <div class="account-header">
+            <h2 class="pull-left">${Resource.msg('label.payment','account',null)}</h2>
+            <div class="profile-links">
+                <isif condition="${pdict.payment}">
+                    <a href="${pdict.viewSavedPaymentsUrl}" class="mr-2 mr-md-3 btn btn-outline-primary" aria-label="${Resource.msg('label.payment.viewsavedpaymentmethods','account',null)}">${Resource.msg('link.view','account',null)}</a>
+                </isif>
+                <isif condition="${pdict.addPaymentUrl}">
+                    <a href="${pdict.addPaymentUrl}" class="card-link btn btn-primary" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">${Resource.msg('link.addnew','account',null)}</a>
+                <iselseif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('IsCartridgeEnabled')}"/>
+                    <a href="${URLUtils.url('PaymentInstruments-AddPayment')}" class="card-link btn btn-primary" aria-label="${Resource.msg('label.payment.addnewpayment','payment',null)}">${Resource.msg('link.addnew','account',null)}</a>
+                </isif>
+            </div>
+        </div>
+        <isif condition="${pdict.payment}">
+            <div class="${pdict.showSavedCards ? 'savedPayment' : 'd-none'}">
+                <isset name="payment" value="${pdict.payment}" scope="page">
+                <isinclude template="account/payment/savedPayment"/>
+            </div>
+        </isif>
+    </div>
+</div>

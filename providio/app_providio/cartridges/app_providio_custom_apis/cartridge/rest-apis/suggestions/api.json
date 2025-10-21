@@ -1,0 +1,9 @@
+{
+    "endpoints": [
+        {
+            "endpoint": "getPopularSuggestions",
+            "schema": "schema.yaml",
+            "implementation": "script"
+        }
+    ]
+}

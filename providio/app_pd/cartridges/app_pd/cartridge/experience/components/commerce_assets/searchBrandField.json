@@ -1,0 +1,36 @@
+{
+  "name": "Search Brand",
+  "description": "This is the Search Textbox Component, used in Brand page",
+  "group": "commerce_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "textContent",
+      "name": "Search Box",
+      "description": "The content to show in this component",
+      "attribute_definitions": [
+        {
+          "id": "searchText",
+          "name": "Search Textbox Placeholder",
+          "description": "Placeholder text for Search",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "buttonText",
+          "name": "Button Text",
+          "description": "Text to be displayed on the button.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "allbrands",
+          "name": "CategoryID and Brand Name Mapping",
+          "description": "Provide all the brands here.",
+          "type": "text",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

@@ -1,0 +1,33 @@
+@import "./variables";
+
+$sizes: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 27, 30, 32, 35, 40, 50, 55, 75, 77;
+
+@each $breakpoint in map-keys($grid-breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+        @if $breakpoint == "xs" {
+            @each $size in $sizes {
+                .font-size-#{$size} {
+                  font-size: #{$size}px;
+                }
+            }
+        } @else {
+            @each $size in $sizes {
+                .font-size-#{$breakpoint}-#{$size} {
+                    font-size: #{$size}px;
+                }
+            }
+        }
+    }
+}
+
+.font-weight-bold {
+    font-weight: 700;
+}
+
+.font-weight-bolder {
+    font-weight: 900;
+}
+
+.font-weight-semi-bold {
+    font-weight: 600;
+}

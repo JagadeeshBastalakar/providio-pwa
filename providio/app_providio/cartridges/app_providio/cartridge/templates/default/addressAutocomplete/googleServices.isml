@@ -1,0 +1,10 @@
+<isif condition="${pdict.settings.addressAutoCompleteEnabled && !empty(pdict.googleMapApiKey)}">
+    <script defer
+        src="https://maps.googleapis.com/maps/api/js?libraries=places&key=${pdict.googleMapApiKey}&language=${pdict.currentLanguage}&region=${pdict.currentCountry}"></script>
+
+    <script type="text/javascript">
+        window.googleServices = <isprint value="${JSON.stringify(pdict.settings)}" encoding="off"/>
+    </script>
+
+    <script defer type="text/javascript" src="${URLUtils.staticURL('/js/addressAutoComplete.js')}"></script>
+</isif>

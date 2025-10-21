@@ -1,0 +1,13 @@
+<div class="customProductCarousel">
+	<div class="heading">${pdict.categoryTitle}</div>
+	<isif condition="${pdict.productSearch.productIds.length > 0}">
+		<div class="row <isif condition="${pdict.viewType=='carousel'}">producttile-carousel</isif>">
+			<isloop items="${pdict.productSearch.productIds}" var="product" status="loopState">
+				<div class="col-6 col-md-3">
+					<isinclude
+						url="${URLUtils.url('Tile-Show', 'pid', product.productID, 'swatches', true, 'ratings', true)}" />
+				</div>
+			</isloop>
+		</div>
+	</isif>
+</div>

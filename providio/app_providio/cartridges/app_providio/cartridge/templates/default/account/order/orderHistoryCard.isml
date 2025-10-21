@@ -1,0 +1,121 @@
+<div class="card">
+
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('omsProvider') == 'salesforce'}">
+        <isif condition="${pdict.orderCardContext === 'account'}">
+            <div class="card-header clearfix">
+                <h2 class="pull-left">${Resource.msg('label.orderhistory','account',null)}</h2>
+                <a href="${URLUtils.https('Order-History')}" class="btn btn-outline-primary"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">${Resource.msg('link.view','account',null)}</a>
+            </div>
+        </isif>
+        <div class="card-header clearfix">
+            <isif condition="${pdict.orderCardContext === 'account'}">
+                <div class="row">
+                    <div class="col">
+                        ${Resource.msg('label.orderhistory.mostrecentorder','account',null)}
+                    </div>
+                </div>
+            </isif>
+            <div class="row">
+                <div class="col-5 card-info-group">
+                    <p>
+                        <a href="${URLUtils.https('Order-Details', 'orderSummaryId', order.id,
+                            'orderID', order.sfccOrderNumber)}">
+                            <isprint value="${order.totals.totalQuantity}" formatter="#"/>
+                            <isif condition="${order.totals.totalQuantity > 1}">
+                                ${Resource.msg('label.orderhistory.total.items','account',null)}
+                            <iselse>
+                                ${Resource.msg('label.orderhistory.total.item','account',null)}
+                            </isif>
+                        </a>
+                    </p>
+                </div>
+                <div class="col-7 card-info-group">
+                    <p class="pull-right">
+                        ${order.totals.grandTotal}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <isset name="groupedItems" value="${order.orderedStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+
+        <isset name="groupedItems" value="${order.inProgressStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+
+        <isset name="groupedItems" value="${order.shippedStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+
+        <isset name="groupedItems" value="${order.returnInitiatedStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+
+        <isset name="groupedItems" value="${order.returnedStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+
+        <isset name="groupedItems" value="${order.canceledStatusGroupItems}" scope="page"/>
+        <isinclude template="account/order/fulfillmentCard"/>
+        
+    <iselse/>
+
+        <isif condition="${pdict.accountlanding}">
+            <div class="card-header clearfix">
+                <h2 class="pull-left">${Resource.msg('label.orderhistory','account',null)}</h2>
+                <a href="${URLUtils.url('Order-History')}" class="btn btn-outline-primary"  aria-label="${Resource.msg('label.orderhistory.vieworderhistory','account',null)}">${Resource.msg('link.view','account',null)}</a>
+            </div>
+        <iselse/>
+            <div class="card-header clearfix">
+                <h3 class="pull-left">${Resource.msg('label.orderhistory.orderno','account',null)} ${order.orderNumber}</h3>
+                <a href="${URLUtils.url('Order-Details', 'orderID', order.orderNumber, 'orderFilter', pdict.orderFilter)}" class="pull-right" aria-label="${Resource.msgf('label.orderhistory.vieworderdetails', 'account', null, order.orderNumber)}">${Resource.msg('link.view','account',null)}</a>
+            </div>
+        </isif>
+        <div class="card-body card-info-group">
+            <div class="row">
+                <isif condition="${pdict.accountlanding}">
+                    <div class="col-12">
+                        ${Resource.msg('label.orderhistory.mostrecentorder','account',null)}
+                    </div>
+                </isif>
+                <div class="col-4 hidden-xs-down">
+                    <isif condition="${!empty(order.giftCertificateItems)}">
+                        <img class="img-fluid" alt="gift certificate" src="${URLUtils.staticURL('/images/gift-card.jpg')}" />
+                    <iselse/>
+                        <img class="img-fluid" src="${order.firstLineItem.imageURL}" alt="${order.firstLineItem.alt}" title="${order.firstLineItem.title}" />
+                    </isif>
+                    
+                </div>
+                <div class="col-sm-8 col-12">
+                    <isif condition="${pdict.accountlanding}">
+                        <p>${Resource.msg('label.orderhistory.ordernumber','account',null)} <isprint value="${order.orderNumber}"/></p>
+                    </isif>
+                    <p>${Resource.msg('label.orderhistory.dateordered','account',null)} <isprint value="${order.creationDate}"/></p>
+                    <p>${Resource.msg('label.orderhistory.orderstatus','account',null)} <span class="dashboard-order-card-status">${order.orderStatus}</span></p>
+                    <isif condition="${empty(order.giftCertificateItems)}">
+                        <isinclude template="account/order/shippingTitle"/>
+                    </isif>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer">
+            <div class="row">
+                <div class="col-7 dashboard-order-card-footer-columns card-info-group">
+                    <p>${Resource.msg('label.orderhistory.totalitems','account',null)}</p>
+                    <isif condition="${empty(order.giftCertificateItems)}">
+                        <p class="dashboard-order-card-footer-value">
+                            <isprint value="${order.productQuantityTotal}" formatter="#"/>
+                        </p>
+                    <iselse/>
+                        <p class="dashboard-order-card-footer-value">
+                            <isprint value="${1}" formatter="#"/>
+                        </p>
+                    </isif>
+                </div>
+                <div class="col-5 dashboard-order-card-footer-columns card-info-group">
+                    <p>${Resource.msg('label.orderhistory.ordertotal','account',null)} </p>
+                    <p class="dashboard-order-card-footer-value">
+                        ${order.priceTotal}
+                    </p>
+                </div>
+            </div>
+        </div>            
+    </isif>
+</div>

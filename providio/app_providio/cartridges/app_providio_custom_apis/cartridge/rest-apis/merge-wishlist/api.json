@@ -1,0 +1,9 @@
+{
+    "endpoints": [
+        {
+            "endpoint": "mergeWishlist",
+            "schema": "schema.yaml",
+            "implementation": "script"
+        }
+    ]
+}

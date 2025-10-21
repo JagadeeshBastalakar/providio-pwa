@@ -1,0 +1,223 @@
+<form action="${URLUtils.url('Address-SaveAddress', 'addressId', pdict.addressId)}" class="address-form" method="POST"
+    <isprint value="${pdict.addressForm.attributes}" encoding="off" />>
+<!-- Address Title -->
+<div class="form-group
+        ${pdict.addressForm.addressId.mandatory === true ? 'required' : ''}">
+    <label class="form-control-label sr-only" for="addressId">
+        <isprint value="${pdict.addressForm.addressId.label}" encoding="htmlcontent" />
+    </label>
+    <input type="text" class="form-control" id="addressId"
+        placeholder="${Resource.msg('label.input.addressid', 'forms', '')}"
+        data-missing-error="${Resource.msg('address.title.missing', 'forms', null)}" <isprint
+        value="${pdict.addressForm.addressId.attributes}" encoding="off" />>
+    <div class="invalid-feedback"></div>
+</div>
+
+<!-- Name -->
+<div class="row">
+    <!-- First Name -->
+    <div class="col-6">
+        <div class="form-group
+                ${pdict.addressForm.firstName.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="firstName">
+                <isprint value="${pdict.addressForm.firstName.label}" encoding="htmlcontent" />
+            </label>
+            <input type="text" class="form-control" id="firstName"
+                placeholder="${Resource.msg('label.input.firstname.profile', 'forms', '')}"
+                data-missing-error="${Resource.msg('address.firstname.missing', 'forms', null)}" <isprint
+                value="${pdict.addressForm.firstName.attributes}" encoding="off" />
+            autocomplete="given-name">
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="col-6">
+        <div class="form-group
+                ${pdict.addressForm.lastName.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="lastName">
+                <isprint value="${pdict.addressForm.lastName.label}" encoding="htmlcontent" />
+            </label>
+            <input type="text" class="form-control" id="lastName"
+                placeholder="${Resource.msg('label.input.lastname.profile', 'forms', '')}"
+                data-missing-error="${Resource.msg('address.lastname.missing', 'forms', null)}" <isprint
+                value="${pdict.addressForm.lastName.attributes}" encoding="off" />
+            autocomplete="family-name">
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Address 1 -->
+<div class="form-group
+        ${pdict.addressForm.address1.mandatory === true ? 'required' : ''}">
+    <label class="form-control-label sr-only" for="address1">
+        <isprint value="${pdict.addressForm.address1.label}" encoding="htmlcontent" />
+    </label>
+    <input type="text" class="form-control" id="address1"
+        placeholder="${Resource.msg('label.input.address1', 'forms', '')}"
+        data-missing-error="${Resource.msg('address.address1.missing', 'forms', null)}" <isprint
+        value="${pdict.addressForm.address1.attributes}" encoding="off" />
+    autocomplete="address-line1">
+    <div class="invalid-feedback"></div>
+</div>
+
+<!-- Address 2 -->
+<div class="form-group
+        ${pdict.addressForm.address2.mandatory === true ? 'required' : ''}">
+    <label class="form-control-label sr-only" for="address2">
+        <isprint value="${pdict.addressForm.address2.label}" encoding="htmlcontent" />
+    </label>
+    <input type="text" class="form-control" id="address2"
+        placeholder="${Resource.msg('label.input.address2', 'forms', '')}" <isprint
+        value="${pdict.addressForm.address2.attributes}" encoding="off" />
+    autocomplete="billing address-line2">
+    <div class="invalid-feedback"></div>
+</div>
+
+<!-- Country and State drop downs -->
+<div class="row">
+    <!-- Country  -->
+    <div class="col-6">
+        <div class="form-group country-flag-form
+                ${pdict.addressForm.country.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="country">
+                <isprint value="${pdict.addressForm.country.label}" encoding="htmlcontent" />
+            </label>
+            <img class="country-flag" src="https://flagsapi.com/AA/shiny/32.png" alt="image">
+            <select class="form-control" id="country" <isprint value="${pdict.addressForm.country.attributes}"
+                encoding="off" />
+            autocomplete="country">
+            <option value="" selected hidden>${Resource.msg('field.shipping.address.country', 'address', null)}</option>
+            <isloop items=${pdict.addressForm.country.options} var="country" status="Status">
+                <option id="${country.id}" value="${country.htmlValue}" <isif condition="${country.selected}">selected
+                    </isif>>${country.label}</option>
+                <isif condition="${pdict.isCountriesGroupConfigured && Status.count == pdict.countriesGroupListCount}">
+                    <option id="" disabled value="--------">--------------------</option>
+                </isif>
+            </isloop>
+            </select>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+
+    <!-- State  -->
+    <div class="col-6">
+        <div class="form-group
+                ${pdict.addressForm.states.stateCode.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="state">
+                <isprint value="${pdict.addressForm.states.stateCode.label}" encoding="htmlcontent" />
+            </label>
+            <isif
+                condition="${pdict.addressForm.states && pdict.addressForm.states.stateCode && pdict.addressForm.states.stateCode.htmlValue}">
+                <select class="form-control" id="state" selected-state="${pdict.addressForm.states.stateCode.htmlValue}"
+                    <isprint value="${pdict.addressForm.states.stateCode.attributes}" encoding="off" />
+                placeholder="${Resource.msg('label.input.state', 'forms', '')}"
+                data-missing-error="${Resource.msg('address.state.missing', 'forms', '')}"
+                autocomplete="address-level1">
+                <isloop items=${pdict.addressForm.states.stateCode.options} var="state">
+                    <option id="${state.id}" value="${state.htmlValue}" <isif condition="${state.selected}">selected
+            </isif>>${state.label || ' '}</option>
+            </isloop>
+            </select>
+            </isif>
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</div>
+
+<!-- City and ZIP -->
+<div class="row">
+    <div class="col-6">
+        <!-- City  -->
+        <div class="form-group
+                ${pdict.addressForm.city.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="city">
+                <isprint value="${pdict.addressForm.city.label}" encoding="htmlcontent" />
+            </label>
+            <input type="text" class="form-control" id="city"
+                placeholder="${Resource.msg('label.input.city', 'forms', '')}"
+                data-missing-error="${Resource.msg('address.city.missing', 'forms', null)}" <isprint
+                value="${pdict.addressForm.city.attributes}" encoding="off" />
+            autocomplete="address-level2">
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+
+    <!-- ZIP Code -->
+<isif condition="${pdict.addressForm.postalCode && pdict.addressForm.postalCode.htmlValue !== 'N/A'}">
+    <div class="col-6">
+        <div class="form-group
+                        ${pdict.addressForm.postalCode.mandatory === true ? 'required' : ''}">
+            <label class="form-control-label sr-only" for="zipCode">
+                <isprint value="${pdict.addressForm.postalCode.label}" encoding="htmlcontent" />
+            </label>
+            <input type="text" class="form-control" id="zipCode"
+                data-missing-error="${Resource.msg('address.zipcode.missing', 'forms', null)}" <isprint
+                value="${pdict.addressForm.postalCode.attributes}" encoding="off" />
+            autocomplete="postal-code">
+            <div class="invalid-feedback"></div>
+        </div>
+    </div>
+</isif>
+</div>
+
+<iscomment> Phone block </iscomment>
+<div class="row phone-block">
+    <div class="col-sm-6">
+        <div class="country-code ${pdict.hideCountryCodeField ? 'd-none' : ''}">
+            <!-- Phone Number -->
+            <div class="form-group m-0 
+                ${pdict.addressForm.countryPhoneNumCode.mandatory === true ? 'required' : ''}">
+
+                <select class="form-control countryPhoneCode" id="countryPhoneNumCode"
+                    data-missing-error="${Resource.msg('address.countryPhoneNumCode.missing', 'forms', null)}"
+                    data-pattern-mismatch="${Resource.msg('address.countryPhoneNumCode.missing', 'forms', null)}"
+                    <isprint value="${pdict.addressForm.countryPhoneNumCode.attributes}" encoding="off" />
+                autocomplete="tel">
+                <option id="${countryPhoneNumCode.id}" value="${countryPhoneNumCode.label}" />
+                <isloop items=${pdict.addressForm.countryPhoneNumCode.options} var="countryPhoneNumCode"
+                    status="Status">
+                    <option id="${countryPhoneNumCode.id}" value="${countryPhoneNumCode.label}" <isif condition="${pdict.addressForm.countryPhoneNumCode && (!pdict.hideCountryCodeField && countryPhoneNumCode.label === pdict.addressForm
+                                                                                                                 .countryPhoneNumCode.value)}">
+                        selected</isif>>${countryPhoneNumCode.label}</option>
+                </isloop>
+                </select>
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+        <!-- Phone Number -->
+        <div class="phone-number">
+            <div class="form-group
+                ${pdict.addressForm.phone.mandatory === true ? 'required' : ''}">
+                <label class="form-control-label sr-only" for="phone">
+                    <isprint value="${pdict.addressForm.phone.label}" encoding="htmlcontent" />
+                </label>
+                <input type="tel" class="form-control" id="phone"
+                    placeholder="${Resource.msg('label.input.phonenumber', 'forms', '')}"
+                    data-missing-error="${Resource.msg('address.phone.missing', 'forms', null)}" <isprint
+                    value="${pdict.addressForm.phone.attributes}" encoding="off" />
+                autocomplete="tel">
+                <div class="invalid-feedback"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+
+<!-- Cancel and Save Buttons -->
+<div class="row">
+    <div class="col-6">
+        <a href="${URLUtils.url('Address-List')}"
+            class="btn btn-block btn-outline-primary">${Resource.msg('button.cancel', 'account', null)}</a>
+    </div>
+    <div class="col-6">
+        <button type="submit" name="save" class="btn btn-save btn-block btn-primary">${Resource.msg('button.save', 'account', null)}</button>
+    </div>
+</div>
+
+</form>

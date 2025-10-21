@@ -1,0 +1,11 @@
+<div class="plp-promotion">
+	<isif condition="${product.promotions}">
+		<isloop items="${product.promotions}" var="promotion" status="loopState">
+			<isif condition="${promotion.promotionClass == 'PRODUCT'}">
+				<isif condition="${loopState.count <= 1}">
+					<isprint value="${promotion.calloutMsg}" encoding="off" />
+				</isif>
+			</isif>
+		</isloop>
+	</isif>
+</div>

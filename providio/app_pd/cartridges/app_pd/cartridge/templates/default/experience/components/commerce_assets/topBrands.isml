@@ -1,0 +1,15 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/brandBanner.css');
+</isscript>
+
+<div class="container">
+    <div class="brand-logo-section">
+        <a href="${pdict.brandsLink}" class="brand-main-img">
+            <img src="${pdict.primaryImage.URL}" alt="${pdict.alt || ''}" title="${pdict.alt || ''}"/>
+        </a>
+        <a href="${pdict.brandsLink}" class="brand-hover-img">
+            <img src="${pdict.secondaryImage.URL}"  alt="${pdict.alt || ''}" title="${pdict.alt || ''}"/>
+        </a>
+    </div>
+</div>

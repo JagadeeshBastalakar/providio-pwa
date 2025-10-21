@@ -1,0 +1,23 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/imageTile.css');
+</isscript>
+
+<div class="image-tile text-${pdict.imagetext_container} ${pdict.padding_value}">
+    <a class="text-reset text-decoration-none" href="${pdict.imageLink}">
+        <picture>
+            <source srcset="${pdict.image.src.desktop}" media="(min-width: 768px)"/>
+            <img class="component-image" src="${pdict.image.src.mobile}" ${pdict.isLazy}
+            <isif condition="${pdict.image.alt}">alt="${pdict.image.alt}" title="${pdict.image.alt}"</isif>
+            />
+        </picture>
+    </a>
+    <div class="text-container">
+        <isif condition="${pdict.text_headline}">
+            <h3 class="name text-${pdict.imagetext_container}"><isprint value="${pdict.text_headline}"/></h3>
+        </isif>
+        <isif condition="${pdict.text_description}">
+            <h4 class="description"><isprint value="${pdict.text_description}"/></h4>
+        </isif>
+    </div>
+</div>

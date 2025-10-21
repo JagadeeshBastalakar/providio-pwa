@@ -1,0 +1,78 @@
+<div class="accordion card">
+    <div class="card-header clearfix">
+        <h2 class="pull-left">
+            <isprint value="${Resource.msg('label.giftcard', 'account', null)}" />
+        </h2>
+    </div>
+
+    <div class="card-body">
+        <div class="current-balance">
+            <span class="balance-label">
+                <isprint value="${Resource.msg('label.giftcard.balance', 'account', null)}" />
+            </span>
+            <span class="balAmount">
+                <isprint value="${pdict.gcBalance}" />
+            </span>
+            <p>
+                <isprint value="${Resource.msg('label.balance.message', 'account', null)}" encoding="off" />
+            </p>
+        </div>
+
+        <div class="redeem-giftcard col-12 row">
+            <!-- Redeem Giftcard -->
+            <isset name="giftCertFields" value="${pdict.giftcardForm.giftCertFields}" scope="page" />
+            <div class="payment-options col-12 col-md-6 pl-0" role="tablist">
+                <div class="tab-pane gift-cert-tab">
+                    <form class="gift-card-redeem" name="giftCodeRedeem">
+                        <fieldset class="payment-form-fields">
+                            <div class="form-group">
+                                <label class="form-control-label" for="giftCert">
+                                    <isprint value="${Resource.msg('label.giftcard.redeem', 'account', null)}" />
+                                </label>
+                                <div class="gift-card-wrapper" data-missing-error="${Resource.msg('giftcert.missing.error', 'giftcert', null)}">
+                                    <input type="text" class="form-control giftCardCode bg-light" id="giftCard" 
+                                    <isprint value=${giftCertFields.giftCertCode.attributes} encoding="off" />
+                                    aria-describedby="giftCardInvalidMessage"
+                                    >
+                                    
+                                    <input type="hidden" name="${pdict.CSRFTokenName}" value="${pdict.CSRFToken}" />
+                                    <div class="invalid-feedback" id="giftCardInvalidMessage"></div>
+                                    <div class="balance-card error"></div>
+                                    
+                                    <div class="gift-cert-buttons mt-3">
+                                        <button class="btn btn-primary giftCert-redeem" type="button" name="submitGift"
+                                            value="submit-giftcert" data-currencycode="${pdict.currencySymbol}"
+                                            data-url="${URLUtils.https('CheckoutServices-AddGiftCertificate', 'accountlanding', 'true')}">
+                                            <isprint value="${Resource.msg('giftcert.button.apply', 'giftcert', null)}" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 pl-0">
+                <!-- Check Balance -->
+                <div class="form-group">
+                    <label class="form-control-label" for="giftCert">
+                        <isprint value="${Resource.msg('label.giftcard.check', 'account', null)}" />
+                    </label>
+                    <div class="gift-cert-wrapper" data-missing-error="${Resource.msg('giftcert.missing.error', 'giftcert', null)}">
+                        <input type="text" class="form-control giftCertCode bg-light" id="giftCert" aria-describedby="giftCertInvalidMessage">
+                        <div class="invalid-feedback" id="giftCertInvalidMessage"></div>
+                        <div class="balance error"></div>
+                        <div class="gift-cert-buttons mt-3">
+                            <button class="btn btn-primary check-balance" type="button" name="checkBalance"
+                                value="gift-cert-balance" data-url="${URLUtils.https('CheckoutServices-CheckBalance')}">
+                                <isprint value="${Resource.msg('giftcert.button.checkbalance', 'account', null)}" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- card-body -->
+</div>
+

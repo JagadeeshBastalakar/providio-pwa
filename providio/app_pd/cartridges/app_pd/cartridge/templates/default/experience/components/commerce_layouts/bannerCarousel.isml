@@ -1,0 +1,5 @@
+<div class="w-100">
+    <isprint value="${pdict.regions.slides.setClassName("slick-carousel-container").render()}" encoding="off"/>
+</div>
+
+  

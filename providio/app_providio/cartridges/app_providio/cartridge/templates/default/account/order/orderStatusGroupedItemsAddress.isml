@@ -1,0 +1,21 @@
+<div>
+    ${Resource.msg('label.order.details.shipping.shipto', 'orderDetails', null)}
+</div>
+<div>
+    <isprint value="${fulfilledToAddress.firstName}" /> <isprint value="${fulfilledToAddress.lastName}" />
+</div>
+<div>
+    <isprint value="${fulfilledToAddress.street}" />,
+    <isprint value="${fulfilledToAddress.city}" /> <isprint value="${fulfilledToAddress.state}" /> <isprint value="${fulfilledToAddress.postalCode}" />
+</div>
+
+<isif condition="${groupedItem.shipments.length > 0}">
+    <isloop items="${groupedItem.shipments}" var="shipment">
+        <isif condition="${shipment.trackingNumber}">
+            <div class="tracking-url">
+                ${Resource.msg('label.order.details.shipping.trackinglink', 'account', null)} <a href="${shipment.trackingURL}" target="_blank">
+                    <isprint value="${shipment.trackingNumber}" /></a>
+            </div>
+        </isif>
+    </isloop>
+</isif>

@@ -1,0 +1,65 @@
+{
+    "name": "Dynamic Category Banner",
+    "description": "Banner for category or product pages",
+    "group": "dynamic",
+    "attribute_definition_groups": [
+        {
+            "id": "dynamicCategory",
+            "description": "Determines banner content",
+            "attribute_definitions": [
+                {
+                    "id": "category",
+                    "name": "Category",
+                    "type": "category",
+                    "required": false,
+                    "dynamic_lookup": {
+                        "aspect_attribute_alias" : "category"
+                    }
+                },
+                {
+                    "id": "product",
+                    "name": "Product",
+                    "type": "product",
+                    "required": false,
+                    "dynamic_lookup":{
+                        "aspect_attribute_alias": "product"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "overrideContent",
+            "name": "Override Content",
+            "description": "You can define content to override the defaults configured in Business Manager",
+            "attribute_definitions": [
+                {
+                    "id": "desktopCategoryImage",
+                    "name": "Desktop Image",
+                    "description": "Recommended size of its container. Do not load higher size image",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "mobileCategoryImage",
+                    "name": "Mobile Image",
+                    "description": "If aspect ratio does not change, do not use this, it takes from desktopImg",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                  "id": "heading",
+                  "name": "Banner Headline",
+                  "type": "text",
+                  "required": false
+                },
+                {
+                    "id": "summary",
+                    "name": "Banner Summary",
+                    "type": "text",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

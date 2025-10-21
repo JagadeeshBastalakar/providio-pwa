@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="gaMeasurementID">
+                <display-name xml:lang="x-default">GA Measurement ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="GTMID">
+                <display-name xml:lang="x-default">GTM ID</display-name>
+                <description xml:lang="x-default">This is the ID you get from GTM</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="showTiles">
+                <display-name xml:lang="x-default">Product Tile Display type</display-name>
+                <description xml:lang="x-default">Type 1: Displays all swatches&#13;
+                Type 2: Display only color swatches</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">All swatches</display>
+                        <value>type1</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Only Colors</display>
+                        <value>type2</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="paymentProvider">
+                <display-name xml:lang="x-default">Payment Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">default</display>
+                        <value>default</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">adyen</display>
+                        <value>adyen</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">braintree</display>
+                        <value>braintree</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">cybersource</display>
+                        <value>cybersource</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">salesforce</display>
+                        <value>salesforce</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">stripe</display>
+                        <value>stripe</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaExpressCheckoutOnPDP">
+                <display-name xml:lang="x-default">PWA Express Checkout on PDP</display-name>
+                <description xml:lang="x-default">Enable/Disable Express checkout PDP (Google Pay/Apple Pay)</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaGoogleAddressSuggestionsApiKey">
+                <display-name xml:lang="x-default">Google Address Suggestions ApiKey</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaExpressCheckoutOnCart">
+                <display-name xml:lang="x-default">PWA Express Checkout on Cart</display-name>
+                <description xml:lang="x-default">Enable/Disable Express checkout (Google Pay/Apple Pay)</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaDefaultStoreLocatorCountryCode">
+                <display-name xml:lang="x-default">Pwa Default Store Locator Country Code</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">US</display>
+                        <value>US</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">CA</display>
+                        <value>CA</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaDefaultStoreLocatorCountryName">
+                <display-name xml:lang="x-default">Pwa Default Store Locator Country Name</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">United States</display>
+                        <value>United States</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Canada</display>
+                        <value>Canada</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaDefaultStoreLocatorPostalCode">
+                <display-name xml:lang="x-default">Pwa Default Store Locator Postal Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaNumberOfStoresToDisplay">
+                <display-name xml:lang="x-default">Pwa Number Of Stores To Display</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaStoreLocatorDistance">
+                <display-name xml:lang="x-default">Pwa Store Locator Distance</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaStoreLocatorDistanceUnits">
+                <display-name xml:lang="x-default">Pwa Store Locator Distance Units</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="pwaStoreLocatorEnabled">
+                <display-name xml:lang="x-default">Pwa Store Locator Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Headless_Configurations">
+                <display-name xml:lang="x-default">PWA Configurations</display-name>
+                <attribute attribute-id="paymentProvider"/>
+                <attribute attribute-id="pwaExpressCheckoutOnPDP"/>
+                <attribute attribute-id="pwaExpressCheckoutOnCart"/>
+                <attribute attribute-id="gaMeasurementID"/>
+                <attribute attribute-id="GTMID"/>
+                <attribute attribute-id="showTiles"/>
+                <attribute attribute-id="pwaGoogleAddressSuggestionsApiKey"/>
+            </attribute-group>           
+            <attribute-group group-id="Headless_StoreLocator_Configurations">
+                <display-name xml:lang="x-default">PWA StoreLocator Configurations</display-name>
+                <attribute attribute-id="pwaStoreLocatorDistance"/>
+                <attribute attribute-id="pwaStoreLocatorDistanceUnits"/>
+                <attribute attribute-id="pwaNumberOfStoresToDisplay"/>
+                <attribute attribute-id="pwaDefaultStoreLocatorCountryCode"/>
+                <attribute attribute-id="pwaDefaultStoreLocatorCountryName"/>
+                <attribute attribute-id="pwaDefaultStoreLocatorPostalCode"/>
+                <attribute attribute-id="pwaStoreLocatorEnabled"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

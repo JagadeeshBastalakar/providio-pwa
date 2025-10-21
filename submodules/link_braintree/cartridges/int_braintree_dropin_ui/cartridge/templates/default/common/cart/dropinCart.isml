@@ -1,0 +1,24 @@
+<div class="braintree-dropin-cart-wrap"
+    data-checkout-form-fields="${JSON.stringify(pdict.braintree.sfraCheckoutFormFields)}"
+    data-checkout-customer-form-fields="${JSON.stringify(pdict.braintree.sfraCustomerFormFields)}"
+    data-checkout-from-cart-url="${pdict.braintree.checkoutFromCartUrl}"
+    data-checkout-placeorder-url="${pdict.braintree.placeOrdeUrl}"
+    data-checkout-submit-customer-url="${pdict.braintree.submitCustomerUrl}"
+    data-is-customer-email-empty="${pdict.braintree.isCustomerEmailEmpty}"
+    data-submit-customer-url="${pdict.braintree.submitCustomerUrl}">
+    
+
+    <isif condition="${pdict.braintree && pdict.braintree.payPalButtonConfig !== null}">
+        <isinclude template="common/expressCheckoutPayPalFields" />
+    </isif>
+
+    <isif condition="${pdict.braintree && pdict.braintree.prefs.googlepayVisibilityOnCart}">
+        <isinclude template="common/cart/paymentMethodsFields/googlePayFields" />
+    </isif>
+
+    <isif condition="${pdict.braintree && pdict.braintree.prefs.applepayVisibilityOnCart}">
+        <isinclude template="common/cart/paymentMethodsFields/applePayFields" />
+    </isif>
+
+    <input type="hidden" id="csrf_token" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+</div>

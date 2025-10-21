@@ -1,0 +1,236 @@
+{
+	"version": "2.0.0",
+	"tasks": [{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/storefront-reference-architecture/",
+			"problemMatcher": [],
+			"label": "storefront-reference-architecture - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/storefront-reference-architecture/",
+			"problemMatcher": [],
+			"label": "storefront-reference-architecture - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/plugin_wishlists/",
+			"problemMatcher": [],
+			"label": "plugin_wishlists - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/plugin_wishlists/",
+			"problemMatcher": [],
+			"label": "plugin_wishlists - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/link_stripe/",
+			"problemMatcher": [],
+			"label": "link_stripe - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "compile:js",
+			"path": "submodules/link_stripe/",
+			"problemMatcher": [],
+			"label": "link_stripe - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/plugin_commercepayments/",
+			"problemMatcher": [],
+			"label": "plugin_commercepayments - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/plugin_commercepayments/",
+			"problemMatcher": [],
+			"label": "plugin_commercepayments - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/link_ordergroove/",
+			"problemMatcher": [],
+			"label": "link_ordergroove - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "compile:js",
+			"path": "submodules/link_ordergroove/",
+			"problemMatcher": [],
+			"label": "link_ordergroove - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/adyen-salesforce-commerce-cloud-main",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "link_adyen - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/adyen-salesforce-commerce-cloud-main/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "link_adyen - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "providio/plugin_googleservices/",
+			"problemMatcher": [],
+			"label": "plugin_googleservices - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "providio/plugin_google_analytics/",
+			"problemMatcher": [],
+			"label": "plugin_google_analytics - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "providio/plugin_google_analytics/",
+			"problemMatcher": [],
+			"label": "plugin_google_analytics - Build",
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/int_razorpay/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_razorpay - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/int_razorpay/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_razorpay - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/int_googlepay/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_googlepay - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "compile:js",
+			"path": "submodules/int_googlepay/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_googlepay - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "submodules/int_shiprocket/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_shiprocket - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "submodules/int_shiprocket/",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "int_shiprocket - Build"
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "providio/app_pd/",
+			"problemMatcher": [],
+			"label": "app_pd - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "providio/app_pd/",
+			"problemMatcher": [],
+			"label": "app_pd - Build",
+		},
+		{
+			"type": "npm",
+			"script": "install",
+			"path": "providio/app_providio/",
+			"problemMatcher": [],
+			"label": "app_providio - npm install"
+		},
+		{
+			"type": "npm",
+			"script": "build",
+			"path": "providio/app_providio/",
+			"problemMatcher": [],
+			"label": "app_providio - Build",
+		},
+		{
+			"label": "NpmInstall-Build-All",
+			"dependsOrder": "sequence",
+			"dependsOn": [
+				"storefront-reference-architecture - npm install",
+				"storefront-reference-architecture - Build",
+				"plugin_wishlists - npm install",
+				"plugin_wishlists - Build",
+				"link_stripe - npm install",
+				"link_stripe - Build",
+				"int_razorpay - npm install",
+				"int_razorpay - Build",
+				"link_adyen - npm install",
+				"link_adyen - Build",
+				"int_googlepay - npm install",
+				"int_googlepay - Build",
+			    "int_shiprocket - npm install",
+				"int_shiprocket - Build",
+				"plugin_commercepayments - npm install",
+				"plugin_commercepayments - Build",
+				"link_ordergroove - npm install",
+				"link_ordergroove - Build",
+				"plugin_google_analytics - npm install",
+				"plugin_google_analytics - Build",
+				"app_pd - npm install",
+				"app_pd - Build",
+				"app_providio - npm install",
+				"app_providio - Build"
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Build-All",
+			"dependsOrder": "sequence",
+			"dependsOn": [
+				"storefront-reference-architecture - Build",
+				"plugin_wishlists - Build",
+				"link_stripe - Build",
+				"int_razorpay - Build",
+				"link_adyen - Build",
+				"int_shiprocket - Build",
+				"plugin_commercepayments - Build",
+				"link_ordergroove - Build",
+				"plugin_google_analytics - Build",
+				"app_pd - Build",
+				"app_providio - Build"
+			],
+			"problemMatcher": []
+		}
+	]
+}

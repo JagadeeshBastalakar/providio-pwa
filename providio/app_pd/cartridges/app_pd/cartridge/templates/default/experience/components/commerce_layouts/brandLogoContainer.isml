@@ -1,0 +1,16 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceLayouts/topBrandLogo.css');
+</isscript>
+<div class="full-width-heading-body">
+    <isif condition="${pdict.brandLogoMainHeading != null}">
+        <h5 class="brand-title text-center text-uppercase ${pdict.topPadding || ''} ${pdict.bottomPadding || ''}">
+            <isprint value="${pdict.brandLogoMainHeading}"/>
+        </h5>
+    </isif>
+    <div class="brand-logo-contain">
+        <div class="container">
+            <isprint value="${pdict.regions.tile.setClassName("row justify-content-center").render()}" encoding="off"/>
+        </div>
+    </div>
+</div>

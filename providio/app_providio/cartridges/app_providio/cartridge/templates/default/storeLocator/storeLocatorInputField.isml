@@ -1,0 +1,1 @@
+<input autofocus type="text" class="form-control" aria-required="true" aria-describedby="store-postal-code-error" id="store-postal-code"  name="postalCode" value=""  data-rule-pattern="(^\d{5}$)|(^\d{9}$)|(^\d{5}-\d{4}$)" autocomplete="nofill" required>

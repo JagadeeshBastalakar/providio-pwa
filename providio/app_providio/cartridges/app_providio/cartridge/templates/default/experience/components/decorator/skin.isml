@@ -1,0 +1,50 @@
+<!-- fonts -->
+<isloop items="${pdict.fonts}" var="font">
+    <isinclude template="${font}" />
+</isloop>
+<!-- skin variables -->
+
+<style>
+:root {
+--skin-background-color-1: ${pdict.backgroundColor1 ? pdict.backgroundColor1.value : 'initial'};
+--skin-background-color-2: ${pdict.backgroundColor2 ? pdict.backgroundColor2.value : 'initial'};
+
+--skin-main-text-color-1: ${pdict.mainTextColor1 ? pdict.mainTextColor1.value : 'initial'};
+--skin-main-text-color-2: ${pdict.mainTextColor2 ? pdict.mainTextColor2.value : 'initial'};
+--skin--color-promotional-text: ${pdict.promotionalTextColor ? pdict.promotionalTextColor.value : 'initial'};
+--skin-menu-color-1: ${pdict.menuColor1 ? pdict.menuColor1.value : 'initial'};
+--skin-menu-color-1-invert: ${pdict.menuColor1Invert ? pdict.menuColor1Invert.value : 'initial'};
+--skin-menu-color-2: ${pdict.menuColor2 ? pdict.menuColor2.value : 'initial'};
+--skin-link-color-1: ${pdict.linkColor1 ? pdict.linkColor1.value : 'initial'};
+--skin-link-color-inverse: ${pdict.linkColorInverse ? pdict.linkColorInverse.value : 'initial'};
+--skin-primary-color-2: ${pdict.primaryColor2 ? pdict.primaryColor2.value : 'initial'};
+--skin-selectbox-background-color-1: ${pdict.selectboxBackgroundColor1 ? pdict.selectboxBackgroundColor1.value : 'initial'};
+--skin-selectbox-text-color-1: ${pdict.selectboxTextColor1 ? pdict.selectboxTextColor1.value : 'initial'};
+--skin-banner-background-color-1: ${pdict.bannerBackgroundColor1 ? pdict.bannerBackgroundColor1.value : 'initial'};
+--skin-banner-text-color-1: ${pdict.bannerTextColor1 ? pdict.bannerTextColor1.value : 'initial'};
+--skin-heading-color-1: ${pdict.headingColor1 ? pdict.headingColor1.value : 'initial'};
+--skin-heading-color-1-invert: ${pdict.headingColor1Invert ? pdict.headingColor1Invert.value : 'initial'};
+--skin-price-1: ${pdict.priceColor1 ? pdict.priceColor1.value : 'initial'};
+--skin-header-bg-color: ${pdict.headerBgColor ? pdict.headerBgColor.value : 'initial'};
+--skin-header-search-text-color: ${pdict.headerSearchTextColor ? pdict.headerSearchTextColor.value : 'initial'};
+--skin-btn-text-color: ${pdict.btnTextColor ? pdict.btnTextColor.value : 'initial'};
+--skin-btn-background-color: ${pdict.btnBackgroundColor ? pdict.btnBackgroundColor.value : 'initial'};
+--skin-btn-background-hover: ${pdict.btnBackgroundHover ? pdict.btnBackgroundHover.value : 'initial'};
+--skin-btn-border-color: ${pdict.btnBorderColor ? pdict.btnBorderColor.value : 'initial'};
+--skin-input-border-color: ${pdict.inputBorderColor ? pdict.inputBorderColor.value : 'initial'};
+--skin-input-text-color: ${pdict.inputTextColor ? pdict.inputTextColor.value : 'initial'};
+--skin-review-stars-color: ${pdict.reviewStarsColor ? pdict.reviewStarsColor.value : 'initial'};
+
+--skin-header-font: '${pdict.headerfont}';
+--skin-body-font: '${pdict.bodyfont}';
+
+}
+</style>
+<isif condition="${pdict.editMode}">
+    <div style="width:100%; text-align:center; height:4em; padding-top:0.5em;">
+        <svg aria-hidden="true" style="width:3em" viewbox="0 0 24 24" >
+            <path fill="#00a1e0" d="M22.5 3.4l-1.9-1.9c-.8-.8-1.9-.8-2.6 0L16.5 3c-.2.2-.2.5 0 .6l3.9 4c.2.2.5.2.6 0L22.6 6c.7-.7.7-1.8-.1-2.6zm-7.3 1.5c-.2-.1-.5-.1-.7 0L2.5 17 1 22.2c-.2.5.3 1 .8.9l5.3-1.5H7l12.1-12c.1-.2.1-.5 0-.7l-3.9-4z"></path>
+        </svg>
+        <span>Skin settings</span>
+    </div>
+</isif>

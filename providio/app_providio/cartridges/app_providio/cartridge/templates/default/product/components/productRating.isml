@@ -1,0 +1,35 @@
+<!--- TEMPLATENAME: productRating.isml --->
+
+<isscript>
+	var assets = require('*/cartridge/scripts/assets');
+	if (pdict.bvScout) {
+		assets.addJs(pdict.bvScout);
+	}
+</isscript>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider') == 'bvReview' && pdict.bvScout}">
+	<isinclude template="bv/display/pdpsummary"/>
+<iselseif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider') == 'powerReview'}">
+	<div id="pr-reviewsnippet" class="pwr-pdp"></div>
+	<div id="pr-questionsnippet" class="pwr-pdp"></div>
+
+<iscomment> Yotpo Ratings </iscomment>
+<iselseif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider') == 'yotpo'}">
+	<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableRatings')}">
+    	<isinclude template="widget/yotpoRatingsWidget" />
+	<iselse>
+    	<isloop items="${[1, 2, 3, 4, 5]}" var="star">
+        	<i class="fa
+            	<isif condition="${product.rating >= star}">
+                fa-star
+            	<iselseif condition="${(product.rating % 1 > 0) && (Math.ceil(product.rating) >= star)}">
+                fa-star-half-o
+            	<iselse>
+                fa-star-o
+            	</isif>
+            " aria-hidden="true">
+        	</i>
+    	</isloop>
+	</isif>
+
+</isif>

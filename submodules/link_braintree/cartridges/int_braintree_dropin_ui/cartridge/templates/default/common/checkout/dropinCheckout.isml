@@ -1,0 +1,25 @@
+<div class="form-nav billing-nav payment-information js-dropin-paymentFields">
+    <div class="braintree-billing-payment-wrap"
+    data-billing-form-fields-names="${JSON.stringify(pdict.braintree.sfraBillingFormFieldsNames)}"
+    >
+    </div>
+    <div class="js-dropin-paymentOptions">
+        <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+            <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+                <isinclude template="common/checkout/paymentMethodsFields/creditCardFields" />
+            </isif>
+            <isif condition="${paymentOption.ID === 'PayPal'}">
+                <isinclude template="common/checkout/paymentMethodsFields/payPalFields" />
+            </isif>
+            <isif condition="${paymentOption.ID === 'GooglePay'}">
+                <isinclude template="common/checkout/paymentMethodsFields/googlePayFields" />
+            </isif>
+            <isif condition="${paymentOption.ID === 'Venmo'}">
+                <isinclude template="common/checkout/paymentMethodsFields/venmoFields" />
+            </isif>
+            <isif condition="${paymentOption.ID === 'ApplePay'}">
+                <isinclude template="common/checkout/paymentMethodsFields/applePayFields" />
+            </isif>
+        </isloop>   
+    </div>
+</div>

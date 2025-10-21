@@ -1,0 +1,168 @@
+@import "../variables";
+
+.country-selector-modal {
+    .modal-dialog {
+        @include media-breakpoint-up(xl-large) {
+            top: 15%;
+            transform: translateY(-15%);
+        }
+
+        @include media-breakpoint-down(xl) {
+            max-width: 100%;
+            margin: 0 auto;
+            height: 100%;
+        }
+
+        .modal-content {
+            margin: 0 auto;
+            max-width: 375px;
+
+            @include media-breakpoint-down(xl) {
+                justify-content: center;
+            }
+
+            @include media-breakpoint-up(lg) {
+                border-radius: 4px
+            }
+
+            .modal-header {
+                border: none;
+                padding: 10px 20px 0;
+                justify-content: end;
+
+                .close {
+                    padding: 0;
+                    margin: 0;
+                    font-size: 24px;
+                    z-index: 1;
+                }
+            }
+
+            .modal-body {
+                padding: 2.875rem 1.5rem 1.5rem;
+
+                @include media-breakpoint-down(xl) {
+                    width: 325px;
+                    margin: 0 auto 1rem;
+                    padding: 0;
+                }
+
+                .heading-text,
+                .heading-subtext {
+                    text-align: center;
+                }
+
+                .border {
+                    margin: 24px 0 22px;
+                    border: 1px solid $grey4 !important;
+                }
+
+                form {
+                    .form-control {
+                        font-weight: 500;
+                        line-height: normal;
+                        background: $white url(../../images/drop-down-arrow-black.svg) no-repeat;
+                        margin-bottom: 16px;
+                        background-position: center right 12px;
+                        cursor: pointer;
+                    }
+
+                    .countryLanguageField {
+                        margin-bottom: 4px;
+                        display: block;
+                    }
+
+                    .select-btn {
+                        display: flex;
+                        align-items: center;
+                    }
+
+                    .select-menu {
+                        position: relative;
+
+                        button {
+                            border: none;
+                            background: none;
+                            color: $black;
+                            font-weight: 500;
+                            line-height: normal;
+                            padding: 0;
+                        }
+
+                        .options {
+                            position: absolute;
+                            top: 32px;
+                            width: 100%;
+                            padding: 10px 0;
+                            border-radius: 4px;
+                            background: $white;
+                            border: 1px solid #ccc;
+                            display: none;
+                            max-height: 225px;
+                            overflow-y: auto;
+                            z-index: 9;
+
+                            &::-webkit-scrollbar {
+                                width: 6px;
+                            }
+
+                            &::-webkit-scrollbar-thumb {
+                                background: $grey6;
+                                border-radius: 5px;
+                            }
+
+                            .option {
+                                display: flex;
+                                cursor: pointer;
+                                padding: 3px 14px;
+                                align-items: center;
+                                background: $white;
+
+                                &:hover,
+                                &.active {
+                                    background: $grey3;
+                                }
+
+                                .option-text {
+                                    line-height: normal;
+                                }
+                            }
+                        }
+
+                        &.active {
+                            .options {
+                                display: block;
+                            }
+                        }
+
+                        &.country-select.active {
+                            z-index: 9;
+                        }
+
+                        &.defaultLanguage {
+                            pointer-events: none;
+
+                            .select-btn {
+                                background: #ccc;
+                            }
+                        }
+                    }
+
+                    .countryRegion-btn-block {
+                        margin-top: 24px;
+
+                        .btn {
+                            border-radius: 4px;
+
+                            &:focus,
+                            &:active,
+                            &:hover {
+                                box-shadow: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

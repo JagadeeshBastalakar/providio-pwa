@@ -1,0 +1,139 @@
+@import "../../../variables";
+
+.experience-pd_assets-customImageBanner {
+    height: 100%;
+}
+
+.tile-link {
+    text-decoration: none;
+}
+
+.bnr {
+    margin-bottom: 0;
+    overflow: hidden;
+    color: #2e343f;
+    position: relative;
+
+    .bnr-img {
+        padding-bottom: 85.318%;
+    }
+
+    /* Nulled Image Container */
+    &.nulled-image-container {
+        height: 100%;
+
+        picture {
+            width: 100%;
+            height: 100%;
+
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+    .bnr-caption {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        transition: opacity 0.2s 0.75s;
+        padding: 4%;
+        width: 100%;
+    }
+
+    &.bnr--xstart .bnr-caption {
+        justify-content: flex-start;
+    }
+
+    &.bnr--xcenter .bnr-caption {
+        justify-content: center;
+    }
+
+    &.bnr--xbottom .bnr-caption {
+        justify-content: flex-end;
+    }
+
+    &.bnr--ystart .bnr-caption-bg {
+        margin-left: auto;
+        max-width: 60%;
+    }
+
+    &.bnr--ycenter .bnr-caption-bg {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    &.bnr--yright .bnr-caption-bg {
+        margin-right: auto;
+    }
+}
+
+.image-hover-scale {
+    &:hover {
+        .image-container img {
+            transition: transform 0.5s ease 0.05s, opacity 0.3s;
+            transform: scale3d(1.075, 1.075, 1);
+        }
+    }
+
+    .bnr-caption [class*="bnr-text"] {
+        transition: 0.2s;
+    }
+
+    > * {
+        backface-visibility: hidden;
+    }
+
+    .bnr-img img {
+        backface-visibility: hidden;
+        image-rendering: optimizeQuality;
+        transition: transform 0.75s ease 0s, opacity 0.3s;
+        max-width: 100%;
+        vertical-align: middle;
+
+        .product-tiles-outer & {
+            height: 100%;
+        }
+    }
+}
+
+.bnr-caption-bg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 11%;
+    width: fit-content;
+
+    .bnr-text3 {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        line-height: 1em;
+
+        &.bnr-text3 {
+            margin-top: 5%;
+        }
+    }
+
+    .heading-font {
+        font-size: 1.25rem;
+        font-weight: 900;
+        line-height: 1.25rem;
+    }
+
+    .bnr-caption-bg-color {
+        position: absolute;
+        z-index: -2;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background-color: white;
+    }
+}

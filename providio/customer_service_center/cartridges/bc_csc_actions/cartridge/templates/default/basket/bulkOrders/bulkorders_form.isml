@@ -1,0 +1,46 @@
+<!--- TEMPLATENAME: address_check.isml --->
+<isdecorate template="pt_csc.isml">
+    <isset name="basket" value="${pdict.basket}" scope="page" />
+    <isset name="customer" value="${basket.getCustomer()}" scope="page" />
+    <isif condition="${!empty(pdict.validationMsg)}">
+        <ul>
+            <isloop items="${pdict.validationMsg}" var="message">
+                <li style="color:red">${message} </li>
+            </isloop>
+        </ul>
+    </isif>
+    <form method="post" enctype="multipart/form-data" action="CSCBulkOrders-Execute" id="customer-addresses"
+        name="${dw.order.BasketMgr.getBasket(pdict.basketId)}">
+        <isset name="basket" value="${pdict.basket}" scope="page" />
+        <input type="hidden" value="${basket.UUID}" name="basket_id" id="basket_id" />
+        <p>
+            <label for="addressess">Bulk Order</label>
+            <input type="file" name="addressess" id="addressess" /><br />
+        </p>
+        <hr />
+        <input type="submit" name="Upload Addressess" />
+    </form>
+    <br />
+    <br />
+    <br />
+    <div class="slds-text-heading--medium">Uploaded CSV</div>
+    <isset name="address" value="${basket.getBillingAddress()}" scope="page" />
+    <isinclude template="basket/bulkOrders/bulkorders_form_result.isml" />
+
+    <isif condition="${basket.shipments.length == 1}">
+        <div class="slds-text-heading--medium">Shipping Address</div>
+    </isif>
+    ***********************************************************<br>
+    <!--- loop through shipments --->
+    <isloop items="${basket.shipments}" var="shipment">
+        <isif condition="${shipment.ID == 'me'}">
+            <b>Default Shipment</b>
+        <iselse/>
+            <b>
+                <isprint value="${shipment.ID}">
+            </b>
+        </isif>
+        <isset name="address" value="${shipment.getShippingAddress()}" scope="page" />
+        <isinclude template="basket/bulkOrders/bulkorders_form_result.isml" />
+    </isloop>
+</isdecorate>

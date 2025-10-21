@@ -1,0 +1,36 @@
+trigger:
+- none
+
+pr:
+  branches:
+    include:
+      - '*'
+
+jobs:
+- job: ValidatePullRequest
+  displayName: 'Validate Pull Request'
+  pool:
+    vmImage: 'ubuntu-latest'
+
+  steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.16.0'
+    displayName: 'Install Node.js'
+
+  - script: |
+      fullBranchName=$(System.PullRequest.SourceBranch)
+      branchName=${fullBranchName#refs/heads/}
+      echo "Branch name to validate: $branchName"
+      if [[ ! "$branchName" =~ ^(feature|bugfix|release|hotfix)\/[A-Za-z0-9._-]+$ ]]; then
+        echo "Branch name '$branchName' does not match the naming convention."
+        exit 1
+      fi
+      echo "Branch name '$branchName' matches the naming convention."
+    displayName: 'Check Branch Name'
+
+  - script: |
+      cd '$(Build.SourcesDirectory)/providio-pwa/providio-pwa-kit'
+      npm install
+      npm run lint
+    displayName: 'Run Lint'

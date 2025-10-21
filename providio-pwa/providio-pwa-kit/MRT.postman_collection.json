@@ -1,0 +1,61 @@
+{
+	"info": {
+		"_postman_id": "1714b41a-7caa-4acf-9db8-bdd09e760656",
+		"name": "MRT",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "3563735"
+	},
+	"item": [
+		{
+			"name": "Providio",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{MRT_KEY}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"STRIPE_PUBLISHABLE_KEY\": {\"value\": \"pk_test_lJovUMbZYNKbJovuHbOA7kJe\"},\r\n    \"STRIPE_SECRET_KEY\": {\"value\": \"sk_test_C0SnWtsFnUhmwny8niBKiWE5\"}\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://cloud.mobify.com/api/projects/providio/target/jag/env-var/",
+					"protocol": "https",
+					"host": [
+						"cloud",
+						"mobify",
+						"com"
+					],
+					"path": [
+						"api",
+						"projects",
+						"providio",
+						"target",
+						"jag",
+						"env-var",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

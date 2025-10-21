@@ -1,0 +1,16 @@
+<isset name="product" value="${'product' in this && !empty(product) ? product : pdict.product}" scope="page" />
+
+<div class="header-attributes">
+    <isloop items="${product.attributes}" var="attributeGroup" status="level1LoopState">
+        <isif condition="${attributeGroup.ID === 'headerAttributes'}">
+            <isloop items="${attributeGroup.attributes}" var="attribute" status="level2LoopState">
+                <div class="attribute-values">
+                    <!---
+                    <span class="attribute-value-label">${attribute.label}:</span>
+                    --->
+                    <isinclude template="product/components/attributeValue" />
+                </div>
+            </isloop>
+        </isif>
+    </isloop>
+</div>

@@ -1,0 +1,30 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/videoComponent.js');
+    assets.addCss('/css/experience/components/pd_assets/videoComponent.css')
+</isscript>
+
+<div class = "experience-pd_assets-videoComponent">
+<isif condition = ${pdict.videoModalPopup}>
+<div class="video-modal-outer d-flex justify-content-center align-items-center" style = 'background-image:url("${pdict.videoPoster.src.desktop}")' role="img" aria-label="null">
+    <a data-toggle="modal" data-target="${'#'}${pdict.modalUUID}">
+        <i class="fa fa-youtube-play" aria-hidden="true"></i>
+    </a>
+    <div id="${pdict.modalUUID}" class="modal fade ">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content ">
+                <div class="modal-header">
+                    <h2 class="modal-title">Video</h2>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body ">
+                    <isinclude template="experience/components/pd_assets/videoComponent" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>   
+<iselse> 
+    <isinclude template="experience/components/pd_assets/videoComponent" />
+</isif>
+</div>

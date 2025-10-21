@@ -1,0 +1,66 @@
+openapi: 3.0.0
+info:
+    version: 1.0.0
+    title: Guest Order API
+servers:
+    - url: https://{shortCode}.api.commercecloud.salesforce.com/shopper/auth/v1/organizations/{organizationId}
+      description: Dynamic server with organization and shortCode as variables
+      variables:
+          shortCode:
+              default: kv7kzm78   # Default value
+              description: The shortcode for the environment
+          organizationId:
+              default: f_ecom_zzqi_002  # Default value
+              description: The organization ID
+components:
+    securitySchemes:
+        ShopperToken:
+            type: oauth2
+            flows:
+                authorizationCode:
+                    authorizationUrl: '{server}/oauth2/authorize'
+                    tokenUrl: '{server}/oauth2/token'
+                    scopes:
+                        c_guestOrder_rw: Read order information
+paths:
+    /{orderNo}:
+        get:
+            summary: "Gets a guest order by order number and 2 other factors."
+            operationId: getGuestOrder
+            parameters:
+                - in: path
+                  name: orderNo
+                  required: true
+                  schema:
+                      type: string
+                - in: query
+                  name: c_email
+                  required: true
+                  schema:
+                      type: string
+                - in: query
+                  name: c_postalCode
+                  required: true
+                  schema:
+                      type: string
+                - in: query
+                  name: c_subAPI
+                  required: false
+                  schema:
+                      type: string
+                - in: query
+                  name: c_lines
+                  required: false
+                  schema:
+                      type: string
+                - in: query
+                  name: siteId
+                  required: true
+                  schema:
+                      type: string
+                      minLength: 1
+            responses:
+                200:
+                    description: OK
+security:
+    - ShopperToken: ["c_guestOrder_rw"]

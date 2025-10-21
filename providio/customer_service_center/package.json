@@ -1,0 +1,16 @@
+{
+  "name": "bc_csc_actions",
+  "version": "1.0.0",
+  "description": "CSC customization for Commerce Cloud",
+  "main": "index.js",
+  "scripts": {
+    "upload": "sgmf-scripts --upload",
+    "uploadCartridge": "sgmf-scripts --uploadCartridge bc_csc_actions",
+    "watch": "sgmf-scripts --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "sgmf-scripts": "^2.4.1"
+  }
+}

@@ -1,0 +1,9 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="reviewsProvider" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('reviewsProvider')}" scope="page" />
+
+<div class="plp-pd-product-tile">
+    <div class="product" data-pid="${product.id}" 
+	${!empty(reviewsProvider) && reviewsProvider == 'powerReview' ? 'data-prpid=' + (product.prpid || '') : ''}>
+	    <isinclude template="product/productTile" />
+	</div>
+</div>

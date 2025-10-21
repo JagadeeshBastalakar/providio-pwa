@@ -1,0 +1,9 @@
+{
+    "endpoints": [
+      {
+        "endpoint": "getContentAsset",
+        "schema": "schema.yaml",
+        "implementation": "script"
+      }
+    ]
+}

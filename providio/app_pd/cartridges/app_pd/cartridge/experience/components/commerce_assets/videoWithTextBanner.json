@@ -1,0 +1,96 @@
+{
+  "name": "Video with Text or Banner",
+  "description": "Select Video with Text or Banner",
+  "group": "commerce_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "video",
+      "name": "video",
+      "attribute_definitions": [
+        {
+          "id": "videoUrl",
+          "name": "video url",
+          "description": "Add url of the video",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "bannerImage",
+      "name": "BannerImage",
+      "attribute_definitions": [
+        {
+          "id": "image",
+          "name": "image",
+          "description": "This is banner image",
+          "type": "image",
+          "required": false
+        },
+        {
+            "id": "imageAltText",
+            "name": "Image Alt Text",
+            "description": "This is the",
+            "type": "string",
+            "required": false
+        },
+        {
+            "id": "imageLink",
+            "name": "Image link",
+            "description": "This is hyperlink on image",
+            "type": "url",
+            "required": false
+        }
+      ]
+    },
+    {
+      "id": "textContent",
+      "name": "Text Content",
+      "attribute_definitions": [
+      	{
+          "id": "backgroundColor",
+          "name": "Background color",
+          "description": "Background color",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "textColor",
+          "name": "Text color",
+          "description": "Text color",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "description": "Content Heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "subHeading",
+          "name": "Sub heading",
+          "description": "Sub heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "buttonText",
+          "name": "Button text",
+          "description": "Button text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "buttonUrl",
+          "name": "Button url",
+          "description": "Button url",
+          "type": "url",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

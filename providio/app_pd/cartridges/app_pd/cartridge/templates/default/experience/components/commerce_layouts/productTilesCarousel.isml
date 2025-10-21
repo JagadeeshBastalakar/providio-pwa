@@ -1,0 +1,17 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/productTilesCarousel.js')
+    assets.addCss('/css/experience/components/commerceLayouts/productTilesCarousel.css');
+</isscript>
+
+<div class="container mb-4">
+	<isif condition="${pdict.heading}">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="text-center carousel-title my-3">${pdict.heading}</h3>
+            </div>
+        </div>
+    </isif>
+
+    <isprint value="${pdict.regions.slides.setClassName("producttiles-carousel").render()}" encoding="off"/>
+</div>

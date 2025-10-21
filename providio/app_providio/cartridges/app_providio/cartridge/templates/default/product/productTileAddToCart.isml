@@ -1,0 +1,29 @@
+<isset name="attr" value="${pdict.product && pdict.product.variationAttributes && pdict.product.variationAttributes[1]}" scope="page" />
+<isset name="varCount" value="${pdict.product && pdict.product.variationAttributes && pdict.product.variationAttributes.length}" scope="page" />
+<div class="plp-size-list js-plp-size-list d-none">
+    <ul>
+        <isif condition="${attr && attr.values}">
+            <isloop items="${attr.values}" var="attrValue">
+                <li class = "d-flex justify-content-center ${!attrValue.selectable ? 'unselectable' : ''}">
+                    <button class="js-size-swatch-list-button"
+                        data-pid="${attrValue.id}" data-url="${attrValue.url}"
+                        data-attr-value="${attrValue.value ? attrValue.value : ''}"
+                        data-label-soldout="${''}"
+                        ${!attrValue.selectable ? 'disabled' : ''}
+                        ${attrValue.selected ? 'selected' : ''}
+                    >
+                    <isprint value="${attrValue.displayValue}"/>
+                    </button>
+                </li>
+            </isloop>
+        </isif>
+    </ul>
+</div>
+
+<button class="btn btn-outline-primary select-button js-select-button d-none hidden-md-down ${pdict.product.stockNotAvailable ? 'hide-atc' : ''} ${varCount < 2 ? 'unselectable' : ''} ${(pdict.product.showQuickView !== false && !pdict.display.showQuickView !== false) ? 'w-50':'w-100'} " data-addtocart="${Resource.msg('button.producttile.addtobag','common',null)}" data-select="${Resource.msg('button.producttile.select','product',null)}">
+    <span class="button-content">${Resource.msg('button.producttile.addtobag','common',null)}</span>
+</button>
+
+<button class="btn btn-outline-primary add-to-cart js-pt-add-to-cart d-none hidden-md-down ${pdict.product.stockNotAvailable ? 'hide-atc' : ''} ${(pdict.product.showQuickView !== false && !pdict.display.showQuickView !== false) ?'w-50':'w-100'} " data-pid="${varCount < 2 ? pdict.product.id : ''}">
+    <span class="button-content">${Resource.msg('button.producttile.addtobag','common',null)}</span>
+</button>

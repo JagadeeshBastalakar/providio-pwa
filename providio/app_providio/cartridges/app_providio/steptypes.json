@@ -1,0 +1,105 @@
+{
+    "step-types": {
+        "chunk-script-module-step": [
+            {
+                "@type-id": "custom.CJProductFeed",
+                "description": "Generates commission Junction Feed",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "@supports-parallel-execution": "false",
+                "module": "app_providio/cartridge/scripts/jobsteps/cjProductFeed.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "chunk-size": 1000,
+                "transactional": "false",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "Locale",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true
+                        },
+                        {
+                            "@name": "FileName",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true,
+                            "default-value": "Product_Feed.tsv"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            },
+            {
+                "@type-id": "custom.GenerateGoogleFeed",
+                "description": "Generates Google Feed",
+                "@supports-site-context": "true",
+                "@supports-organization-context": "false",
+                "@supports-parallel-execution": "false",
+                "module": "app_providio/cartridge/scripts/googlefeed/jobsteps/googleProductExport.js",
+                "before-step-function": "beforeStep",
+                "total-count-function": "getTotalCount",
+                "read-function": "read",
+                "process-function": "process",
+                "write-function": "write",
+                "after-chunk-function": "afterChunk",
+                "after-step-function": "afterStep",
+                "chunk-size": 1000,
+                "transactional": "false",
+                "parameters": {
+                    "parameters": [
+                        {
+                            "@name": "Locale",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true
+                        },
+                        {
+                            "@name": "FileFormat",
+                            "@type": "string",
+                            "@required": false,
+                            "@trim": true,
+                            "default-value": "tsv"
+                        },
+                        {
+                            "@name": "crunchyRollCustomization",
+                            "@type": "boolean",
+                            "@required": false,
+                            "@trim": true,
+                            "default-value": "false"
+                        }
+                    ]
+                },
+                "status-codes": {
+                    "status": [
+                        {
+                            "@code": "ERROR",
+                            "description": "Used when an error occurred."
+                        },
+                        {
+                            "@code": "OK",
+                            "description": "Used when everything went well."
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

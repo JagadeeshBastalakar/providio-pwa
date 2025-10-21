@@ -1,0 +1,45 @@
+@import "../../../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../../../utilities/globalmixins";
+
+.pd-slick-carousel {
+	margin: 0 -0.781rem;
+
+	.plp-pd-product-tile {
+		padding: 0 0.625rem;
+		margin-bottom: 1.875rem;
+
+		.product-tile {
+			border: 1px solid #ccc;
+		}
+
+		@include media-breakpoint-down(sm) {
+			margin-bottom: 1.25rem;
+		}
+	}
+
+	.slick-list {
+		padding: 0 25% 0 0;
+
+		@include media-breakpoint-up(md) {
+			padding: 0;
+		}
+
+	}
+
+	@include roundedSlickArrow;
+}
+
+.slick-slide {
+	height: auto;
+	margin: 0.188rem;
+}
+
+.multi-image-container {
+	.heading {
+		font-size: 24px;
+		margin-bottom: 20px;
+		text-align: center;
+	}
+}

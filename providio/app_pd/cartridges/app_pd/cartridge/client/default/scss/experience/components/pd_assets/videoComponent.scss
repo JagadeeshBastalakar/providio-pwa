@@ -1,0 +1,47 @@
+@import "../../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.experience-pd_assets-videoComponent {
+    height: 100%;
+    width: 100%;
+}
+
+.embed-responsive {
+    height: 100%;
+
+    video,
+    iframe {
+        object-fit: cover;
+    }
+}
+
+.video-modal-outer {
+    background-position : center center;
+    background-repeat : no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 600px;
+
+    a {
+        transform: translate(50%,50%);
+
+        img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+
+        i {
+            transition: background-color 0.3ms linear;
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: $xl-font-size;
+            color: var(--color-slightly-darker-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}

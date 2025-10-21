@@ -1,0 +1,5 @@
+<isif condition="${pdict.prPages && pdict.prPages.indexOf(pdict.action) > -1 && pdict.isOrderConfirmationPage == 'false'}">
+    <script src="https://ui.powerreviews.com/stable/4.1/ui.js" async></script>
+<iselseif condition="${pdict.prPages && pdict.prPages.indexOf(pdict.action) > -1 && pdict.isOrderConfirmationPage == 'true'}" >
+    <script type="text/javascript" src="https://static.powerreviews.com/t/v1/tracker.js" async></script>
+</isif>

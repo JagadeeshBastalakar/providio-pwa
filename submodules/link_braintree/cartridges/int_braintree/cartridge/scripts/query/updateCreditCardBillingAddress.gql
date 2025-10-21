@@ -1,0 +1,20 @@
+mutation UpdateCreditCardBillingAddress ($input: UpdateCreditCardBillingAddressInput!) {
+    updateCreditCardBillingAddress (input: $input) {
+        billingAddress {
+            company
+            addressLine1
+            addressLine2
+            fullName
+            adminArea2
+            adminArea1
+            postalCode
+            countryCode
+            phoneNumber
+        }
+        verification {
+            id
+            legacyId
+            status
+        }
+    }
+}

@@ -1,0 +1,66 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<isset name="enableStorePickUp" value="${pdict.enableStorePickUp  || require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}" scope="pdict"/>
+
+<isif condition="${pdict.enableStorePickUp}">
+    <isset name="storeinventoryATS" value="${pdict.product.productStoreInventory}" scope="page"/>
+    <isset name="store" value="${pdict.store}" scope="page"/>
+    <isif condition="${!store || !storeinventoryATS}" >
+        <isset name="store" value="${session.custom.storeId ? require('dw/catalog/StoreMgr').getStore(session.custom.storeId) : null}" scope="page"/>
+        <isset name="inventoryList" value="${store && store.custom.inventoryListId ? require('dw/catalog/ProductInventoryMgr').getInventoryList(store.custom.inventoryListId) : null}" scope="page"/>
+        <isset name="storeinventoryATS" value="${inventoryList && inventoryList.getRecord(pdict.product.id) ? inventoryList.getRecord(pdict.product.id).stockLevel.value : null}" scope="page"/>
+    </isif>
+
+    <isif condition="${product.productType != 'bundle' && product.productType != 'set'}">
+        <div class="pickupInStore-deliveryOptions">
+            <div class=" label-inline home-delivery d-flex mb-1">
+                <input id="delivery-options-home" type="radio" class="delivery-option pdp-delivery-options-home" name="delivery_option_${pdict.product.uuid}" value="home"
+                    ${((typeof storeinventoryATS == 'undefined') || empty(storeinventoryATS) || storeinventoryATS < 1) ? 'checked' : '' } />
+                <label for="delivery-options-home"><isprint value="${Resource.msg('cart.store.homedelivery', 'checkout', null)}" encoding="off" /></label>
+            </div>
+
+            <div class=" label-inline instore-delivery">
+                <div class="d-flex ${!empty(session.custom.storeId) ? '' : 'find-a-store'}">
+                    <input id="delivery-options-store" type="radio" class="delivery-option pdp-delivery-options-store" value="store" name="delivery_option_${pdict.product.uuid}"
+                        ${((typeof storeinventoryATS == 'undefined') || empty(storeinventoryATS) || storeinventoryATS < 1) ? 'disabled' : 'checked'} />
+                    <label for="delivery-options-store"><isprint value="${Resource.msg('cart.store.instorepickup', 'checkout', null)}" encoding="off" /></label>
+                </div>
+
+                <iscomment>Store Address</iscomment>
+                <div class="col-sm-12 pl-4 pdp-storedetails ${!empty(session.custom.storeId) ? '' :'d-none'}">
+                    <div class="selected-store-address" data-store-id="${store ? store.ID : '' }">
+                        <isif condition="${store}" >
+                            <isprint value="${store.address1}"/><br />
+                            <isprint value="${store.city}"/><isif condition="${store.city != null && store.stateCode != null}">,</isif> <isprint value="${store.stateCode}"/> <isprint value="${store.postalCode}"/>
+                        </isif>
+                    </div>
+                    <isset name="status" value="" scope="page" />
+                    <isset name="statusText" value="" scope="page" />
+                    <isif condition="${!pdict.product.readyToOrder}">
+                        <isset name="status" value="select-style" scope="page" />
+                        <isset name="statusText" value="${Resource.msg('info.selectforstock', 'product', 'Select Styles for Availability')}" scope="page" />
+                    <iselse/>
+                        <isif condition="${(typeof storeinventoryATS !== 'undefined') && !empty(storeinventoryATS) && storeinventoryATS >= 1}">
+                            <isset name="status" value="store-in-stock" scope="page" />
+                            <isset name="statusText" value="${StringUtils.format(Resource.msg('global.instock', 'checkout', null))}" scope="page" />
+                        <iselseif condition="${!empty(session.custom.storeId)}">
+                            <isset name="status" value="store-error" scope="page" />
+                            <isset name="statusText" value="${StringUtils.format(Resource.msg('cart.store.notavailable', 'checkout', null))}" scope="page" />
+                        </isif>
+                    </isif>
+                    <div class="selected-store-availability " data-status="${status}">${statusText}</div>
+                </div>
+                <div class="col-sm-12 pl-4 pr-0 change-storelink">
+                    <a href="${URLUtils.url('Stores-Find', 'isFindInStoreModal', true, 'productID', pdict.product.id)}"  class="btn-find-in-store store-init mb-5"
+                        data-toggle="modal"
+                        data-target="#findInStoreModal">
+                            <isif condition="${!empty(session.custom.storeId)}">
+                                <isprint value="${Resource.msg('button.change.store', 'instorePickup', null)}" />
+                            <iselse/>
+                                <span><isprint value="${Resource.msg('button.find.a.store', 'common', null)}" /></span>
+                            </isif>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isif>

@@ -1,0 +1,148 @@
+<div class="product-gift-certificate">
+    <isif condition="${pdict.action == 'update'}">
+        <h2><isprint value="${Resource.msg('cart.edit.giftcert.heading','giftcert',null)}" /> </h2>
+    </isif>
+
+    <div class="error error-gift-certificate"></div>
+    <div class="required-div">
+        <isprint value="${Resource.msg('required.label', 'forms', null)}" encoding="on" />
+    </div>
+
+    <form action="${pdict.actionUrl}" class="giftcert" method="POST" name="giftcert-purchase-form">
+       <div class="form-group ${!!pdict.giftCertForm.purchase.amount.mandatory === true? 'required': ''}">
+            <label class="form-control-label" for="giftcert_purchase_amount">
+                <isprint value="${pdict.giftCertForm.purchase.amount.label}" encoding="htmlcontent" />
+            </label>
+            <div class="input-group select-dropdown">
+                <iscomment> <select id="giftcert_purchase_amount" class="form-control" <isprint value=${pdict.giftCertForm.purchase.amount.attributes} encoding="off" />>
+>
+                    <isloop var="option" items="${pdict.amountArray}">
+                        <option value="${option.amount}">
+                            <isprint value="${option.formattedAmount}" encoding="on" />
+                        </option>
+                    </isloop>
+                </select> </iscomment>
+                <input type="hidden" class="giftvalue-update form-control" value="" id="giftcert_purchase_amount" <isprint value=${pdict.giftCertForm.purchase.amount.attributes} encoding="off" />>
+                <div class="amountdropdown-list">
+                    <div class="giftvalue-update" value="" id="div_giftcert_purchase_amount"></div>
+                    <ul class="gift-amount" id="gift-amount">
+                        <isloop var="option" items="${pdict.amountArray}">
+                            <li value="${option.amount}">
+                                <isprint value="${option.formattedAmount}" encoding="on" />
+                            </li>
+                        </isloop>
+                    </ul>
+                </div>
+            </div>
+            <div class="invalid-feedback" id="form-amount-error"></div>
+        </div>
+        <div class="form-group ${!!pdict.giftCertForm.purchase.recipient.mandatory === true? 'required': ''}">
+            <label class="form-control-label" for="giftcert_purchase_recipient">
+                <span>&#42;</span>
+                <isprint value="${pdict.giftCertForm.purchase.recipient.label}" encoding="htmlcontent" />
+            </label>
+            <div class="w-100">
+                <input
+                type="text"
+                class="form-control"
+                id="giftcert_purchase_recipient"
+                placeholder="${Resource.msg('recipient.placeholder','forms',null)}"
+                data-missing-error="${Resource.msg('error.message.recipient','forms',null)}"
+                aria-describedby="form-recipient-error"
+                <isprint value=${pdict.giftCertForm.purchase.recipient.attributes} encoding="off" />>
+                <div class="invalid-feedback" id="form-recipient-error"></div>
+            </div>
+        </div>
+
+
+        <div class="form-group ${!!pdict.giftCertForm.purchase.from.mandatory === true? 'required': ''}">
+            <label class="form-control-label" for="giftcert_purchase_from">
+                <span>&#42;</span>
+                <isprint value="${pdict.giftCertForm.purchase.from.label}" encoding="htmlcontent" />
+            </label>
+            <div class="w-100">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="giftcert_purchase_from"
+                    placeholder="${Resource.msg('fromname.placeholder','forms',null)}"
+                    value= "<isprint value=${pdict.giftCertForm.purchase.from.htmlValue} encoding="on" />"
+                    data-missing-error="${Resource.msg('error.message.fromname','forms',null)}"
+                    aria-describedby="form-from-error"
+                    <isprint value=${pdict.giftCertForm.purchase.from.attributes} encoding="off" />>
+                    <div class="invalid-feedback" id="form-from-error"></div>
+            </div>
+        </div>
+
+        <div class="form-group position-relative">
+            <label for="giftcert_purchase_message">
+                <isprint value="${pdict.giftCertForm.purchase.message.label}" encoding="htmlcontent" />
+            </label>
+            <div class="textarea-container">
+                <textarea name="${pdict.giftCertForm.purchase.message.htmlName}" class="form-control js-textarea-with-count" id="giftcert_purchase_message" rows="3" maxlength="350" placeholder="${Resource.msg('giftmessage.placeholder','forms',null)}" <isprint value="${pdict.giftCertForm.purchase.message.attributes}" encoding="off" />><isprint value="${pdict.giftCertForm.purchase.message.value && pdict.giftCertForm.purchase.message.value.trim() || ''}" encoding="off" /></textarea>
+                <div class="field-note js-textarea-note" id="giftNote"></div>
+            </div>
+        </div>
+
+        <div class="form-group ${!!pdict.giftCertForm.purchase.recipientEmail.mandatory === true? 'required': ''}">
+            <label class="form-control-label receipient-label" for="giftcert_purchase_recipientEmail">
+                <span>&#42;</span>
+                <isprint value="${pdict.giftCertForm.purchase.recipientEmail.label}" encoding="htmlcontent" />
+            </label>
+            <div class="w-100">
+            <input type="email" id="giftcert_purchase_recipientEmail" required aria-required="true" class="form-control required" aria-describedby="form-recipientEmail-error"
+                data-missing-error="${Resource.msg('error.message.recipient.email','forms',null)}"
+                data-pattern-mismatch="${Resource.msg('error.message.recipient.email','forms',null)}"
+                placeholder="${Resource.msg('giftcert.text.recipient.email','forms',null)}"
+                <isprint value=${pdict.giftCertForm.purchase.recipientEmail.attributes} encoding="off" />>
+                <div class="invalid-feedback" id="form-recipientEmail-error"></div>
+            </div>
+        </div>
+
+        <div class="form-group ${!!pdict.giftCertForm.purchase.confirmRecipientEmail.mandatory === true? 'required': ''}">
+            <label class="form-control-label" for="giftcert_purchase_confirmRecipientEmail">
+                <span>&#42;</span>
+                <isprint value="${pdict.giftCertForm.purchase.confirmRecipientEmail.label}" encoding="htmlcontent" />
+            </label>
+            <div class="w-100">
+                <input
+                    type="email"
+                    class="form-control"
+                    id="giftcert_purchase_confirmRecipientEmail"
+                    data-missing-error="${Resource.msg('error.message.confirmemail','forms',null)}"
+                    data-pattern-mismatch="${Resource.msg('error.message.confirmemail','forms',null)}"
+                    placeholder="${Resource.msg('giftcert.label.check','forms',null)}"
+                    aria-describedby="form-email-confirm-error"
+                    <isprint value=${pdict.giftCertForm.purchase.confirmRecipientEmail.attributes} encoding="off" />>
+                    <div class="invalid-feedback" id="form-email-confirm-error"></div>
+            </div>
+        </div>
+
+        <div class="form-group required scheduled-date">
+            <label class="form-control-label" for="giftcert_purchase_date">
+                <isprint value="${Resource.msg('giftcert.scheduled.date.label', 'forms', null)}" encoding="on" />
+            </label>
+             <div class="date-input">
+                <input type="date" id="calendar" name="date" max="" class="form-control"
+                    aria-describedby="form-date-error"
+                    data-missing-error="${Resource.msg('error.message.recipient.email','forms',null)}">
+                    <div class="invalid-feedback" id="form-date-error"></div>
+                <span>
+                    <isprint value="${Resource.msg('giftcert.text.scheduled.date', 'forms', null)}" encoding="on" />
+                </span>
+            </div>
+        </div>
+
+        <isif condition="${pdict.action == 'update'}">
+            <button type="submit" class="btn btn-block btn-primary update-gift-certificate">
+                ${Resource.msg('gitfcert.purchase.update','giftcert',null)}
+            </button>
+        <iselse/>
+            <button type="submit" class="btn btn-block btn-primary addto-cartbtn">
+                ${Resource.msg('gitfcert.purchase.submit','giftcert',null)}
+            </button>
+        </isif>
+
+        <input type="hidden" class="csrfTokenValue" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+    </form>
+</div>

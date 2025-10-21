@@ -1,0 +1,41 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/dynamicCategoryBanner.css');
+</isscript>
+
+<div class="category-banner hero">
+    <div class="category-banner-image-wrapper align-self-start ">
+        <isif condition="${(pdict.desktopCategoryImage && pdict.desktopCategoryImage.src.desktop) || (pdict.mobileCategoryImage && pdict.mobileCategoryImage.src.mobile)}">
+            <picture class="banner-image d-block ">
+                <source
+                    srcset="${pdict.desktopCategoryImage.src.desktop}"
+                    media="(min-width: 768px)"
+                    style="--focal-point-x:${pdict.desktopCategoryImage.focalPointX}; --focal-point-y:${pdict.desktopCategoryImage.focalPointY}"
+                />
+                <img
+                    src="${pdict.mobileCategoryImage.src.mobile}" class ="w-100"
+                    style="--focal-point-x:${pdict.mobileCategoryImage.focalPointX}; --focal-point-y:${pdict.mobileCategoryImage.focalPointY}"
+                />
+            </picture>
+        <iselse/>
+            <picture class="banner-image d-block ">
+                <source
+                    srcset="${pdict.desktopCategoryImage}"
+                    media="(min-width: 768px)"
+                    style="--focal-point-x:${pdict.desktopCategoryImage.focalPointX}; --focal-point-y:${pdict.desktopCategoryImage.focalPointY}"
+                />
+                <img
+                    src="${pdict.mobileCategoryImage}" class ="w-100"
+                    style="--focal-point-x:${pdict.mobileCategoryImage.focalPointX}; --focal-point-y:${pdict.mobileCategoryImage.focalPointY}"
+                />
+            </picture>
+        </isif>
+    </div>
+    <div class="category-banner-overlay-wrapper">
+            <div class="category-banner-overlay-inner">
+                <h1 class="header page-title">
+                    <isprint value="${pdict.heading ? pdict.heading : ''}" encoding="off"/>
+                </h1>
+            </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<isset name="braintreePayPalPaymentMehtodId" value="${paymentOption.ID}" scope="page" />
+
+<div data-method-id="${braintreePayPalPaymentMehtodId}" class="tab-pane paypal-content js_dropin_paypalContent" id="paypal-content" role="tabpanel" data-paypal-is-hide-continue-button="${pdict.braintree.paypalConfig.isNeedHideContinueButton}">
+    <fieldset class="payment-form-fields">
+        <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="${braintreePayPalPaymentMehtodId}" />
+        <input id="braintreePaypalEmail" type="hidden" name="braintreePaypalEmail" value=""/>
+        <input id="braintreePayPalNonce" type="hidden" name="braintreePaypalNonce" value="${pdict.braintree.paypalConfig.braintreePaymentMethodNonce}"/>
+        <input id="braintreeDropinIsPayPalBillingAddressExist" type="hidden" name="braintreeDropinIsPayPalBillingAddressExist" value=""/>
+        <input type="hidden" name="braintreePaypalBillingAddress"/>
+        <input type="hidden" name="braintreePaypalRiskData" value=""/>
+    </fieldset>
+</div>

@@ -1,0 +1,90 @@
+<div class="row justify-content-center">
+	<div class="col-12 my-3 my-md-3">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 p-0 pr-md-3 pl-md-3">
+					<div class="pb-0">
+						<isinclude template="account/profileCard" />
+					</div>
+					<div class="pb-0">
+						<isif condition="${!pdict.account.isExternallyAuthenticated}">
+							<isinclude template="account/passwordCard" />
+						</isif>
+					</div>
+				</div>
+				<div class="col-md-6 p-0 pl-md-3 pr-md-3">
+					<isinclude template="account/addressBookCard" />
+					<div>
+						<isif
+							condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'braintree'}">
+							<isinclude template="braintree/account/paymentsBlock" />
+							<iselseif
+								condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') != 'adyen'}" />
+							<isinclude template="account/paymentCard" />
+						</isif>
+					</div>
+					<div>
+						<isif
+							condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') == 'ordergroove'}">
+							<isinclude template="account/subscriptionCard" />
+						</isif>
+					</div>
+				</div>
+			</div>
+
+			<isif condition="${pdict.account.wishlist}">
+				<div class="row">
+					<div class="col-12 p-0 px-md-3">
+						<!---Wishlist--->
+						<div class="wishlist-account-card"
+							data-error-msg="${Resource.msg('wishlist.removefromwishlist.failure.msg', 'wishlist', null)}">
+							<isinclude template="account/wishlist/listCards" />
+						</div>
+					</div>
+				</div>
+			</isif>
+
+			<div class="row">
+				<div class="col-12 p-0 px-md-3">
+					<isif condition="${pdict.account && pdict.account.orderHistory}">
+						<div class='orderHistory'>
+							<isset name="order" value="${pdict.account.orderHistory}" scope="page" />
+							<isinclude template="account/order/orderHistoryCard" />
+						</div>
+					<iselse/>
+						<div class="card">
+							<div class="card-body">
+								<div class="account-header">
+									<h2 class="pull-left">
+										<isprint value="${Resource.msg('label.orderhistory', 'account', null)}" />
+									</h2>
+								</div>
+								<div>
+									<div class="text-center">
+										<isprint value="${Resource.msg('link.orderhistory.empty.text', 'account', null)}" />
+									</div>
+								</div>
+							</div>
+						</div>
+					</isif>
+
+					<!--- Avalara --->
+					<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isExemptionCertifiateEnabled') === true}">
+						<isif
+							condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('taxProvider') == 'avatax' && pdict.customer.registeredUser}">
+							<isinclude template="avatax/certificates/sfAccCert" />
+						</isif>
+					</isif>
+				</div>
+			</div>
+			<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isGiftCertEnabled')}">
+				<div class="row">
+					<div class="col-12">
+						<!---Gift Cards--->
+						<isinclude template="account/giftCard" />
+					</div>
+				</div>
+			</isif>
+		</div>
+	</div>
+</div>

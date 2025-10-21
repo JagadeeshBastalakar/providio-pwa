@@ -1,0 +1,72 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.form.processor.braintree_paypal",
+            "script": "./cartridge/scripts/hooks/payment/processor/paypal_form_processor.js"
+        },
+        {
+            "name": "dw.order.calculate",
+            "script": "./cartridge/scripts/hooks/cart/calculate.js"
+        },
+        {
+            "name": "dw.ocapi.shop.content_search.modifyGETResponse",
+            "script": "./cartridge/scripts/hooks/ocapi/contentSearch.js"
+        },
+        {
+            "name": "dw.ocapi.shop.gift_certificate.beforePOST",
+      	    "script": "./cartridge/scripts/giftcertificate/gift_certificate_hooks.js"
+        },
+        {
+            "name": "dw.ocapi.shop.gift_certificate.modifyPOSTResponse",
+      	    "script": "./cartridge/scripts/giftcertificate/gift_certificate_hooks.js"
+        },
+        {
+            "name": "app.template.afterFooter",
+            "script": "./cartridge/scripts/template/includeCountries.js"
+        },
+        {
+            "name": "app.template.afterFooter",
+            "script": "./cartridge/scripts/addressAutocomplete/afterFooter.js"
+        },
+        {
+			"name": "app.template.htmlHead",
+			"script": "./cartridge/scripts/hooks/gtm/gtmhooks.js"
+		},
+        {
+            "name": "app.template.domInject",
+            "script": "./cartridge/scripts/hooks/gtm/gtmhooks.js"
+        },
+		{
+			"name": "app.template.beforeHeader",
+			"script": "./cartridge/scripts/hooks/gtm/gtmhooks.js"
+		},
+		{
+			"name": "app.server.registerRoute",
+			"script": "./cartridge/scripts/hooks/gtm/gtmhooks.js"
+		},
+        {
+            "name": "app.payment.processor.basic_gift_certificate",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_gift_certificate"
+        },
+        {
+            "name": "app.payment.form.processor.basic_gift_certificate",
+            "script": "./cartridge/scripts/hooks/payment/processor/basic_gift_certificate_processor"
+        },
+        {
+            "name": "app.template.hreflang",
+            "script": "./cartridge/scripts/hooks/seo/hrefLang.js"
+        },
+        {
+            "name": "dw.order.payment.authorizeCreditCard",
+            "script":"./cartridge/scripts/hooks/authorizeCSC.js"
+        },
+        {
+            "name": "app.payment.form.processor.cash_on_delivery",
+            "script": "./cartridge/scripts/hooks/payment/processor/cash_on_delivery_processor"
+        },
+        {
+            "name": "app.payment.processor.cash_on_delivery",
+            "script": "./cartridge/scripts/hooks/payment/processor/cash_on_delivery"
+        }
+    ]
+}

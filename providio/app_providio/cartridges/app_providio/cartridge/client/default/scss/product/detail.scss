@@ -1,0 +1,429 @@
+@import "~base/product/detail";
+@import "productSlick";
+@import "../variables";
+@import "../utilities/globalmixins";
+
+.product-breadcrumb .breadcrumb {
+    @include media-breakpoint-down(lg) {
+        padding-top: 0.5rem;
+        padding-bottom: 1rem;
+    }
+}
+
+.product-number {
+    max-height: 100%;
+}
+
+.promotions {
+    text-align: left;
+
+    .content {
+        color: var(--color-primary);
+    }
+
+    div.collapsible-promotions {
+        button {
+            &.callout {
+                color: var(--skin--color-promotional-text);
+                line-height: normal;
+                font-size: 1rem;
+                padding: 0.6rem 0;
+            }
+
+            &:focus {
+                box-shadow: none;
+            }
+        }
+    }
+}
+
+.payment-request-button {
+    margin-top: 15px;
+}
+
+@include media-breakpoint-up(md) {
+    .prices-add-to-cart-actions {
+        padding: 0;
+    }
+}
+
+.highlights {
+    background-color: var(--skin-background-color-4);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+
+    .short-description {
+        text-align: center;
+        font-size: $heading-4-font-size;
+    }
+}
+
+.description-label {
+    font-weight: inherit;
+    font-size: $heading-4-font-size;
+    margin-bottom: 0.5rem;
+}
+
+.product-description {
+    @include collaspe-toggle(var(--color-black), 0deg);
+
+    .collapsed {
+        .toggle {
+            transform: rotate(0deg);
+        }
+    }
+
+    .toggle {
+        box-sizing: border-box;
+        height: 0.75rem;
+        position: relative;
+        transform: rotate(180deg);
+        transition: transform 0.3s;
+        width: 0.75rem;
+    }
+
+    .description-header {
+        border-bottom: 1px solid var(--color-black);
+    }
+}
+
+.product-options {
+    margin-top: 0;
+}
+
+.description-and-detail {
+    max-width: 1370px;
+
+    .title {
+        font-size: 2rem;
+        margin-bottom: 0;
+        font-family: var(--skin-body-font);
+        font-weight: inherit;
+        width: -webkit-fill-available;
+
+        &::after {
+            font-size: 1.5rem;
+        }
+
+        @include media-breakpoint-only(xs) {
+            font-size: 1.5rem;
+        }
+    }
+
+    >div:last-child {
+        margin-bottom: 1em;
+    }
+
+    .description {
+        @include media-breakpoint-up(sm) {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.product-image-carousel {
+    .easyzoom {
+        @include media-breakpoint-up(xl) {
+            .hover-swatch {
+                max-width: rem(600px);
+            }
+        }
+    }
+}
+
+.pickupInStore-deliveryOptions {
+    padding: rem(15px, 0);
+
+    label {
+        margin-bottom: 0;
+        padding-left: rem(10px);
+    }
+
+    .selected-store-address {
+        font-size: rem(13px);
+    }
+
+    .selected-store-availability {
+        color: $success;
+        font-size: rem(13px);
+        font-weight: 700;
+
+        &[data-status="store-error"] {
+            color: var(--color-error-red);
+        }
+
+        &[data-status="select-style"] {
+            color: var(--skin-main-text-color-1);
+        }
+    }
+
+    .btn-find-in-store {
+        font-size: rem(13px);
+    }
+
+    .change-storelink {
+        line-height: 18px;
+    }
+}
+
+.cart-and-ipay {
+    @include media-breakpoint-only(xs) {
+        padding-bottom: 0;
+    }
+}
+
+.product-price-rating {
+
+    .prices,
+    .ratings {
+        float: unset;
+        text-align: left;
+    }
+}
+
+@include media-breakpoint-only(sm) {
+    .product-name {
+        border-bottom: none;
+    }
+}
+
+.collapsible-promotions {
+    border-bottom: 1px solid #c2c2c2;
+    margin: 0px;
+
+    .pdp-promotion-block {
+        padding: 0px;
+    }
+
+}
+
+.collapsible-promotions:last-child {
+    border-bottom: 0px;
+}
+
+// commerce payment express checkout changes
+.commercepayments.cart-and-ipay {
+
+    @include media-breakpoint-only(xs) {
+        padding: 0 15px;
+
+        .pdp-checkout-button {
+            display: block !important;
+        }
+    }
+
+    .add-to-cart {
+        width: 100%;
+        display: block;
+    }
+
+    .add-to-cart-global {
+        width: 100%;
+        display: block;
+        margin: 0;
+    }
+
+    @include media-breakpoint-only(xs) {
+        .add-to-cart {
+            width: 100%;
+            margin: 0 0 15px 0;
+        }
+
+        .buy-now {
+            width: 100%;
+            margin: 0;
+        }
+    }
+}
+
+.pdp-checkout-button {
+    position: relative;
+
+    .act-tooltip {
+        position: absolute;
+        bottom: 93%;
+        padding: 0.312rem;
+        border-radius: $border-radius;
+        background-color: $grey6;
+        color: $white;
+        font-size: 0.928rem;
+        min-width: 10rem;
+        transform: translate(-50%, -9px);
+        left: 50%;
+        margin-left: 4px;
+        text-align: center;
+
+        &::after {
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-top: 9px solid $grey6;
+            bottom: -6px;
+            content: " ";
+            height: 0;
+            left: 50%;
+            margin-left: -13px;
+            position: absolute;
+            width: 0;
+        }
+    }
+
+    button {
+        padding: 0.375rem 0.75rem;
+        min-width: 50%;
+    }
+}
+
+.bundle-footer .commercepayments.cart-and-ipay {
+    width: 29rem;
+    margin: auto;
+
+    @include media-breakpoint-only(xs) {
+        width: 100%;
+
+        .add-to-cart-actions {
+            padding: 0;
+        }
+    }
+}
+
+.salesforce-buynow-element {
+    width: 100%;
+    z-index: 1;
+    position: relative;
+}
+
+.salesforce-buynow-element-errors {
+    margin-top: 0.75rem;
+    text-align: left;
+}
+
+.salesforce-buynow-element[disabled] {
+    display: none;
+}
+
+.salesforce-buynow-element div:not(:first-child) {
+    margin-top: 1em;
+}
+
+// saleforce payment error handling
+.hide-gift-certificates-applied {
+    display: none;
+}
+
+.gift-certificates-applied-total {
+    color: $danger;
+}
+
+.salesforce-payments-errors {
+    font-size: 0.8em;
+    padding: 0.5rem 0.5rem 0.5rem 2rem;
+    border: 1px solid lightblue;
+    border-radius: $border-radius;
+    background: #fee url(../../images/exclamation.svg) 0.5rem 0.5rem/1rem no-repeat;
+}
+
+.salesforce-payments-errors:empty {
+    display: none;
+}
+
+.salesforce-paymentrequest-element-errors {
+    margin-top: 0.75rem;
+}
+
+.salesforce-paymentrequest-element[disabled] {
+    display: none;
+}
+
+.salesforce-paymentrequest-element div:not(:first-child) {
+    margin-top: 1em;
+    padding: 0;
+}
+
+.salesforce-secure-payment {
+    margin-left: 1.2rem;
+    font-size: 0.8em;
+    padding: 0.3rem 0.5rem 0.5rem 1.5rem;
+    background: url(../../images/padlock.svg) no-repeat;
+}
+
+.salesforce-paymentrequest-element-skeletons {
+    display: none;
+}
+
+.salesforce-payment-messaging {
+    height: auto;
+    padding: 1.1rem 0;
+}
+
+.salesforce-payment-messaging:empty {
+    display: none;
+}
+
+.sfpp-payment-message-afterpay-clearpay-message {
+    .AfterpayMessage {
+        font-size: 0.75em;
+        text-align: left;
+        margin: 0 !important;
+    }
+
+    .AfterpayMessage-logoSvg {
+        width: 4.5rem;
+        height: auto;
+    }
+}
+
+.btn-primary.buy-now {
+    background-color: #fb641b;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border-color: #fb641b;
+
+    &:hover:not(:disabled) {
+        background-color: #fb641b;
+    }
+
+}
+
+.yotpo-Heading {
+    text-align: center;
+    font-size: 35px;
+    color: #599dd2;
+}
+
+#buyNowModal {
+    text-align: left;
+
+    .buynow-close {
+        background-color: $grey11;
+    }
+
+    .modal-header .btn-close {
+        font-size: 14px;
+    }
+}
+
+// Hiding the quickview button and showing only ATC button in the product recommendations on PDP page
+.product-detail {
+    .recommendations {
+        .product-tile:hover {
+            .image-container {
+                .quickview {
+                    display: none;
+                }
+
+                .js-select-button,
+                .add-to-cart {
+                    width: 100% !important;
+                }
+            }
+        }
+
+        // Adding skin color to be filled out when user clicked on wishilist icon.
+        a {
+            color: #{var(--skin-link-color-2)};
+        }
+    }
+}

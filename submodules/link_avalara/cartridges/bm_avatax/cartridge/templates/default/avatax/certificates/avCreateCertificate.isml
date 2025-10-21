@@ -1,0 +1,39 @@
+<div id="create-cert-form-div" class="create-cert-form-div">
+    <div id="create-cert-div-form" class="create-cert-div-form" data-customercode="${pdict.customerCode}"
+        data-companyId="${pdict.companyId}" data-tkn="${pdict.token}">
+
+
+        <p class="invite-note warning-note">
+            ${Resource.msg('note.createcertificate', 'avcertificates', null)}
+        </p>
+
+        <form id="create-cert-form" class="create-cert-form">
+
+            <div class="div-with-title">
+                <h3>
+                    <span class="div-title">${Resource.msg('label.selectexposurezone', 'avcertificates', null)}</span>
+                </h3>
+
+                <div class="form-field">
+                    <iscomment> Exposure Zone </iscomment>
+                    <label for="exposureZone" class="input-element required">${Resource.msg('label.exposureZone', 'avcertificates', null)}:*</label>
+                    
+                    <select required id="update-exposureZone"
+                        class="update-exposureZone input-element required editable-field" name="exposureZone"
+                        placeholder="e.g. Washington" title="${Resource.msg('tooltip.exposureZone', 'avcertificates', null)}" value="${pdict.exposureZones}">
+                        <option value="">- Select -</option>
+                        <isloop items="${pdict.exposureZones}" var="reason" status="loopstatus">
+                            <option <isprint
+                                value="${reason.toLowerCase() === pdict.exposureZones.toLowerCase() ? 'selected' : ''}"
+                                encoding="on" /> value="${reason}">
+                            ${reason}</option>
+                        </isloop>
+                    </select>
+                </div>
+            </div>
+
+        </form>
+        <p class="invite-note">${Resource.msg('note.createcertificaterecord', 'avcertificates', null)}</p>
+        <div id="form_container" class="form_container"></div>
+    </div>
+</div>

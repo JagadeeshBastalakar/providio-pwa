@@ -1,0 +1,165 @@
+{
+    "name": "Hero Banner Image and Text",
+    "description": "Select a background Image and Text",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "backgroundImage",
+            "name": "Background Image",
+            "attribute_definitions": [
+                {
+                    "id": "desktopCategoryImage",
+                    "name": "Desktop Image",
+                    "description": "Recommended size of its container. Do not load higher size image",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "mobileCategoryImage",
+                    "name": "Mobile Image",
+                    "description": "If aspect ratio does not change, do not use this, it takes from desktopImg",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "imageBlockHeight",
+                    "name": "Image block Height",
+                    "description": "Background Image block Height.",
+                    "type": "enum",
+                    "values": [
+                        "height-600",
+                        "height-500",
+                        "height-400",
+                        "height-300",
+                        "height-250"
+                    ],
+                    "required": false
+                },
+                {
+                    "id": "imageLazyload",
+                    "name": "Lazyload this image",
+                    "description": "Lazyload image will improve initial page-load time. Image loads after initial page-load",
+                    "type": "enum",
+                    "values": ["Yes", "No"],
+                    "default_value": "Yes",
+                    "required": false
+                },
+                {
+                    "id": "backgroundGradient",
+                    "name": "Backgound Image Gradient",
+                    "description": "If you select the checkbox gradient will be appiled to background image",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "hoverGradient",
+                    "name": "Gradiant on hover",
+                    "description": "If you select the checkbox hover gradient will be appiled to image",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                }
+            ]
+        },
+        {
+            "id": "textContainer",
+            "attribute_definitions": [
+                {
+                    "id": "desktopTextAlignment",
+                    "name": "Text Alignment for Desktop",
+                    "description": "Text Alignment for Desktop in the Banner.",
+                    "type": "enum",
+                    "values": ["center", "left", "right"],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "mobileTextAlignment",
+                    "name": "Text Alignment for Mobile",
+                    "description": "Text Alignment For Mobile in the Banner.",
+                    "type": "enum",
+                    "values": ["center", "top", "bottom"],
+                    "default_value": "center",
+                    "required": false
+                },
+                {
+                    "id": "subtitle",
+                    "name": "Subtitle for banner",
+                    "description": "This subtitle for the banner.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "title",
+                    "name": "Title for the banner",
+                    "description": "This title is for banner.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "title_font_Size",
+                    "name": "Font Size For Title",
+                    "description": "Font Size For Title.",
+                    "type": "enum",
+                    "values": ["font-80px", "font-42px"],
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "name": "Description for the banner",
+                    "description": "This description is displayed below title.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "buttonText",
+                    "name": "Button Text",
+                    "description": "Text to be displayed on the button.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "buttonStyle",
+                    "name": "Button Style",
+                    "description": "Change the button styles.",
+                    "type": "enum",
+                    "values": ["btn-curve", "btn-flat"],
+                    "default_value": "btn-curve",
+                    "required": false
+                },
+                {
+                    "id": "categoryLink",
+                    "name": "Category Link",
+                    "description": "Provide Category URL user should be navigated to.",
+                    "type": "url",
+                    "required": true
+                },
+                {
+                    "id": "buttonTextSecondary",
+                    "name": "Second Button Text",
+                    "description": "Text to be displayed on the button.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "buttonStyleSecondary",
+                    "name": "Second Button Style",
+                    "description": "Change the button styles.",
+                    "type": "enum",
+                    "values": ["btn-curve", "btn-flat"],
+                    "default_value": "btn-curve",
+                    "required": false
+                },
+                {
+                    "id": "categoryLinkSecondary",
+                    "name": "Second Category Link",
+                    "description": "Provide Category URL user should be navigated to.",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

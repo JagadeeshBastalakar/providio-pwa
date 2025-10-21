@@ -1,0 +1,39 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/searchBrandField.css');
+    assets.addJs('/js/searchBrand.js');
+</isscript>
+
+<div class="container searchbrand-container">
+    <div class="row">
+        <div class="brand-textbox col-12 d-flex p-md-0">
+            <div class="brand-autocomplete w-100">
+                <input id="inputbrand" class="input-field-brand" type="text" placeholder="${pdict.searchText}" value=""/>
+            </div>
+            <button class="btn btn-outline initial-button" disabled><isprint value="${pdict.buttonText}"/></button>
+        </div>
+        <div class="brand-letters w-100">
+            <ul class="d-flex flex-wrap text-uppercase justify-content-xl-between p-md-0 mt-3 mt-md-5">
+                <isloop items="${pdict.allBrandLetters}" var="brandLetter" status="loopstatus">
+                    <li id="${'#' + brandLetter}" class="brand-words ${pdict.allBrands[brandLetter].length > 0 ? '' : 'disabled-word'}">
+                        <isprint value="${brandLetter.toUpperCase()}" encoding="off" />
+                    </li>
+                </isloop>
+            </ul>
+        </div>
+        <div class="col-12 brands__content brands-list text-uppercase text-center text-md-left">
+            <isloop items="${pdict.allBrandLetters}" var="brandLetter" status="loopstatus">
+                <div class="brands__group flex-wrap" id="${brandLetter}">
+                    <isloop items="${pdict.allBrands[brandLetter]}" var="brand" status="loopstatus">
+                        <span class="brand--each">
+                            <a href="${brand[0]}" id="${brand[2].toLowerCase()}">
+                                <span><isprint value="${brand[1]}" encoding="on" /></span>
+                            </a>
+                        </span>
+                    </isloop>
+                </div>
+            </isloop>
+        </div>
+    </div>
+</div>
+

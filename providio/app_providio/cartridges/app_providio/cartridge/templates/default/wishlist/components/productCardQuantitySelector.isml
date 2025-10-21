@@ -1,0 +1,25 @@
+<div class="quantity-form-wishlist">
+    <label class="line-item-pricing-info quantity-label"
+        for="quantity-${item.UUID}">${Resource.msg('field.selectquantity', 'cart', null)}</label>
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableCustomQuantitySelector')}">
+    <div class="customqty-stepper">
+        <span class="qty-minus"><i class="fa fa-minus" aria-hidden="true"></i></span>
+        <input name="quantity" type="number" data-uuid="${item.UUID}" class="quantity wishlistCustomQty"
+            value="1" data-pid="${item.id}" name="quantity-${item.UUID}"
+            min="1" data-qty="1" data-end="${item.maxOrderQuantity}"
+            pattern="[0-9]" />
+        <span class="qty-plus"><i class="fa fa-plus" aria-hidden="true"></i></span>
+    </div>
+        <iselse>
+            <select class="form-control quantity custom-select" data-uuid="${item.UUID}" data-pid="${item.pid}"
+                data-pre-select-qty="${item.qty}" id="quantity-${item.UUID}" name="quantity">
+                <isloop begin="${item.minOrderQuantity}" end="${item.maxOrderQuantity}" status="status">
+                    <isif condition="${item.qty === status.index}">
+                        <option selected>${status.index}</option>
+                    <iselse/>
+                        <option>${status.index}</option>
+                    </isif>
+                </isloop>
+            </select>
+    </isif>
+</div>

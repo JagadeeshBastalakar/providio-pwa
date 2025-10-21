@@ -1,0 +1,272 @@
+@import "../../variables";
+@import "../pd_assets/image-hover-effects/mixin";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.loyalty-program {
+    display: flex;
+    flex-direction: column;
+    background: $grey-3;
+
+    &.container {
+        padding-top: rem(32px);
+        padding-bottom: rem(32px);
+    }
+
+    .banner-image-section {
+        .desktop-image {
+            height: 30vh;
+            object-fit: cover;
+            width: 100%;
+
+            @include media-breakpoint-up(sm) {
+                height: unset;
+                object-fit: unset;
+            }
+        }
+    }
+
+    .text-paragraph {
+        text-align: center;
+
+        @include media-breakpoint-up(sm) {
+            text-align: left;
+        }
+
+        .text-h2 {
+            text-align: center;
+            margin-bottom: 0;
+            padding: rem(28px, 0, 22px, 0);
+
+            @include media-breakpoint-up(md) {
+                @include fontSize(64px, 77px);
+                text-align: left;
+            }
+
+            &.true {
+                @include fontSizeColor(36px, $primary, 43px);
+
+                @include media-breakpoint-up(md) {
+                    @include fontSizeColor(48px, $primary, 58px);
+                    padding: rem(20px, 0, 10px, 0);
+                }
+            }
+        }
+
+        .text-b1 {
+            font-weight: normal;
+
+            @include media-breakpoint-up(sm) {
+                flex-basis: 65%;
+            }
+        }
+
+        .button-spec {
+
+            @include media-breakpoint-up(md) {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .text-b1 {
+                margin-bottom: rem(25px);
+                text-align: center;
+
+                @include media-breakpoint-up(sm) {
+                    margin-bottom: rem(30px);
+                }
+
+                @include media-breakpoint-up(md) {
+                    text-align: left;
+                    @include fontSize(20px, 30px);
+                }
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: rem(25px);
+
+                @include media-breakpoint-up(sm) {
+                    display: block;
+                    width: auto;
+                    margin: auto;
+                    margin-bottom: rem(25px);
+                    padding: rem(16px) rem(26px);
+                }
+
+                @include media-breakpoint-up(md) {
+                    margin: unset;
+                }
+            }
+
+            .nomal-link {
+                @include fontSizeColor(18px, $tertiary, 22px);
+                text-decoration: underline;
+                text-decoration-color: $primary;
+                text-underline-position: under;
+                display: block;
+                text-align: center;
+                margin-bottom: rem(30px);
+            }
+        }
+    }
+
+    &.bottom {
+        .banner-image-section {
+            order: 2;
+        }
+    }
+
+    &.true {
+        position: relative;
+
+        .special-message {
+            position: absolute;
+            background: $grey-2;
+            border-radius: 10px;
+            color: $tertiary;
+            padding: rem(3px, 15px, 2px);
+            top: rem(50);
+            left: rem(40px);
+
+            @include media-breakpoint-up(sm) {
+                left: rem(50px);
+            }
+        }
+    }
+}
+
+.loyalty-program-PDP {
+
+    .banner-image-section {
+        img {
+            width: 100%;
+        }
+    }
+
+    .banner-text-block {
+        display: flex;
+        flex-direction: column;
+
+        @include media-breakpoint-up(md) {
+            flex-direction: row;
+        }
+
+        .text-paragraph {
+            flex-basis: 70%;
+            padding-top: rem(40px);
+            order: 2;
+
+            .text-heading {
+                .heading-one {
+
+                    @include fontSizeColor(14px, $primary, 24px);
+                    text-align: center;
+
+                    @include media-breakpoint-up(md) {
+                        @include fontSizeColor(16px, $primary, 24px);
+                        text-align: left;
+                    }
+                }
+            }
+
+            .text-heading-two {
+                .heading-two {
+                    @include fontSizeColor(36px, $tertiary, 43px);
+                    text-align: center;
+
+                    @include media-breakpoint-up(md) {
+                        @include fontSizeColor(46px, $tertiary, 58px);
+                        text-align: left;
+                    }
+                }
+            }
+
+            .button-spec {
+
+                @include media-breakpoint-up(sm) {
+                    text-align: center;
+                }
+
+                @include media-breakpoint-up(md) {
+                    text-align: left;
+                }
+
+                p {
+                    @include fontSizeColor(16px, $tertiary, 19px);
+                    margin-bottom: rem(36px);
+                    text-align: center;
+
+                    @include media-breakpoint-up(md) {
+                        text-align: left;
+                        max-width: rem(690px);
+                        width: 100%;
+                    }
+                }
+
+                .btn {
+                    width: 100%;
+                    min-width: 100%;
+
+                    @include media-breakpoint-up(sm) {
+                        min-width: rem(220px);
+                    }
+
+                    @include media-breakpoint-up(md) {
+                        width: auto;
+                    }
+                }
+            }
+        }
+
+        .banner-bottom-image {
+            flex-basis: 100%;
+            order: 1;
+            text-align: center;
+
+            img {
+                width: 40%;
+
+                @include media-breakpoint-up(md) {
+                    width: 90%;
+                }
+            }
+
+            @include media-breakpoint-up(md) {
+                flex-basis: 30%;
+                order: 2;
+                text-align: right;
+            }
+        }
+    }
+
+    &.white_theme {
+        background: $white;
+    }
+
+    &.red_theme {
+        background: linear-gradient($primary 0%, $secondary 100%);
+
+        .banner-text-block {
+            .text-paragraph {
+                .text-heading {
+                    .heading-one {
+                        color: $white;
+                    }
+                }
+
+                .text-heading-two {
+                    .heading-two {
+                        color: $white;
+                    }
+                }
+
+                .button-spec {
+                    p {
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+}

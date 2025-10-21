@@ -1,0 +1,83 @@
+<div id="update-customer-details-div" class="update-customer-details-div">
+    <div id="update-customer-details-form" class="update-customer-details-form"
+        data-url="${URLUtils.url('AVCertificates-UpdateCustomerDetails')}" data-customercode="${pdict.customerCode}"
+        data-companyId="${pdict.companyId}">
+
+
+        <isif condition="${!pdict.createCustomerDialog}">
+            <p class="invite-note warning-note">
+                ${Resource.msg('note.warningstart', 'avcertificates', null)}
+            </p>
+        <iselse/>
+            <p class="invite-note warning-note">
+                (The details below are retrived from the customer record in Salesforce.)
+            </p>
+        </isif>
+
+        <form id="cupdate-form" class="cupdate-form">
+
+
+            <div class="form-field">
+                <iscomment> Name </iscomment>
+                <label for="name" class="input-element required">${Resource.msg('label.name', 'avcertificates', null)}:*</label>
+                <input required type="text" id="update-name" class="update-name input-element required" name="name"
+                    title="${Resource.msg('tooltip.name', 'avcertificates', null)}" value="${pdict.name || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Email </iscomment>
+                <label for="email" class="input-element">${Resource.msg('label.email', 'avcertificates', null)}:*</label>
+                <input type="email" id="update-email" class="update-email input-element required" name="email"
+                    title="${Resource.msg('tooltip.email', 'avcertificates', null)}" value="${pdict.email || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Line 1 </iscomment>
+                <label for="line1" class="input-element required">${Resource.msg('label.line1', 'avcertificates', null)}:*</label>
+                <input required type="text" id="update-line1" class="update-line1 input-element required" name="line1"
+                    title="${Resource.msg('tooltip.line1', 'avcertificates', null)}" value="${pdict.line1 || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Line 1 </iscomment>
+                <label for="line2" class="input-element">${Resource.msg('label.line2', 'avcertificates', null)}:</label>
+                <input type="text" id="update-line2" class="update-line2 input-element" name="line2"
+                    title="${Resource.msg('tooltip.line2', 'avcertificates', null)}" value="${pdict.line2 || ''}">
+            </div>
+
+
+            <div class="form-field">
+                <iscomment> City </iscomment>
+                <label for="city" class="input-element required">${Resource.msg('label.city', 'avcertificates', null)}:*</label>
+                <input required type="text" id="update-city" class="update-city input-element required" name="city"
+                    title="${Resource.msg('tooltip.city', 'avcertificates', null)}" value="${pdict.city || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Region/Sttae </iscomment>
+                <label for="postalcode" class="input-element required">${Resource.msg('label.postalcode', 'avcertificates', null)}:*</label>
+                <input required type="text" id="update-postalcode" class="update-postalcode input-element required"
+                    name="postalcode" title="${Resource.msg('tooltip.postalcode', 'avcertificates', null)}"
+                    value="${pdict.postalCode || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Region/Sttae </iscomment>
+                <label for="region" class="input-element required">${Resource.msg('label.region', 'avcertificates', null)}:*</label>
+                <input required type="text"  maxlength="3" id="update-region" class="update-region input-element required"
+                    name="region" title="${Resource.msg('tooltip.region', 'avcertificates', null)}"
+                    value="${pdict.region || ''}">
+            </div>
+
+            <div class="form-field">
+                <iscomment> Region/Sttae </iscomment>
+                <label for="country" class="input-element required">${Resource.msg('label.country', 'avcertificates', null)}:*</label>
+                <input required type="text" id="update-country" class="update-country input-element required"
+                    name="country" title="${Resource.msg('tooltip.country', 'avcertificates', null)}"
+                    value="${pdict.country || ''}">
+            </div>
+
+        </form>
+        <p class="invite-note">${Resource.msg('note.updatecustomerdetails', 'avcertificates', null)}</p>
+    </div>
+</div>

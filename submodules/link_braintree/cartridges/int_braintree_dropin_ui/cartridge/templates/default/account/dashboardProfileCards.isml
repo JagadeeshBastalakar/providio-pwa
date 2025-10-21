@@ -1,0 +1,31 @@
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+
+    assets.addJs('https://js.braintreegateway.com/web/dropin/1.32.1/js/dropin.min.js');
+    assets.addJs('/js/int_braintree_dropin_ui.min.js');
+    assets.addCss('/css/braintreeDropin.css');
+</isscript>
+<div class="row justify-content-center">
+    <div class="col-sm-6">
+        <!---Profile--->
+        <isinclude template="account/profileCard"/>
+
+        <isif condition="${!pdict.account.isExternallyAuthenticated}">
+            <!---Password--->
+            <isinclude template="account/passwordCard"/>
+        </isif>
+
+        <!---Address Book--->
+        <isinclude template="account/addressBookCard"/>
+    </div>
+    <div class="col-sm-6">
+        <!---Order History--->
+        <isif condition="${pdict.account.orderHistory}">
+            <isset name="order" value="${pdict.account.orderHistory}" scope="page"/>
+            <isinclude template="account/order/orderHistoryCard"/>
+        </isif>
+        <!---Payment--->
+        <isinclude template="common/account/paymentsBlock"/>
+    </div>
+</div>

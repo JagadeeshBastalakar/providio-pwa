@@ -1,0 +1,6 @@
+<!-- no scorcher deal -->
+<div class="noscorcher-deals">
+    <div class="container">
+        <h1 class='scorchers-off-message'>${Resource.msg('noscorchers.text', 'scorcher', '')}</h1>
+    </div>
+</div>

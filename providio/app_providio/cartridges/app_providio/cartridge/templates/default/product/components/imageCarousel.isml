@@ -1,0 +1,46 @@
+<isif condition="${typeof product == 'undefined' || empty(product)}">
+    <isset name="product" value="${pdict.product}" scope="page" />
+</isif>
+
+<isset name="currentSite" value="${require('dw/system/Site').getCurrent()}" scope="page" />
+<isset name="quickviewEnableZoom" value="${currentSite.getCustomPreferenceValue('quickviewEnableZoom')}" scope="page" />
+<isset name="enableZoom" value="${currentSite.getCustomPreferenceValue('enableZoom')}" scope="page" />
+
+<div class="col carousel-container">
+    <div class="primary-images row">
+        <isif condition="${product.images['small'].length > 0}">
+            <div class="d-none d-lg-block product-thumbnail-slick col-lg-2">
+                <isloop items="${product.images['small']}" var="image" status="loopStatus">
+                    <button class="slick-paging-btn">
+                        <div class="slick-paging-image-container">
+                            <img src="${image.url}" class="img-fluid" alt="${image.alt} image number ${image.index}"
+                                itemprop="image" />
+                        </div>
+                    </button>
+                </isloop>
+            </div>
+        </isif>
+        <isif condition="${product.images['pdp'].length > 0}">
+            <div id="pdpCarousel-${product.id}" class="product-image-carousel col-12 col-lg-10"
+                enable-thumbnail-arrows="true" enable-mobile-carousel-dots="false">
+                <isloop items="${product.images['pdp']}" var="image" status="loopStatus">
+                    <isif condition="${enableZoom}">
+                        <div class="easyzoom easyzoom--overlay">
+                            <isif condition="${((typeof isQuickView !== 'undefined' && isQuickView) || ('isQuickView' in pdict && pdict.isQuickView)) && !quickviewEnableZoom}">
+                                <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                            <iselse>
+                                <a href="${product.images['hi-res'][loopStatus.index].url}">
+                                    <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                                </a>
+                            </isif>
+                        </div>
+                    <iselse>
+                        <div>
+                            <img src="${image.url}" class="d-block img-fluid" alt="${image.alt} image number ${image.index}" itemprop="image" />
+                        </div>
+                    </isif>
+                </isloop>
+            </div>
+        </isif>
+    </div>
+</div>

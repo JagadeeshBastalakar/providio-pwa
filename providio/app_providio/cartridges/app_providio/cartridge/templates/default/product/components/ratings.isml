@@ -1,0 +1,19 @@
+<isif condition="${pdict.bvDisplay && pdict.bvDisplay.rating && pdict.bvDisplay.rating.enabled && pdict.display && pdict.display.ratings}">
+	<isif condition="${pdict.bvDisplay.rating.type.equals('native')}">
+	    <isinclude template="bv/display/rr/inlineratings" />
+	<iselseif condition="${pdict.bvDisplay.rating.type.equals('hosted')}">
+	    <isinclude template="bv/display/rr/inLineRatingsHosted" />
+	</isif>
+<iselseif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider') == 'powerReview' && pdict.display && pdict.display.ratings}">
+    <div class="pr-custom-ratings-plp">
+        <div id="category-snippet-1" class="category-snippet"></div>
+    </div>
+<iselseif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider') == 'yotpo' && dw.system.Site.getCurrent().getCustomPreferenceValue('yotpoCartridgeEnabled')}">
+	<isif condition="${pdict.yotpoWidgetData.isRatingsEnabled}">
+    	<isinclude template="widget/yotpoRatingsWidget" />
+	<iselse>
+    	<isif condition="${pdict.display && pdict.display.ratings}">
+        	<isinclude template="product/components/productRating" />
+    	</isif>
+	</isif>
+</isif>

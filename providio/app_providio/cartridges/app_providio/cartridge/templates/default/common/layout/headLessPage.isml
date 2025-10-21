@@ -1,0 +1,16 @@
+<html lang="${require('dw/util/Locale').getLocale(request.getLocale()).getLanguage() || 'en'}">
+<head>
+    <!--[if gt IE 9]><!-->
+    <isinclude sf-toolkit="off" template="/common/scripts" />
+    <!--<![endif]-->
+</head>
+<body>
+    <div class="page" data-action="${pdict.action}" data-querystring="${pdict.queryString}" <isif
+        condition="${!empty(pdict.pdClpPage)}"> data-clp="${pdict.pdClpPage}" </isif> >
+        <div role="main" id="maincontent">
+            <isreplace/>
+        </div>
+    </div>
+
+</body>
+</html>

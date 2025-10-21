@@ -1,0 +1,127 @@
+<isif condition="${pdict.reportingURLs && pdict.reportingURLs.length}">
+    <isinclude template="reporting/reportingUrls" />
+</isif>
+
+<!--- Search Results Banner --->
+<isif condition="${pdict.productSearch.isCategorySearch}">
+    <div class="hero slant-down search-banner" <!--- If no image, default is specified in search.scss> .search-banner
+        --->
+        <isif condition="${pdict.productSearch.bannerImageUrl}">
+            style="background-image: url(${pdict.productSearch.bannerImageUrl})"
+        </isif>
+        >
+        <h1 class="header page-title text-uppercase m-0 p-0">
+            ${pdict.productSearch.category.name}
+        </h1>
+    </div>
+    <iselse>
+        <isslot id="search-result-banner-m" description="Banner for search results" context="global" />
+</isif>
+
+<div class="row">
+    <isif condition="${pdict.breadcrumbs && pdict.breadcrumbs.length}">
+        <div class="product-breadcrumb w-100 hidden-sm-down">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        </div>
+    </isif>
+</div>
+
+<div class="search-results">
+    <div class="header-bar d-flex justify-content-center pt-3 border-0 m-0 bg-white">
+        <isif condition="${pdict.productSearch.isCategorySearch}">
+            <isinclude template="search/resultsCount" />
+        <iselse>
+            ${Resource.msg('label.searchresultsfor', 'search', null)} <span class="search-keywords">&nbsp;&#34;${pdict.productSearch.searchKeywords ? pdict.productSearch.searchKeywords : ''}&#34;</span>
+        </isif>
+    </div>
+    <div class="search-nav d-flex justify-content-center px-5">
+        <isif condition="${!pdict.productSearch.isCategorySearch}">
+            <div class="nav-tabs-wrapper">
+                <ul class="nav nav-tabs nav-fill" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link active product-search results-count" href="#product-search-results"
+                            aria-controls="product-search-results" data-toggle="tab" role="tab" aria-selected="true"
+                            tabindex="0" id="product-tab">
+                            ${Resource.msg('tab.nav.search.productsresults', 'search', null)}
+                            &#40;<isinclude template="search/resultsCount" />
+                        </a>
+                    </li>
+                    <isif condition="${pdict.productSearch.productIds.length > 0}">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link content-search" href="#content-search-results-pane"
+                                aria-controls="content-search-results-pane" data-toggle="tab" role="tab"
+                                aria-selected="false" tabindex="-1" id="articles-tab"
+                                data-url="${URLUtils.url('Search-Content', 'q', pdict.productSearch.searchKeywords, 'startingPage', 0)}">
+                                ${Resource.msg('tab.nav.search.artclesresults', 'search', null)}
+                            </a>
+                        </li>
+                    </isif>
+                </ul>
+            </div>
+        </isif>
+    </div>
+    <div class="filter-hide-bar">
+        <isif condition="${pdict.productSearch.productIds.length > 0}">
+        <div class="container grid-header px-3 d-flex my-0 align-items-center">
+            <div class="result-count hide-toggle-bar d-none d-sm-block pr-3 py-3" >
+                <p class="d-sm-flex justify-content-between align-items-center filter-section-hide mb-0" tabindex="0"><span class="hide-title">Hide Filters</span>
+                <span><i class="fa fa-sliders" aria-hidden="true"></i></span></p>
+        <iselse>
+        <div class="row grid-header justify-content-center">
+            <div class="result-count ">
+        </isif>
+            </div>
+            <div class="selected-filters-bar flex-grow-1 p-3 align-self-stretch">
+                <div class="d-none d-sm-flex align-items-center ">
+                    <isinclude template="search/filterBar" />
+                    <div class="selected-filter-reset-btn ${pdict.productSearch.selectedFilters.length > 1 ? 'd-block' : ''}">
+                        <!--- Results count and Reset button --->
+                        <isif condition="${pdict.productSearch.productIds.length > 0}">
+                            <div class="">
+                                <button class="reset btn p-0" data-href="${pdict.productSearch.resetLink}">
+                                    ${Resource.msg('link.reset', 'search', null)}
+                                </button>
+                            </div>
+                        </isif>
+                    </div>
+                </div>
+                <div class="d-sm-none">
+                    <button type="button" class="btn btn-primary filter-results">
+                        ${Resource.msg('button.filter', 'search', null)}
+                    </button>
+                </div>
+            </div>
+            <div class="sort-order-bar pl-3">
+                <isinclude template="search/sortOrderMenu" />
+            </div>
+        </div>
+    </div>
+    <div class="tab-content">
+        <div class="tab-pane active" id="product-search-results" role="tabpanel" >
+            <isif condition="${pdict.productSearch.productIds.length > 0}">
+            <div class ="container px-3 mt-4 d-sm-flex flex-column flex-sm-row">
+                <!--- Refinement bar --->
+                <div class="refinement-bar-container">
+                    <div class="refinement-bar">
+                        <isinclude url="${pdict.refineurl}" />
+                    </div>
+                </div>
+                <!--- Selected filters bar --->
+                <div class="row filter-bar d-none col-xs-12">
+                    <isinclude template="search/filterBar" />
+                </div>
+                <!--- Product Grid --->
+                <div class="flex-grow-1 product-items-container">
+                    <div class="product-grid d-flex flex-wrap" data-infinite-scroll="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableInfiniteScroll')}" itemtype="http://schema.org/SomeProducts" itemid="#product">
+                        <isinclude template="search/productGrid" />
+                    </div>
+                </div>
+            </div>
+            </isif>
+        </div>
+            <!--- Content Grid --->
+        <div class="tab-pane container" id="content-search-results-pane" role="tabpanel">
+            <div id="content-search-results" class="content-grid-header"></div>
+        </div>
+    </div>
+</div>

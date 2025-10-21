@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!-- =============================================================== -->
+<!-- ==  CSC EXTENSIONS     		                              == -->
+<!-- =============================================================== -->
+<extensions xmlns="http://www.demandware.com/xml/bmmodules/2007-12-11" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.demandware.com/xml/bmmodules/2007-12-11 bmext.xsd">
+    <menuitem id="basket" site="true" type="CSC">
+        <name xml:lang="x-default" >CSC Basket</name>
+        <short_description xml:lang="x-default">Customer Service Center Basket</short_description>
+        <description xml:lang="x-default">Customer Service Center Basket</description>
+    </menuitem>
+    <menuaction id="basket_bulk_order" menupath="basket" type="CSC" site="true" position="1">
+        <name xml:lang="x-default">Bulk Order </name>
+        <short_description xml:lang="x-default">Upload Order CSV</short_description>
+        <description xml:lang="x-default">Upload Order CSV</description>
+        <exec pipeline="CSCBulkOrders" node="Start"/>
+        <sub-pipelines>
+            <pipeline name="CSCBulkOrders" />
+        </sub-pipelines>
+        <parameters>
+            <parameter name="basket_id" value="/basket_id"/>
+        </parameters>
+        <icon>bulk_orders.png</icon>
+    </menuaction>
+    <menuaction id="basket_details" menupath="basket" type="CSC" site="true" position="2">
+        <name xml:lang="x-default">Basket Details</name>
+        <short_description xml:lang="x-default">Basket Details</short_description>
+        <description xml:lang="x-default">Basket Details</description>
+        <exec pipeline="CSCBasketDetails" node="Start"/>
+        <sub-pipelines>
+            <pipeline name="CSCBasketDetails" />
+        </sub-pipelines>
+        <parameters>
+            <parameter name="basket_id" value="/basket_id"/>
+        </parameters>
+        <icon>bulk_orders.png</icon>
+    </menuaction>
+</extensions>

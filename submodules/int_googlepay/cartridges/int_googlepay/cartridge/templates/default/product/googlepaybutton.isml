@@ -1,0 +1,19 @@
+<isset name="corePreferences" value="${typeof(cbPreferences) != "undefined" ? cbPreferences : require('*/cartridge/scripts/helpers/corePreferences')}" scope="page" />
+
+<isif condition="${corePreferences.getPreference('enableGooglePayButton')}">
+    <input type="hidden" name="googlepaymentsclient" value="${pdict.googlePaymentsConfig}"/>
+    <isset name="isProductSet"
+        value="${'productType' in product && product.productType && ((product.productType).toLowerCase() === 'set')}"
+        scope="page" />
+    <div class="googlepay-container product">
+        <div id="googlepay-button-product" data-isproductavailable=${(!product.readyToOrder || !product.available) ? "false" : "true"} ${isProductSet ? 'class=addGPayBtnToProductSet' : ''}> </div>
+        <div id="googlepay-request" class="hide googlepay-request-product"
+            data-clearbasketurl=${URLUtils.url('Product-ClearBasket')}
+            data-googleorderinfourl=${URLUtils.url('Product-GoogleOrderInfo')}
+            data-googlepaypaymentrequest=${URLUtils.url('GooglePayCheckout-GooglepayPaymentRequest')}
+            data-googlepaypaymentresponse=${URLUtils.url('GooglePayCheckout-GooglepayPaymentResponse')}
+            data-placeorderurl=${URLUtils.url('GooglePayCheckout-PlaceOrder')}></div>
+        <input type="hidden" name="googleorderinfo-product" value=""/>
+        <input type="hidden" name="googlepayShipment" value="${URLUtils.url('Product-ShippingMethods')}"/>
+    </div>
+</isif>

@@ -1,0 +1,4 @@
+<button class="delete-my-data-btn btn btn-outline-primary" data-toggle="modal" data-target="#deleteMyDataModal"
+    data-href="${URLUtils.url('Account-DeleteData')}#DeleteMyData" type="button">
+    ${Resource.msg('account.gdpr.deletedata.label', 'account', null)}
+</button>

@@ -1,0 +1,119 @@
+<isif condition="${pdict.prEnabled && pdict.product}">
+    <isset name="product" value="${pdict.product}" scope="page" />
+    <script>
+        window.pwr = window.pwr || function () {
+            (pwr.q = pwr.q || []).push(arguments); 
+        };
+        var pdpComponents = {
+            ReviewSnippet: 'pr-reviewsnippet',
+            ReviewDisplay: 'pr-reviewdisplay'
+        };
+        if (${require('dw/system/Site').getCurrent().getCustomPreferenceValue('powerReviewsQAFeatureEnabled')}) {
+            pdpComponents['QuestionDisplay'] = 'pr-questiondisplay';
+        }
+        var renderArray = [];
+        //pushing power reviews for the PDP page
+        renderArray.push(
+            {
+            api_key: '${pdict.prApiKey}',
+            locale: '${pdict.prLocale}',
+            merchant_group_id: '${pdict.prMerchantGroupID}',
+            merchant_id: '${pdict.prMerchantID}',
+            <isif condition = "${pdict.action == 'Product-Show' || pdict.action == 'Product-ShowInCategory'}">
+                <isif condition = "${require('dw/system/Site').getCurrent().getCustomPreferenceValue('powerReviewsFeedlessEnabled')}">
+                    product:{
+                        name:'${product.productName && product.productName.replace(new RegExp(/(\')/g), '') || ''}',
+                        url:'${URLUtils.https("Product-Show")}?pid=${pdict.proudctId}',
+                        image_url: "${encodeURI(pdict.productImage)}",
+                        description: '${product.productName && product.productName.replace(new RegExp(/(\')/g), '') || ''}',
+                        category_name: '${product.category}',
+                        manufacturer_id: '${pdict.manufacturerId}',
+                        upc: '${pdict.productUPC}',
+                        brand_name: '${product.brand}',
+                        price: '${pdict.productPrice ? pdict.productPrice : ''}',
+                        in_stock: '${product.available}'
+                    },                    
+                    <isif condition = "${!empty(pdict.variants)}">
+                        variants: <isprint value="${pdict.variants}" encoding="off"/>,
+                    </isif>
+                </isif>
+                page_id: '${pdict.proudctId}',
+                review_wrapper_url: '${URLUtils.https("PowerReviews-WriteReview")}?prProductID=${pdict.proudctId}',
+                subject: {
+                    "@context": "https://schema.org",
+                    "@type": "Product",
+                    name: '${product.productName && product.productName.replace(new RegExp(/(\')/g), '') || ''}',
+                    description: '${product.productName && product.productName.replace(new RegExp(/(\')/g), '') || ''}',
+                    url: '${URLUtils.https("Product-Show")}?pid=${pdict.proudctId}',
+                    image: "${URLUtils.absStatic(encodeURI(pdict.productImage))}",
+                    sku: '${pdict.proudctId}',
+                    brand: '${product.brand}',
+                    offers: {
+                        "@type": "Offer",
+                        priceCurrency: "${require('dw/system/Site').getCurrent().getDefaultCurrency()}",
+                        url: '${URLUtils.https("Product-Show")}?pid=${pdict.proudctId}',
+                        price: '${pdict.productPrice ? pdict.productPrice : ''}',
+                        priceValidUntil: "2025/12/31",
+                        availability: 'https://schema.org/InStock'
+                    }
+                },
+                components: pdpComponents
+            <iselseif condition = "${pdict.action == 'PowerReviews-WriteReview'}"/>
+                return_url: "${URLUtils.http('Product-Show', 'pid', pdict.proudctId)}",
+                on_submit:function(config, data){
+                    window.scrollTo(0,0);
+                },
+              components: {
+                 Write: 'pr-write'
+              }
+            </isif>
+            }
+        );
+        //Power reviews for Einstein carousel for normal and PD pages in Home and PDP pages
+        if (${require('dw/system/Site').getCurrent().getCustomPreferenceValue('powerReviewsEinsteinEnabled')}) {
+            var prPLPItems = [];
+            var intervalsession = window.setInterval(function () {
+                if ($('.recommendation-products .product').length > 0 || $('.experience-einstein-einsteinCarousel .plp-pd-product-tile').length > 0) {
+                    var prApiKey = document.getElementById('pr_apiKey').value;
+                    var prMerchantID = document.getElementById('pr_merchantid').value;
+                    var prMerchantGroupID = document.getElementById('pr_merchantgroupid').value;
+                    var prLocale = document.getElementById('pr_locale').value;
+                    var prShowOnPLP = document.getElementById('pr_showonplp').value;
+
+
+                    // get tiles from PLP and prepare the structure for Power reviews category snippet
+                    var productTiles = $('.product');
+                    $.each(productTiles, function (i, productTile) {
+                        var index = (i + 1).toString();
+                        var categoryIndex = 'category-snippet-' + index;
+                        $(productTile).find('.category-snippet').attr('id', categoryIndex);
+                        var pid = $(productTile).attr('data-prpid') ? $(productTile).data('prpid') : $(productTile).data('pid');
+                        var prPLPObject = {};
+                        if (prShowOnPLP) {
+                            prPLPObject.ENABLE_CLIENT_SIDE_STRUCTURED_DATA = false;
+                            prPLPObject.api_key = prApiKey;
+                            prPLPObject.locale = prLocale;
+                            prPLPObject.merchant_group_id = prMerchantGroupID;
+                            prPLPObject.merchant_id = prMerchantID;
+                            prPLPObject.page_id = pid;
+                            prPLPObject.components = {
+                                CategorySnippet : 'category-snippet-' + index
+                            }
+                            prPLPItems.push(prPLPObject);
+                        }
+                    });
+                    $.each(prPLPItems, function (i, prPLPItem) {
+                        renderArray.push(prPLPItem);
+                    });
+                    pwr("render",renderArray);
+                    clearInterval(intervalsession);
+                }else{
+                    pwr("render",renderArray);
+                    clearInterval(intervalsession);
+                }
+            }, 5000);
+        }else{
+            pwr("render",renderArray);
+        } 
+    </script>
+</isif>

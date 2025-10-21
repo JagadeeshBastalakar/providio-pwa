@@ -1,0 +1,9 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<isset name="end" value="${ 6 - (category.subCategories.length)}" scope="page"/>
+<isif condition="${typeof category !== 'undefined' && category.customProps.headerMenuItemAssets && category.customProps.headerMenuItemAssets.length > 0}">
+    <div class="megamenu-inner-block">
+        <isloop items="${category.customProps.headerMenuItemAssets}" var="asset" end="${end-1}">
+            <iscontentasset aid="${asset}" />
+        </isloop>
+    </div>
+</isif>

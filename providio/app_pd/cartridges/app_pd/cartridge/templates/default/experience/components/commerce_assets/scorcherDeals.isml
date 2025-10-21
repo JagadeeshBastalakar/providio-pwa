@@ -1,0 +1,11 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/scorcherDeals.css');
+    assets.addCss('/css/experience/components/commerceAssets/noscorcherDeals.css');
+    assets.addJs('/js/scorcherDeals.js');
+</isscript>
+
+<input class="scorcher-refresh-url" value="${URLUtils.url('ScorcherDeals-GetNext')}" type="hidden">
+<input class="scorcher-get-meta" value="${URLUtils.url('ScorcherDeals-GetMeta')}" type="hidden">
+
+<isinclude url="${URLUtils.url("ScorcherDeals-GetCurrent")}" />

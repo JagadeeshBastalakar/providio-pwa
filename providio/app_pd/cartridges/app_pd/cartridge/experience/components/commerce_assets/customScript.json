@@ -1,0 +1,27 @@
+{
+  "name": "Custom Html Script",
+  "description": "Custom script",
+  "group": "commerce_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "customScript",
+      "name": "customScript",
+      "description": "Custom Script",
+      "attribute_definitions": [
+      	{
+          "id": "htmlcode",
+          "name": "htmlcode",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "script",
+          "name": "script",
+          "type": "text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

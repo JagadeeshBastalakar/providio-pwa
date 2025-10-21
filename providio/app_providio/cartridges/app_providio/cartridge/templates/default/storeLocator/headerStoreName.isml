@@ -1,0 +1,5 @@
+<isif condition="${session.custom.storeId && session.custom.storeName}" >
+    <isprint value="${session.custom.storeName}"/>
+<iselse/>
+    <isprint value="${Resource.msg('title.hero.text','storeLocator',null)}"/>
+</isif>

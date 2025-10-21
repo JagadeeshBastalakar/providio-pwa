@@ -1,0 +1,10 @@
+<!-- Display review section -->
+<div class="pr-custom-review-display">
+    <div id="pr-reviewdisplay"></div>
+</div>
+
+<isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('powerReviewsQAFeatureEnabled')}">
+    <div class="pr-custom-question-answer">
+        <div id="pr-questiondisplay"></div>
+    </div>
+</isif>

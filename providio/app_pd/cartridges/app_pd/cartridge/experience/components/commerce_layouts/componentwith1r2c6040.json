@@ -1,0 +1,29 @@
+{
+  "name": "Component with 1 row 2 column 60-40 layout width",
+  "description": "Component with 1 row 2 colum with 60% & 40% width",
+  "group": "commerce_layouts",
+  "attribute_definition_groups": [
+    {
+      "id": "componentwith1r2c6040",
+      "name": "Component with 1 row 2 column 60 40",
+      "description": "Component with 1 row 2 colum with 60% & 40% width",
+      "attribute_definitions": [ 
+        
+      ]
+    }
+  ],
+  "region_definitions": [
+    {
+      "id":"image",
+      "name":"image",
+      "component_type_exclusions": [
+      ]
+    },
+    {
+      "id":"imagewithlink",
+      "name":"imagewithlink",
+      "component_type_exclusions": [
+      ]
+    }
+  ]
+}

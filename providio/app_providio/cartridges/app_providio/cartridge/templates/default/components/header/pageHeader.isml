@@ -1,0 +1,72 @@
+<header class="site-header">
+    <isinclude template="/components/header/preheader" />
+
+    <section class="main-menu">
+        <nav class="navbar navbar-expand-lg" role="navigation">
+            <div class="navbar-inner d-flex align-items-center justify-content-between w-100 px-lg-3">
+                <button class="navbar-toggler d-lg-none" type="button" aria-controls="sg-navbar-collapse"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    &#9776; <span class="hidden-xs-down"></span>
+                </button>
+
+                <div class="navbar-brand mr-md-3">
+                    <a class="logo-home d-md-block" href="${URLUtils.url('Home-Show')}" title="${Resource.msgf('global.homepage.tooltip', 'common', null, Resource.msg('global.storename', 'common', null), Resource.msg(
+                                                                                               'global.home', 'common', null))}">
+                        <iscontentasset aid="header-logo" />
+                    </a>
+                </div>
+
+                <nav class="main-nav main-menu navbar-toggleable-md menu-toggleable-left multilevel-dropdown d-none d-md-block"
+                    id="sg-navbar-collapse">
+                    <isinclude url="${URLUtils.url('Page-IncludeHeaderMenu')}" />
+                </nav>
+
+                <div class="right-nav">
+                    <div class="search d-flex align-items-center">
+                        <isinclude template="components/header/search" />
+                    </div>
+
+                    <iscomment>Display header minicart,wishlist icons etc on page scroll / minified header on scroll
+                    </iscomment>
+                    <div class="right-nav-minified">
+                        <div class="country-flag-selector mr-2">
+                            <span class="countrylocale">
+                                <isinclude url="${URLUtils.url('Page-Locale')}" />
+                            </span>
+                        </div>
+                        <div class="user mr-2">
+                            <span class="signin">
+                                <isinclude url="${URLUtils.url('Account-Header')}" />
+                            </span>
+                        </div>
+                        <div class="wishlist mr-2">
+                            <a href="${URLUtils.https('Wishlist-Show')}">
+                                <span class="sr-only">${Resource.msg('label.wishlist', 'account', null)}</span>
+                                <i class="fa fa-heart fa-lg" aria-hidden="true"></i>
+                                <span class="wishlistCount">
+                                    <isinclude url="${URLUtils.url('Wishlist-WishlistCount')}" />
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <iscomment>Display header minicart,wishlist icons other icons mobile</iscomment>
+                <div class="mobile-right-nav d-flex d-lg-none">
+                    <a href="#" class="mobile-search_btn" aria-label="search link">
+                        <i class="fa fa-search" aria-hidden="true"></i>
+                    </a>
+                    <div class="wishlist d-flex align-items-center">
+                        <a href="${URLUtils.https('Wishlist-Show')}" class="d-flex align-items-center">
+                            <i class="fa fa-heart fa-lg" aria-hidden="true"></i>
+                            <span class="wishlistCount">
+                                <isinclude url="${URLUtils.url('Wishlist-WishlistCount')}" />
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </section>
+</header>
+<isinclude template="/components/countrySelector" sf-toolkit="on" />

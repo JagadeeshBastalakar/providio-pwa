@@ -1,0 +1,20 @@
+<li class="d-inline mb-3 ${!refinementValue.selectable ? 'disabled' : ''}">
+    <button data-href="${refinementValue.url}" <isif condition="${refinementValue.seoUrl}">data-seourl="${refinementValue.seoUrl}"</isif> class="p-0 ${!refinementValue.selectable ? 'disabled' : ''}"
+        <isif condition="${!refinementValue.selectable}">disabled</isif>
+    >
+        <isif condition="${refinementValue.selected && refinementValue.selectable}">
+            <span class="size-btn bg-dark text-white">${refinementValue.displayValue}</span>
+        <iselse>
+            <span class="size-btn">${refinementValue.displayValue}</span>
+        </isif>
+
+        <!--- <span aria-hidden="true" class="${refinementValue.swatchId}<isif condition="${refinementValue.selected && refinementValue.selectable}">selected</isif>">
+            ${refinementValue.displayValue}
+        </span> --->
+
+        <span class="sr-only selected-assistive-text">
+            ${refinementValue.selected && refinementValue.selectable ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+            ${refinementValue.title}
+        </span>
+    </button>
+</li>

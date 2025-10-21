@@ -1,0 +1,9 @@
+<isset name="product" value="${pdict.product}" scope="page" />
+
+<a class="wishlistTile${product && product.isProductInWishlist ? ' wishlist-active' : ''} wishlist-icon-block" href="${'#'}" title="${Resource.msg('wishlist.addto.wishlist.heart', 'wishlist', null)}"
+    data-addtowishlist="${URLUtils.url('Wishlist-AddProduct')}" data-removefromwishlist="${URLUtils.url('Wishlist-RemoveProduct',)}">
+    <span class="fa-stack fa-lg">
+        <i class="fa fa-circle fa-inverse fa-stack-2x"></i>
+        <i class="fa fa-stack-1x ${product && product.isProductInWishlist ? 'fa-heart' : 'fa-heart-o'}"></i>
+    </span>
+</a>

@@ -1,0 +1,32 @@
+<div class="card">
+	<div class="card-body">
+		<input class="wishlistCountAccount" type="hidden" value="${'wishlistCount' in pdict && pdict.wishlistCount}" />
+	    <div class="account-header">
+	        <h2 class="pull-left">${Resource.msg('label.wishlist','account',null)}</h2>
+	        <div class="profile-links">
+		        <isif condition="${pdict.account.wishlist && pdict.account.wishlist.length > 0}">
+		            <a href="${URLUtils.url('Wishlist-Show')}" class="btn btn-outline-primary">${Resource.msg('link.viewall','account',null)}</a>
+		        </isif>
+	        </div>
+	    </div>
+	    <div>
+	        <isif condition="${pdict.account.wishlist && pdict.account.wishlist.length > 0}">
+	            <!---product cards--->
+	            <isloop items="${pdict.account.wishlist}" var="item">
+	                <isinclude template="account/wishlist/listCard"/>
+	            </isloop>
+	        <iselse>
+	            <div class="text-center empty-wishlist-msg">
+	                ${Resource.msg('wishlist.empty.text','wishlist',null)}
+	            </div>
+	        </iselse>
+	        </isif>
+	    </div>
+	    <isif condition="${pdict.account.wishlist && pdict.account.wishlist.length > 0}">
+	        <div class="text-center">
+	            <isset name="shareLinks" value="${pdict.socialLinks}" scope="page"/>
+	            <isinclude template="wishlist/components/socialsharing" />
+	        </div>
+	    </isif>
+    </div>
+</div>

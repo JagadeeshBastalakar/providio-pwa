@@ -1,0 +1,12 @@
+{
+    "hooks": [
+        {
+            "name": "app.template.htmlHead",
+            "script": "./hooks/powerReviewHooks.js"
+        },
+        {
+            "name": "app.template.afterFooter",
+            "script": "./hooks/powerReviewHooks.js"
+        }
+    ]
+}

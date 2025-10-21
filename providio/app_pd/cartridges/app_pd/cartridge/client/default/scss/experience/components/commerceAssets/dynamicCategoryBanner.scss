@@ -1,0 +1,33 @@
+@import "../../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "../../../utilities/globalmixins";
+
+
+.category-banner {
+    overflow: hidden;
+    position: relative;
+
+    .category-banner-image-wrapper {
+        width : 100%;
+    }
+
+    .banner-image {
+        background-position : center center;
+        background-repeat : no-repeat;
+        background-size : cover;
+        height : 300px;
+        width : 100%;
+        max-height: 70vh;
+    }
+
+    .category-banner-overlay-wrapper {
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        transform: translate(-50%, -50%);
+        -webkit-transform: translate(-50%, -50%);
+        -moz-transform: translate(-50%, -50%);
+    }
+}

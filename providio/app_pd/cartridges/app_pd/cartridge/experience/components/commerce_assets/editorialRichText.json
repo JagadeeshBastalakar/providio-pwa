@@ -1,0 +1,167 @@
+{
+  "name": "Textbox testing",
+  "description": "This is the Textbox Component, can be used as Help or FAQ pages",
+  "group": "commerce_assets",
+  "attribute_definition_groups": [
+    {
+      "id": "textContent",
+      "name": "Text Content",
+      "description": "The content to show in this component",
+      "attribute_definitions": [
+        {
+          "id": "richText",
+          "name": "content",
+          "description": "This is the rich text content area",
+          "type": "custom",
+          "required": true,
+          "editor_definition": {
+            "type": "com.sfcc.htmlEditor"
+          }
+        },
+        {
+            "id": "fontFamily",
+            "name": "font family",
+            "type": "enum",
+            "values": ["source-sans-pro", "dosis-sans"],
+            "default_value": "source-sans-pro",
+            "required": false
+        },
+        {
+            "id": "fontWeight",
+            "name": "font weight",
+            "type": "enum",
+            "values": ["light", "normal", "semi-bold", "bold", "bolder"],
+            "default_value": "normal",
+            "required": false
+        },
+        {
+          "id": "color",
+          "name": "text color",
+          "description": "The text color",
+          "type": "custom",
+          "required": false,
+          "editor_definition": {
+              "type": "themer.colorpicker"
+          }
+        },
+        {
+          "id": "bgcolor",
+          "name": "text bg color",
+          "description": "The text bg color",
+          "type": "custom",
+          "required": false,
+          "editor_definition": {
+              "type": "themer.colorpicker"
+          }
+        },
+        {
+          "id": "customClass",
+          "name": "Text content custom class name",
+          "type": "string",
+          "required": false
+        },
+        {
+            "id": "icon",
+            "name": "Set class name to show icon",
+            "type": "string",
+            "required": false
+        }
+      ]
+    },
+    {
+      "id": "textAlignment",
+      "name": "Text alignment:- text-(sm/md/lg/xl)-(left/right/center)",
+      "attribute_definitions": [
+        {
+          "id": "contentPosition",
+          "name": "text alignment",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "textMargin",
+      "name": "Add Margin to text content - m(t/r/b/l)-(sm/md/lg/xl)-(n)(0-25)",
+      "description": "values ranges are like - 0-0, 1-4, 2-8, 3-16, 4-24, 5-28, 6-32, 7-36, 8-40, 9-44, 10-48, 11-52, 12-56, 13-60, 14 - 64, 15 - 68, 16 - 72, 17 - 76, 18 - 80, 19 - 84, 20 - 88, 21 - 92, 22 - 96, 23 - 100, 24 - 104, 25 - 108",
+      "attribute_definitions": [
+        {
+          "id": "contentMargin",
+          "name": "Text content margin",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "textPadding",
+      "name": "Add padding to text content - p(t/r/b/l)-(sm/md/lg/xl)-(0-25)",
+      "description": "values ranges are like - 0-0, 1-4, 2-8, 3-16, 4-24, 5-28, 6-32, 7-36, 8-40, 9-44, 10-48, 11-52, 12-56, 13-60, 14 - 64, 15 - 68, 16 - 72, 17 - 76, 18 - 80, 19 - 84, 20 - 88, 21 - 92, 22 - 96, 23 - 100, 24 - 104, 25 - 108",
+      "attribute_definitions": [
+        {
+          "id": "contentPadding",
+          "name": "Text content padding",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "textSize",
+      "name": "Font sizes to the text content - desktop/tablet/size",
+      "attribute_definitions": [
+        {
+          "id": "textSizeDefault",
+          "name": "font size for all screens",
+          "type": "enum",
+          "values": [6, 7, 9, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 27, 30, 32, 35, 40, 50, 55, 75, 77],
+          "required": false
+        },
+        {
+          "id": "textSizeTablet",
+          "name": "font size for tablet above screen",
+          "type": "enum",
+          "values": [6, 7, 9, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 27, 30, 32, 35, 40, 50, 55, 75, 77],
+          "required": false
+        },
+        {
+          "id": "textSizeDesktop",
+          "name": "font size desktop screen",
+          "type": "enum",
+          "values": [6, 7, 9, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 25, 27, 30, 32, 35, 40, 50, 55, 75, 77],
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "name": "Anchor tag properties",
+      "attribute_definitions": [
+        {
+          "id": "anchorLink",
+          "name": "Link Anchor",
+          "description": "Provides url anchor.",
+          "type": "url",
+          "required": false
+        },
+        {
+          "id": "anchorTitle",
+          "name": "Anchor title",
+          "description": "Provides title to anchor.",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "target",
+          "name": "set to open url in a window",
+          "type": "enum",
+          "values": ["_blank", "_self","_parent","_top"],
+          "default_value": "_self",
+          "required": false
+        }
+      ]
+
+    }
+  ],
+  "region_definitions": []
+}

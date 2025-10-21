@@ -1,0 +1,108 @@
+<isset name="paymentProvider" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('paymentProvider')}" scope="page" />
+<div class="payment-details">
+    <iscomment>------------------ Braintree Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'braintree'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+                <isinclude template="braintree/checkout/creditcardSummary" />
+            <iselseif condition="${payment.paymentMethod === 'PayPal'}"/>
+                <isif condition="${payment.braintreePaypalEmail == null}">
+                    ${pdict.order.orderEmail}
+                </isif>
+                <isinclude template="braintree/checkout/paypalSummary" />
+            <iselseif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}"/>
+                <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ CyberSource Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'cybersource'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'Affirm'}">
+                ${Resource.msg('payment.name', 'affirm', null)}
+            </isif>
+            <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+                <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
+            <iselseif condition="${payment.paymentMethod === 'PAYPAL' || payment.paymentMethod === 'PAYPAL_CREDIT'}"/>
+                <isinclude template="checkout/billing/paymentOptions/payPalSummary" />
+            <iselseif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}"/>
+                <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Salesforce Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'salesforce'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}">
+                <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+            <iselse/>
+                <isinclude template="_commercepayments/checkout/billing/paymentOptions/salesforcePaymentsSummary" />
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Default(SFRA) Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'default'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+                <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Stripe Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'stripe'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'CREDIT_CARD'}">
+                <isinclude template="checkout/billing/paymentOptions/creditCardSummary" />
+            <iscomment>
+            ----Commented because no paypal & Gpay configuration are not enabled. If enabled we can use the following.----
+            <iselseif condition="${payment.paymentMethod === 'PAYPAL' || payment.paymentMethod === 'PAYPAL_CREDIT'}"/>
+                <isinclude template="checkout/billing/paymentOptions/payPalSummary" />
+            <iselseif condition="${payment.paymentMethod === 'DW_GOOGLE_PAY'}"/>
+                <isinclude template="checkout/billing/paymentOptions/googlePaySummary" />
+            </iscomment>
+            <iselseif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}"/>
+                <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Adyen Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'adyen'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod == 'AdyenPOS' || payment.paymentMethod == 'AdyenComponent' || payment.paymentMethod == 'CREDIT_CARD'}">
+                <isinclude template="checkout/billing/paymentOptions/adyenComponentSummary"/>
+            <iselseif condition="${payment.paymentMethod === 'GIFT_CERTIFICATE'}" />
+                <isinclude template="checkout/billing/paymentOptions/giftCertificateSummary" />
+            <iselseif condition="${payment.paymentMethod === Resource.msg('label.payment.googlepay', 'confirmation', null)}" />
+                <div class="credit-card-type">
+                    <span>${Resource.msgf('label.payment.googlepay.type', 'confirmation', null, payment.type)} </span>
+                </div>
+                <div class="order-total">
+                    ${pdict.order.totals.grandTotal}
+                </div>
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Razorpay Payment ------------------</iscomment>
+    <isif condition="${paymentProvider == 'razorpay'}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod == 'RazorPay'}">
+                ${payment.paymentMethod}
+            </isif>
+        </isloop>
+    </isif>
+
+    <iscomment>------------------ Cash on Delivery Payment ------------------</iscomment>
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('cashOnDeliveryEnable')}">
+        <isloop items="${pdict.order.billing.payment.selectedPaymentInstruments}" var="payment">
+            <isif condition="${payment.paymentMethod === 'COD'}">
+                ${payment.paymentMethod}
+            </isif>
+        </isloop>
+    </isif>
+</div>

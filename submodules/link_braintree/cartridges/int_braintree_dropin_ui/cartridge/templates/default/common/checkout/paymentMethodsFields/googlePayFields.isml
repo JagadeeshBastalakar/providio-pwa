@@ -1,0 +1,13 @@
+<isset name="braintreeGooglePayPaymentMehtodId" value="${paymentOption.ID}" scope="page" />
+
+<div data-method-id="${braintreeGooglePayPaymentMehtodId}" class="tab-pane googlepay-content js_dropin_googlepayContent" id="googlepay-content">
+    <fieldset class="payment-form-fields">
+        <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="${braintreeGooglePayPaymentMehtodId}" />
+        <input type="hidden" id="braintreeGooglePayCardDescription"  name="braintreeGooglePayCardDescription" value=""/>
+        <input type="hidden" id="braintreeGooglePayNonce" name="braintreeGooglePayNonce" value="${pdict.braintree.googlepayConfig.braintreePaymentMethodNonce}"/>
+        <input type="hidden" id="braintreeGooglePayBillingAddress" name="braintreeGooglePayBillingAddress" />
+        <input type="hidden" id="braintreeGooglepayPaymentType" name="braintreeGooglepayPaymentType" value="${session.privacy.googlepayPaymentType || ""}"/>
+        <input type="hidden" id="braintreeGooglePayDeviceData" name="braintreeGooglePayDeviceDataInput" value=""/>
+    </fieldset>
+</div>

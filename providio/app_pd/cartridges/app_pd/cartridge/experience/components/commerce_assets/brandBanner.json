@@ -1,0 +1,59 @@
+{
+    "name": "Brand Background With Text",
+    "description": "This is a component combined background color with text",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+      {
+        "id": "BrandBanner",
+        "attribute_definitions": [
+            {
+                "id": "backgroundColor",
+                "name": "Background Color",
+                "description": "This background color will display behind the container",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "bannerImage",
+                "name": "Banner Image",
+                "description": "Select a image to be displayed",
+                "type": "image",
+                "required": false
+            },
+            {
+                "id": "heading",
+                "name": "Title text",
+                "type": "text",
+                "required": true
+            },
+            {
+                "id": "description",
+                "name": "Description",
+                "description": "Description is shown below the title.",
+                "type": "string",
+                "required": false
+            },
+            {
+                "id": "align",
+                "name": "Text Alignment",
+                "type": "enum",
+                "values": [
+                    "left",
+                    "center",
+                    "right"
+                ],
+                "default_value": "center",
+                "required": false
+            },
+            {
+                "id": "textColor",
+                "name": "Text Color",
+                "description": "This text color will display for the text",
+                "type": "string",
+                "required": false
+            }
+        ]
+      }
+    ],
+    "region_definitions": []
+  }

@@ -1,0 +1,39 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/loyaltyProgram.css');
+</isscript>
+
+<div class="container loyalty-program ${pdict.imageConfiguration} ${pdict.showFullWidthArtical}" "style="margin-top:${pdict.topMargin != null ? pdict.topMargin : ''}; margin-bottom:${pdict.bottomMargin != null ? pdict.bottomMargin : ''}; padding-top:${pdict.topPadding != null ? pdict.topPadding : ''}; padding-bottom:${pdict.bottomPadding != null ? pdict.bottomPadding : ''}; background-color:${pdict.backgroundColor}" id="${pdict.corrspondanceId}">
+    <div class="banner-image-section">
+        <img class="desktop-image <isif condition=" ${pdict.imageMobile.src.mobile}">d-none d-md-block </isif>"
+        src="${pdict.imageDesktop.src.mobile}" alt="${pdict.imageAltTag}"/>
+    </div>
+    <isif condition="${pdict.showFullWidthArtical != null}">
+        <isif condition="${pdict.specialMessage != null}">
+            <div class="special-message">
+                ${pdict.specialMessage}
+            </div>
+        </isif>
+    </isif>
+    <div class="text-paragraph">
+        <div class="text-heading">
+            <h2 class="text-h2 ${pdict.showFullWidthArtical}">${pdict.textHeading}</h2>
+        </div>
+        <div class="button-spec">
+            <p class="text-b1 ${pdict.showFullWidthArtical}">${pdict.textParagraph}</p>
+            <isif condition="${pdict.showFullWidthArtical != null}">
+                <isif condition="${pdict.buttonlink != null && pdict.buttontext != null}">
+                    <a class="nomal-link" href="${pdict.buttonlink}">
+                        ${pdict.buttontext}
+                    </a>
+                </isif>
+            <iselse/>
+                <isif condition="${pdict.buttonlink != null && pdict.buttontext != null}">
+                    <a class="btn ${pdict.buttontype}" href="${pdict.buttonlink}">
+                        ${pdict.buttontext}
+                    </a>
+                </isif>
+            </isif>
+        </div>
+    </div>
+</div>

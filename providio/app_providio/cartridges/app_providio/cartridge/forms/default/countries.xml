@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+
+<!--  This form is used to only create countries & state object which will used in JavaScript. -->
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+    <field formid="country" label="label.input.country" type="string" mandatory="true" binding="countryCode" missing-error="address.country.missing">
+        <options optionid-binding="ID" value-binding="ID" label-binding="name"/>
+    </field>
+
+    <include formid="states" name="states"/>
+</form>

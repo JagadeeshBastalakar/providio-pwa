@@ -1,0 +1,17 @@
+{
+  "caches": [
+    {
+      "id": "customLoader",
+      "expireAfterSeconds": 86400
+    },
+    {
+      "id": "countriesPreferences"
+    },
+    {
+      "id": "corePreferences"
+    },
+    {
+      "id": "countriesCodesPreferences"
+    }
+  ]
+}

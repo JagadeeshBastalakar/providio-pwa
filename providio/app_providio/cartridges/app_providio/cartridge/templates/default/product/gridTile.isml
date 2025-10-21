@@ -1,0 +1,10 @@
+<isset name="showQuickView" value="${true}" scope="page" />
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="reviewsProvider" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('reviewsProvider')}" scope="page" />
+<div class="product"
+    data-pid="${product.id}"
+    ${!empty(reviewsProvider) && reviewsProvider == 'powerReview' ? 'data-prpid=' + (product.prpid || '') : ''}
+    data-gtmdata="${JSON.stringify(product.gtmData)}"
+    data-gtmga4data="${JSON.stringify(product.gtmGA4Data)}">
+    <isinclude template="product/productTile" />
+</div>

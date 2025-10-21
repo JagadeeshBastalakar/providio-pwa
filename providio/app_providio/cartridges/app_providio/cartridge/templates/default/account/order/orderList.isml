@@ -1,0 +1,9 @@
+<isloop items="${pdict.orders}" var="order">
+    <isif condition="${order.orderStatus != dw.order.Order.ORDER_STATUS_CREATED && order.orderStatus != dw.order.Order.ORDER_STATUS_FAILED }">
+        <div class="row">
+            <div class="col-xs-12 col-sm-8 offset-sm-2">
+                <isinclude template="account/order/orderHistoryCard"/>
+            </div>
+        </div>
+    </isif>
+</isloop>

@@ -1,0 +1,31 @@
+<isif condition="${pdict.localeModel.locale.localeLinks.length > 0}">
+    <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('multiCountryEnabled')}">
+        <div class="d-lg-none">
+            <div class="dropdown localecountryselect country-selector" data-url="${URLUtils.url('Page-SetLocale')}"
+                tabindex="0">
+                <span class="btn dropdown-toggle" id="dropdownCountrySelector" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    <i class="fi fi-${pdict.localeModel.locale.countryCode.toLowerCase()}"></i>
+                    ${pdict.localeModel.locale.displayName}
+                </span>
+                <div class="dropdown-menu dropdown-country-selector" aria-labelledby="dropdownCountrySelector">
+                    <isloop items="${pdict.localeModel.locale.localeLinks}" var="localeLink">
+                        <a class="dropdown-item" href="${'#'}" data-locale="${localeLink.localID}"
+                            data-currencyCode="${localeLink.currencyCode}">
+                            <i class="fi fi-${localeLink.country.toLowerCase()}"></i>
+                            ${localeLink.displayName}
+                        </a>
+                    </isloop>
+                </div>
+            </div>
+        </div>
+        <div class="d-none d-lg-block">
+
+            <div class="countrySelector header-country-selector" data-href="${URLUtils.url('Home-CountrySelector')}">
+                <i class="fi fi-${pdict.localeModel.locale.countryCode.toLowerCase()}"></i>
+                <span class="country-name">${pdict.localeModel.locale.displayName}</span>
+            </div>
+
+        </div>
+    </isif>
+</isif>

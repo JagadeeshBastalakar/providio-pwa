@@ -1,0 +1,23 @@
+<div>
+    <isif condition="${payment.fundingSource === 'paypal' || payment.fundingSource === null}">
+        <div class="paypal-method-name" data-braintree-payment-method='${payment.paymentMethod}'>
+            ${dw.order.PaymentMgr.getPaymentMethod(payment.paymentMethod).getName()}
+        </div> 
+    </isif>
+    <isif condition="${payment.fundingSource === 'paylater'}">
+        <div class="paypal-method-name" data-braintree-payment-method='${payment.paymentMethod}'>
+            ${Resource.msg('braintree.fundingSource.paylater', 'locale', null)}
+        </div> 
+    </isif>
+    <isif condition="${payment.fundingSource === 'card'}">
+        <div class="paypal-method-name" data-braintree-payment-method='${payment.paymentMethod}'>
+            ${Resource.msg('braintree.fundingSource.debit.credit.card', 'locale', null)}
+        </div> 
+    </isif>
+    <div class="paypal-email">
+        ${payment.braintreePaypalEmail}
+    </div>
+    <div class="paypal-amount">
+        ${pdict.order.priceTotal}
+    </div>
+</div>

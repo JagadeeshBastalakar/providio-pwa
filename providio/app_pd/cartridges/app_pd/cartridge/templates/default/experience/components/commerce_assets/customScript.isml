@@ -1,0 +1,6 @@
+<div>
+	<isif condition=${pdict.htmlcode != 'undefined' }>
+		<isprint value="${pdict.htmlcode}" encoding="off"/>
+	</isif>
+</div>
+<script>${pdict.script}</script>

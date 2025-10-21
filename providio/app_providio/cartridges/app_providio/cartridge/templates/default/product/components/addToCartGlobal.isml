@@ -1,0 +1,58 @@
+<div class="row cart-and-ipay">
+    <div class="col-sm-12">
+        <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+        <button class="add-to-cart-global btn btn-primary"
+                data-gtmdata="${JSON.stringify(product.gtmData)}"
+                data-gtmga4data="${JSON.stringify(product.gtmGA4Data)}"
+                data-pid="${product.id}"
+                ${!product.readyToOrder || !product.available ? "disabled" : ""}>
+            <i class="fa fa-shopping-bag pr-1"></i>
+            <isif condition="${product.productType === 'set' || product.productType === 'bundle'}">
+                ${Resource.msg('button.addalltocart', 'common', null)}
+            <iselse>
+                ${Resource.msg('button.addtocart', 'common', null)}
+            </isif>
+        </button>
+    </div>
+</div>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'braintree' && pdict.braintree}">
+    <isif condition="${pdict.braintree.dropinConfigs && pdict.braintree.dropinConfigs.isPayPalEnabledInDropIn && pdict.braintree.payPalButtonConfig.vaultModeEnabled}">
+        <isscript>
+            var assets = require('*/cartridge/scripts/assets.js');
+
+            assets.addJs(pdict.braintree.prefs.clientSdkDropinUrl);
+            assets.addCss('/css/braintreeDropin.css');
+        </isscript>
+        <div class="js-dropin-pdp-page-billing-step" data-is-basket-empty="${pdict.braintree.isBasketEmpty}">
+            <isinclude template="common/dropinui" />
+        </div>
+        <isinclude template="common/expressCheckoutPayPalFields"/>
+    <iselse/>
+        <isscript>
+            var assets = require('*/cartridge/scripts/assets.js');
+            assets.addJs(pdict.braintree.prefs.clientSdk3ClientUrl);
+            assets.addJs(pdict.braintree.prefs.clientSdk3DataCollectorUrl);
+
+            assets.addJs(pdict.braintree.prefs.clientSdk3PayPalUrl);
+            assets.addJs(pdict.braintree.prefs.clientSdk3PayPalCheckoutUrl);
+
+            assets.addCss('/css/braintree.css');
+        </isscript>
+        <div class="row braintree_pdp_button" data-braintree-cart-quantity="${pdict.braintree.cartQuantity}">
+            <div class="col-sm-12">
+                <isinclude template="braintree/cart/paypalButton"/>
+            </div>
+        </div>
+    </isif>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen' && dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePayButton')}">
+    <isinclude template="product/googlepaybutton"/>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'stripe'}">
+    <isif condition="${'stripePRBEnabledOnPDP' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom.stripePRBEnabledOnPDP}">
+        <isinclude template="product/components/stripePRBElement" />
+    </isif>
+</isif>

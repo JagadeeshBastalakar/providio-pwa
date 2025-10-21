@@ -1,0 +1,19 @@
+<isinclude template="/components/modules" />
+
+<iscomment> Displays product slick carousel </iscomment>
+<div class="container">
+    <div class="col-12 carousel-wrapper">
+        <isif condition="${slotcontent && slotcontent.calloutMsg}">
+            <h2 class="text-center cart-recommendation-heading">
+                <isprint value="${slotcontent.calloutMsg}" encoding="off"/>
+            </h2>
+        </isif>
+        <div class="producttile-carousel">
+            <isloop items="${slotcontent.content}" var="product" status="loopState">
+                <div class="product-tile">
+                    <isinclude url="${URLUtils.url('Tile-Show', 'pid', product.ID, 'pview', 'tile', 'ratings', true, 'swatches', true)}"/>
+                </div>
+            </isloop>
+        </div>
+    </div>
+</div>

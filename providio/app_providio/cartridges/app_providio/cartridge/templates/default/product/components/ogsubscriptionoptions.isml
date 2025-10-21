@@ -1,0 +1,10 @@
+<!-- Product Subscriptions -->
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') == 'ordergroove'}">
+    <isif condition="${!empty(dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveEnable')) && dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveEnable') == true}">
+        <isif condition="${empty(dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveLegacyOffer')) || dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveLegacyOffer') == true}">
+            <div class="og-offer" data-og-module="pdp" data-og-product="*"></div>
+        <iselse/>
+            <og-offer product="${product.id}" location="pdp"></og-offer>
+        </isif>
+    </isif>
+</isif>

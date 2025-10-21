@@ -1,0 +1,41 @@
+{
+    "name": "Top Brand Logos",
+    "description": "Component to display two different logos",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+      {
+        "id": "BrandLogos",
+        "attribute_definitions": [
+            {
+                "id": "primaryImage",
+                "name": "Main Image",
+                "description": "Select a image to be displayed",
+                "type": "image",
+                "required": true
+              },
+              {
+                "id": "secondaryImage",
+                "name": "Hover Image",
+                "description": "Select a image to be displayed",
+                "type": "image",
+                "required": true
+              },
+              {
+                "id": "alt",
+                "name": "Alt Text",
+                "description": "The image alt text shown by the component.",
+                "type": "string",
+                "required": false
+              },
+              {
+                "id": "brandsLink",
+                "name": "Brand Link",
+                "description": "Provide brand URL user should be navigated to.",
+                "type": "url",
+                "required": true
+              }
+        ]
+      }
+    ],
+    "region_definitions": []
+  }

@@ -1,0 +1,157 @@
+<div id="view-cert-form-div" class="view-cert-form-div">
+    <div id="view-cert-div-form" class="view-cert-div-form" data-customercode="${pdict.customerCode}"
+        data-companyId="${pdict.companyId}">
+
+        <form id="view-cert-form" class="view-cert-form">
+
+            <div class="div-with-title">
+
+                <div class="form-field">
+                    <iscomment> Certificate ID </iscomment>
+                    <label for="certificateId" class="input-element">${Resource.msg('label.certificateId', 'avcertificates', null)}:</label>
+                    <p id="update-certificateId" class="update-certificateId" name="certificateId">
+                        ${pdict.certificateId}
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Company ID </iscomment>
+                    <label for="companyId" class="input-element ">${Resource.msg('label.companyId', 'avcertificates', null)}:</label>
+                    <p id="update-companyId" class="update-companyId" name="companyId">
+                        ${pdict.companyId}
+                    </p>
+                </div>
+            </div>
+
+            <div class="div-with-title cert-details-div">
+                <h3>
+                    <span class="div-title">Certificate Details</span>
+                </h3>
+
+                <div id="action-button" class="action-button" style="float: right;">
+                    <input type="button" id="edit-details-btn" name="edit-details-btn" class="edit-details-btn"
+                        value="Edit" style="width: 100px;border: none;color: white;background-color: #00a1e0;border-color: #00a1e0;">
+
+
+                    <input disabled type="button" id="save-details-btn" name="save-details-btn editable-field"
+                        data-url="${URLUtils.url('AVCertificates-editStorefrontCertificateDetails')}"
+                        class="save-details-btn editable-field" value="Save" style="width: 100px;">
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Created Date/Time </iscomment>
+                    <label for="createdDate" class="input-element ">${Resource.msg('label.createdDate', 'avcertificates', null)}:</label>
+                    <p id="update-createdDate" class="update-createdDate" name="createdDate">
+                        ${pdict.createdDate}
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Modified Date </iscomment>
+                    <label for="modifiedDate" class="input-element ">${Resource.msg('label.modifiedDate', 'avcertificates', null)}:</label>
+                    <p id="update-modifiedDate" class="update-modifiedDate" name="modifiedDate">
+                        ${pdict.modifiedDate}
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Signed date </iscomment>
+                    <div class="form-field">
+                        <iscomment> Signed date </iscomment>
+                        <label for="signedDate" class="input-element required">${Resource.msg('label.signedDate', 'avcertificates', null)}:*</label>
+                        <input disabled type="date" id="update-signedDate" required
+                            class="update-signedDate input-element required editable-field" name="signedDate"
+                            title="${Resource.msg('tooltip.signedDate', 'avcertificates', null)}"
+                            value="${pdict.signedDate}">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Expiration date </iscomment>
+                    <label for="expirationDate" class="input-element required">${Resource.msg('label.expirationDate', 'avcertificates', null)}:*</label>
+                    <input disabled type="date" id="update-expirationDate"
+                        class="update-expirationDate input-element required editable-field" name="expirationDate"
+                        title="${Resource.msg('tooltip.expirationDate', 'avcertificates', null)}"
+                        value="${pdict.expirationDate}">
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Exemption reason </iscomment>
+                    <label for="exemptionReason" class="input-element">${Resource.msg('label.exemptionReason', 'avcertificates', null)}:*</label>
+                    <select disabled required id="update-exemptionReason"
+                        class="update-exemptionReason input-element required editable-field" name="exemptionReason"
+                        title="${Resource.msg('tooltip.exemptionReason', 'avcertificates', null)}">
+                        <option value="">- Select -</option>
+                        <isloop items="${pdict.certificateExemptionReasons}" var="reason" status="loopstatus">
+                            <option <isprint
+                                value="${reason.name.toLowerCase() === pdict.exemptionReason.toLowerCase() ? 'selected' : ''}"
+                                encoding="on" /> value="${reason.name}">
+                            ${reason.name}</option>
+                        </isloop>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Exposure Zone </iscomment>
+                    <label for="exposureZone" class="input-element required">${Resource.msg('label.exposureZone', 'avcertificates', null)}:*</label>
+                    
+                    <select disabled required id="update-exposureZone"
+                        class="update-exposureZone input-element required editable-field" name="exposureZone"
+                        placeholder="e.g. Washington" title="${Resource.msg('tooltip.exposureZone', 'avcertificates', null)}" value="${pdict.exposureZone}">
+                        <option value="">- Select -</option>
+                        <isloop items="${pdict.exposureZones}" var="reason" status="loopstatus">
+                            <option <isprint
+                                value="${reason.toLowerCase() === pdict.exposureZone.toLowerCase() ? 'selected' : ''}"
+                                encoding="on" /> value="${reason}">
+                            ${reason}</option>
+                        </isloop>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Line 1 </iscomment>
+                    <label for="exemptPercentage" class="input-element">${Resource.msg('label.exemptPercentage', 'avcertificates', null)}:</label>
+                    <p id="update-exemptPercentage" class="update-exemptPercentage" name="exemptPercentage">
+                        ${pdict.exemptPercentage}
+                    </p>
+                </div>
+
+
+                <div class="form-field">
+                    <iscomment> Name </iscomment>
+                    <label for="documentExists" class="input-element">${Resource.msg('label.documentExists', 'avcertificates', null)}:</label>
+                    <p id="update-documentExists" class="update-documentExists" name="documentExists">
+                        <isprint value="${!!pdict.documentExists ? 'Yes' : 'No'}" encoding="on" />
+                    </p>
+
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Line 1 </iscomment>
+                    <label for="status" class="input-element ">${Resource.msg('label.status', 'avcertificates', null)}:</label>
+                    <p id="update-status" class="update-status" name="status">
+                        ${pdict.status}
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Line 1 </iscomment>
+                    <label for="valid" class="input-element ">${Resource.msg('label.valid', 'avcertificates', null)}:</label>
+                    <p id="update-valid" class="update-valid" name="valid">
+                        <isprint value="${!!pdict.valid ? 'Yes' : 'No'}" encoding="on" />
+                    </p>
+                </div>
+
+                <div class="form-field">
+                    <iscomment> Line 1 </iscomment>
+                    <label for="verified" class="input-element ">${Resource.msg('label.verified', 'avcertificates', null)}:</label>
+                    <p id="update-verified" class="update-verified" name="verified">
+                        <isprint value="${!!pdict.verified ? 'Yes' : 'No'}" encoding="on" />
+                    </p>
+                </div>
+
+            </div>
+        </form>
+        <p class="invite-note">${Resource.msg('note.createcertificaterecord', 'avcertificates', null)}</p>
+    </div>
+</div>

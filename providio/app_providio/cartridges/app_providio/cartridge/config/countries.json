@@ -1,0 +1,282 @@
+[
+    {
+        "id": "en_US",
+        "currencyCode": "USD"
+    },
+    {
+        "id": "en_CA",
+        "currencyCode": "CAD"
+    },
+    {
+        "id": "en_GB",
+        "currencyCode": "GBP"
+    },
+    {
+        "id": "en_FR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_DE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_AT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_GR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_HU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_IS",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_BG",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_CY",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_DK",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_EE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_FI",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_CZ",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_HR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_IE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_BE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_IT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_IN",
+        "currencyCode": "INR"
+    },
+    {
+        "id": "en_LV",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_LI",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "en_LT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_LU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_MT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_MD",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_NL",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_PL",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_RO",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_SK",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_NO",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_SI",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_PT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_ES",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_SE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_CH",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "de_FR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_DE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_LI",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "de_GR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_BE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_HU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_IS",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_IE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_AT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_IT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "de_GB",
+        "currencyCode": "GBP"
+    },
+    {
+        "id": "de_CH",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "fr_FR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_DE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_BE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_GR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_HU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_IS",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_LU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_IE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_IT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "fr_GB",
+        "currencyCode": "GBP"
+    },
+    {
+        "id": "fr_CH",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "it_IT",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_FR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_DE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_GR",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_HU",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_IS",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_IE",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "it_GB",
+        "currencyCode": "GBP"
+    },
+    {
+        "id": "it_CH",
+        "currencyCode": "CHF"
+    },
+    {
+        "id": "fr_MC",
+        "currencyCode": "EUR"
+    },
+    {
+        "id": "en_MC",
+        "currencyCode": "EUR"
+    }
+]

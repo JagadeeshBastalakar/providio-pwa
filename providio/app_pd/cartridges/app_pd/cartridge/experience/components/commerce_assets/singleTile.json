@@ -1,0 +1,36 @@
+{
+    "name": "Single Tile",
+    "description": "Difference Tile",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "differenceTile",
+            "name": "Difference Tile",
+            "description": "This is the Difference Tile",
+            "attribute_definitions": [
+                {
+                    "id": "DifferenceImage",
+                    "name": "Image",
+                    "description": "This is the image of tile",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "title",
+                    "name": "Primary Title",
+                    "description": "This is the title of the tile (Max limit 20 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "descriptionTitle",
+                    "name": "Description of the title",
+                    "description": "This is the description of the tile (Max limit 80 characters)",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

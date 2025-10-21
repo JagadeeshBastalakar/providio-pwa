@@ -1,0 +1,29 @@
+<div class="mb-3 view-cart">
+    <a href="${URLUtils.https('Cart-Show')}"
+        class="btn  btn-block checkout-btn btn-outline-primary ${pdict.valid.error ? 'disabled' : ''}" role="button">
+       ${Resource.msg('button.cart.viewcart','common',null)}
+    </a>
+</div>
+
+<div class="mb-3">
+    <a href="${URLUtils.https('Checkout-Begin')}"
+        class="btn btn-primary btn-block checkout-btn ${pdict.valid.error ? 'disabled' : ''}" role="button">
+        ${Resource.msg('button.checkout', 'cart', null)}
+    </a>
+</div>
+
+<isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('paymentProvider') == 'salesforce'}">
+    <!-- commerce payments express checkout buttons -->
+    <isif condition="${pdict.commercePaymentsConfiguration.expressCheckoutEnabled || pdict.commercePaymentsConfiguration.multiStepCheckoutEnabled}">
+        <isinclude template="_commercepayments/components/product/paymentRequestButtons"/>
+    </isif>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen' && dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePayButton')}">
+    <isinclude template="checkout/googlepaybutton"/>
+</isif>
+
+<iscomment> checkoutbuttons.isml code from Adyen </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen'}">
+    <isinclude template="cart/adyenCheckoutButtons" />
+</isif>

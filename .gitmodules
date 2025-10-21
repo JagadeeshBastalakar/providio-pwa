@@ -1,0 +1,65 @@
+
+[submodule "submodules/plugin_slas"]
+	path = submodules/plugin_slas
+	url = https://github.com/SalesforceCommerceCloud/plugin_slas.git
+	branch = develop
+[submodule "submodules/plugin_redirect"]
+	path = submodules/plugin_redirect
+	url = https://github.com/SalesforceCommerceCloud/plugin_redirect.git
+	branch = main
+[submodule "submodules/link_bazaarvoice"]
+	path = submodules/link_bazaarvoice
+	url = https://github.com/astoundcommerce/link_bazaarvoice.git
+	branch = master
+[submodule "submodules/sezzle-commerce-cloud"]
+	path = submodules/sezzle-commerce-cloud
+	url = https://github.com/sezzle/sezzle-commerce-cloud.git
+	branch = production
+[submodule "submodules/composable-hybrid-dev-server"]
+	path = submodules/composable-hybrid-dev-server
+	url = https://github.com/SalesforceCommerceCloud/composable-hybrid-dev-server.git
+	branch = main
+[submodule "submodules/dis-product-image-wrapper"]
+	path = submodules/dis-product-image-wrapper
+	url = https://github.com/SalesforceCommerceCloud/dis-product-image-wrapper.git
+	branch = master
+[submodule "submodules/lib_productlist"]
+	path = submodules/lib_productlist
+	url = https://github.com/SalesforceCommerceCloud/lib_productlist.git
+	branch = master
+[submodule "submodules/plugin_instorepickup"]
+	path = submodules/plugin_instorepickup
+	url = https://github.com/SalesforceCommerceCloud/plugin_instorepickup.git
+	branch = master
+[submodule "submodules/plugin_ordermanagement"]
+	path = submodules/plugin_ordermanagement
+	url = https://github.com/SalesforceCommerceCloud/plugin_ordermanagement.git
+	branch = master
+[submodule "submodules/plugin_sitemap"]
+	path = submodules/plugin_sitemap
+	url = https://github.com/SalesforceCommerceCloud/plugin_sitemap.git
+	branch = master
+[submodule "submodules/plugin_wishlists"]
+	path = submodules/plugin_wishlists
+	url = https://github.com/SalesforceCommerceCloud/plugin_wishlists.git
+	branch = master
+[submodule "submodules/sfcc-ci"]
+	path = submodules/sfcc-ci
+	url = https://github.com/SalesforceCommerceCloud/sfcc-ci.git
+	branch = master
+[submodule "submodules/sgmf-scripts"]
+	path = submodules/sgmf-scripts
+	url = https://github.com/SalesforceCommerceCloud/sgmf-scripts.git
+	branch = main
+[submodule "submodules/storefront-reference-architecture"]
+	path = submodules/storefront-reference-architecture
+	url = https://github.com/SalesforceCommerceCloud/storefront-reference-architecture.git
+	branch = master
+[submodule "submodules/plugin_datadownload"]
+	path = submodules/plugin_datadownload
+	url = https://github.com/SalesforceCommerceCloud/plugin_datadownload
+	branch = master
+[submodule "submodules/plugin_gdpr_selfservice"]
+	path = submodules/plugin_gdpr_selfservice
+	url = https://github.com/SalesforceCommerceCloud/plugin_gdpr_selfservice
+	branch = master

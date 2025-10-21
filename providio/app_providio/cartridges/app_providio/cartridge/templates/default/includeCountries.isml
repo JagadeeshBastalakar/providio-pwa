@@ -1,0 +1,5 @@
+<isset name="CountriesHelpers" value="${require('*/cartridge/scripts/helpers/countriesHelpers')}" scope="page" />
+
+<isprint value="${CountriesHelpers.countriesWithScriptTag()}" encoding="off" />
+
+<script defer type="text/javascript" src="${URLUtils.staticURL('/js/countries.js')}"></script>

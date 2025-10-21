@@ -1,0 +1,38 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/imageAndTextWithoutOverlay.css');
+</isscript>
+
+<div class="container" style="background-color:${pdict.backgroundColor}">
+    <isif condition = "${pdict.imageToRight == true}" >
+        <div class="layout-column col-12 d-sm-none d-flex flex-column justify-content-center align-items-start">
+             <h2 class="title" style="color:${pdict.textColor}">${pdict.title}</h2>
+             <p class="description" style="color:${pdict.textColor}">${pdict.description}</p>
+        </div>
+    </isif>
+    <div class = "region layout-row row d-flex flex-column justify-content-start my-5 ${pdict.imageToRight == true? 'flex-sm-row-reverse': 'flex-sm-row'}" >
+        <div class = "layout-column col-12 col-sm-12 col-lg-7 px-0 py-3">
+            <picture>
+               <source srcset="${pdict.image.src.tablet}" media="(min-width: 768px)"/>
+               <source srcset="${pdict.image.src.desktop}" media="(min-width: 1024px)"/>
+               <img 
+                     class="w-100"
+                     src="${pdict.image.src.mobile}"
+                     alt="${pdict.altText}" title="${pdict.altText}"
+                     ${pdict.isLazy}
+                  />
+              </picture>
+        </div>
+        <div class="layout-column col-12 col-sm-12 col-lg-5 flex-column justify-content-center align-items-start mt-3 mb-3 
+        ${pdict.imageToRight == true? 'd-none d-sm-flex': 'd-flex'}" >
+             <h2 class="title" style="color:${pdict.textColor}">${pdict.title}</h2>
+             <p class="description" style="color:${pdict.textColor}">${pdict.description}</p>
+
+             <isprint value="${pdict.richText.replace('&nbsp;', ' ')}" encoding="off"/>
+
+             <isif condition="${pdict.buttonText != null}">
+                <a class="banner-button btn text-center btn-primary <isif condition="${pdict.buttonSize != null}"> ${pdict.buttonSize}</isif>" href="${pdict.categoryLink}"><isprint value="${pdict.buttonText}"/></a>
+            </isif>
+        </div>
+    </div>
+</div>

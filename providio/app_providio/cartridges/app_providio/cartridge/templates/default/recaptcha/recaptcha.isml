@@ -1,0 +1,8 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+<isscript>
+    var recaptcha = require('*/cartridge/models/recaptcha');
+</isscript>
+
+<isif condition="${recaptcha.isEnabled()}">
+    <isprint value="${recaptcha.getHtml(pdict.recaptchaaction)}" encoding="off" />
+</isif>

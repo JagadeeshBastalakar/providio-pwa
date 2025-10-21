@@ -1,0 +1,111 @@
+@import "../variables";
+
+:root {
+    /** ==================================================================== **/
+
+    /** Create Custom CSS Variables from "sfra bootstrap override" variables **/
+
+    /** ==================================================================== **/
+    --color-white: #{$white};
+    --color-black: #{$black};
+    --color-blue: #{$blue};
+    --color-green: #{$green};
+    --color-primary: #097fb3;
+    --color-main-text-color-1: #393939;
+    --color-main-text-color-2: var(--color-white);
+    --color-red: #{$red};
+    --color-success: var(--color-green);
+    --color-danger: var(--color-red);
+    --color-light-blue: #{$light-blue};
+    --color-light-blue-2: #{$light-blue2};
+    --color-btn-hover: #{#07658f};
+    --color-promotional-text: #88c290;
+    --color-gray: #e6e6e6;
+    --color-light-gray2: #d5d5d5;
+    --color-error-red: #df5b5b;
+    //--color-blue-light: #{$blue-light};
+    //--color-blue-dark: var(--color-primary);
+
+    // Consolidated values
+    --color-grey1: #{$grey1};
+    --color-grey2: #{$grey2};
+    --color-grey3: #{$grey3};
+    --color-grey4: #{$grey4};
+    --color-grey5: #{$grey5};
+    --color-grey6: #{$grey6};
+    --color-grey7: #{$grey7};
+    --color-grey8: #{$grey8};
+    --color-grey-transparent-1: rgba(0, 0, 0, 0.65);
+    --color-grey-transparent-2: rgba(121, 24, 24, 0.25);
+    --color-light-gray: var(--color-grey1);
+    --color-slightly-darker-gray: var(--color-grey4);
+    --color-darker-gray: var(--color-grey7);
+    --color-horizontal-rule-grey: var(--color-grey3);
+    --color-product-number-grey: var(--color-grey3);
+    --color-horizontal-border-grey: var(--color-grey4);
+    --color-menu-link: var(--color-grey6);
+    --color-close-menu-bg: var(--color-grey2);
+    --color-link-color: var(--color-dark-gray);
+    --color-hr-border-color: var(--color-grey3);
+    --color-primary-button: var(--color-primary);
+    --color-primary-button-hover: var(--color-btn-hover);
+
+    // Fonts family, sizes
+    --font-family-source-sans-pro: 'Source Sans Pro', 'sans-serif';
+    --font-family-dosis-sans-serif: 'Dosis', sans-serif;
+
+    // Text decorators
+    --text-decoration-style: none;
+
+    /** ==================================================================== **/
+
+    /** Define skin named variables here                                    **/
+
+    /** ==================================================================== **/
+    --skin-background-color-1: var(--color-white); // used in body, .card,.card-header,.hero
+    --skin-background-color-2: var(--color-light-blue); // Used in footer, accordion, PD comps searchBrand, carouselSlider textOverlay and Blog
+
+    --skin-main-text-color-1: var(--color-main-text-color-1); // Primary text color
+    --skin-main-text-color-2: var(--color-main-text-color-2); // Footer links color, minicart, btn -outline
+    --skin--color-promotional-text: var(--color-promotional-text); // promo text color
+
+    --skin-menu-color-1: var(--color-main-text-color-1); // Meganav text color
+    --skin-menu-color-1-invert: var(--color-white);
+    --skin-menu-color-2: #222; // Meganav Group heading color
+
+    --skin-link-color-1: var(--color-main-text-color-1); // Back to cart, store-details and etc
+    --skin-link-color-inverse: var(--color-white);
+    --skin-link-color-2: var(--color-primary); // choose primary
+
+    --skin-primary-color-1: var(--color-primary); // Choose primary color, used in ProductName, Minicart qty, ProductTile Outline
+    --skin-primary-color-2: var(--color-primary); // Search suggest box text color
+    --skin-primary-color-invert-1: var(--color-white);
+
+    --skin-selectbox-background-color-1: var(--color-white); // Meganav Dropdown background and .custom-select
+    --skin-selectbox-text-color-1: var(--skin-main-text-color-1); // Meganav Text color, Overriden to black from code
+
+    --skin-banner-background-color-1: var(--color-white); // Applies to Meganav Background and Minified header*if not transparent header
+    --skin-banner-text-color-1: var(--color-white); // Preheader promo bar text color
+
+    --skin-heading-color-1: var(--color-primary); // page-title background from base Present 
+    --skin-heading-color-1-invert: var(--color-white); // page-title text Present 
+
+    --skin-price-1: var(--color-gray7); // Price Color Present
+
+    --skin-body-font: var(--font-family-source-sans-pro); // Font applies toBody tag
+    --skin-header-font: var(--font-family-source-sans-pro); // Font applies to Heading Tags
+
+    --skin-header-bg-color: var(--color-light-blue); // Applies to pre-header 
+    --skin-header-search-text-color: var(--color-grey3); // Search input text color
+
+    --skin-link-decoration-style: var (--text-decoration-style); // on hover of links
+
+    --skin-btn-text-color: var(--color-white); // Solid button text color
+    --skin-btn-background-color: var(--color-primary-button); // Solid button background color
+    --skin-btn-background-hover: var(--color-primary-button-hover); // Solid button on Hover color
+    --skin-btn-border-color: var(--color-primary-button); // Solid button border color
+    --skin-input-border-color: var(--color-gray); // Input border color
+    --skin-input-text-color: var(--color-main-text-color-1); // Input text color
+
+    --skin-review-stars-color: var(--color-primary); // Rating star color
+}

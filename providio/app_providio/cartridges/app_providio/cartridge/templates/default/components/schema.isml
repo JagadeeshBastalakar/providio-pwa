@@ -1,0 +1,12 @@
+<isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('reviewsProvider') == 'powerReview'}">
+    <iscomment>For power reviews skipping native schema and schema is used by power reviews in PDP </iscomment>
+    <isif condition="${pdict.schemaData && pdict.action != 'Product-Show'}">
+        <script type="application/ld+json">
+            <isprint value="${JSON.stringify(pdict.schemaData)}" encoding="off" />
+        </script>
+    </isif>
+<iselseif condition="${pdict.schemaData}" >
+    <script type="application/ld+json">
+        <isprint value="${JSON.stringify(pdict.schemaData)}" encoding="off" />
+    </script>
+</isif>

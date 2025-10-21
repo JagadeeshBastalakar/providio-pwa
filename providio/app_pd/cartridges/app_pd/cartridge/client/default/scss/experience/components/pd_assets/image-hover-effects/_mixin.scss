@@ -1,0 +1,38 @@
+@use 'sass:math';
+
+@mixin fill($padding: 0) {
+    position: absolute;
+    top: $padding;
+    bottom: $padding;
+    left: $padding;
+    right: $padding;
+}
+
+@mixin fontSize($size, $lineheight) {
+    font-size: rem($size);
+    line-height: rem($lineheight);
+}
+
+@mixin fontSizeColor($size, $col, $line-height: normal) {
+    font-size: rem($size);
+    color: $col;
+    line-height: $line-height;
+}
+
+// REM calculation
+$html-font-size: 16px;
+
+@function strip-unit($value) {
+    @return math.div($value, ($value * 0 + 1));
+}
+
+@function rem($pxValue...) {
+    $remval: ();
+    @each $val in $pxValue {
+        $remval: append(
+            $remval,
+            #{math.div(strip-unit($val), strip-unit($html-font-size))}rem
+        );
+    }
+    @return $remval;
+}

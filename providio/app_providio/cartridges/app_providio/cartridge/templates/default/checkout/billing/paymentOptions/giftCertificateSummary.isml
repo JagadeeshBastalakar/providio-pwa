@@ -1,0 +1,8 @@
+<div>
+    <div class="gift-cert-label">
+        ${Resource.msg('gift.cert.label', 'giftcert', null)}
+    </div>
+    <div class="gift-cert-code">
+        ${payment.maskedGiftCertificateCode}
+    </div>
+</div>

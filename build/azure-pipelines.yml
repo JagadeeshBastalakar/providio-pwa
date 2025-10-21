@@ -1,0 +1,26 @@
+name: 'PV_$(Rev:r)_$(Date:ddMMyyyy)'
+
+variables:
+  BUILD_NAME: $(Build.BuildNumber)
+
+trigger:
+- development
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.19.0'
+  displayName: 'Install Node.js'
+
+- script: |
+    git -c http.https://github.com/SalesforceCommerceCloud.extraheader="AUTHORIZATION: basic $(GitHubPAT)" submodule update --init --recursive
+  displayName: 'Update Submodules with Authorization'
+
+- script: |
+    cd '$(Build.SourcesDirectory)/build'
+    npm install
+    npm run deploy -- --buildName=$(BUILD_NAME) --instance=$(INSTANCE) --clientId=$(API_KEY) --clientSecret=$(API_SECRET)
+  displayName: 'Install npm dependencies and deploy the code'

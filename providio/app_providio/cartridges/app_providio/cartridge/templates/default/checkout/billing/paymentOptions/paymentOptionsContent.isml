@@ -1,0 +1,254 @@
+
+<iscomment> ----------- Stripe Payment------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'stripe'}">
+    <isset name="stripeCheckoutHelper" value="${require('*/cartridge/scripts/stripe/helpers/checkoutHelper')}" scope="page" />
+    <isset name="stripeHelper" value="${require('*/cartridge/scripts/stripe/helpers/stripeHelper')}" scope="page" />
+    <isset name="stripeEnabled" value="${stripeHelper.isStripeEnabled()}" scope="page" />
+
+    <isif condition="${stripeEnabled}">
+        <isscript>
+            var assets = require('*/cartridge/scripts/assets.js');
+            assets.addJs('/js/stripe.checkout.js');
+        </isscript>
+    </isif>
+    <input type="hidden" id="stripeCardFormStyle" value="${JSON.stringify(stripeHelper.getStripeCardFormStyle())}" />
+    <iscomment> <input type="hidden" id="stripeIdealElementStyle" value="${JSON.stringify(stripeHelper.getStripeIdealElementStyle())}" /> </iscomment>
+    <iscomment> <input type="hidden" id="stripeSepaDebitStyle" value="${JSON.stringify(stripeHelper.getStripeSepaDebitStyle())}" /> </iscomment>
+    <input type="hidden" id="stripePaymentButtonStyle" value="${JSON.stringify(stripeHelper.getPaymentRequestButtonStyle())}" />
+    <input type="hidden" id="stripeAccountCountry" value="${stripeCheckoutHelper.getPRCountry()}" />
+    <input type="hidden" id="cardPaymentSubmitOrderURL" value="${URLUtils.https('StripePayments-CardPaymentSubmitOrder')}" />
+    <input type="hidden" id="cardPaymentHandleRequiresActionURL" value="${URLUtils.https('StripePayments-CardPaymentHandleRequiresAction')}" />
+    <input type="hidden" id="getStripeOrderItemsURL" value="${URLUtils.https('StripePayments-GetStripeOrderItems')}" />
+    <input type="hidden" id="billingPageUrl" value="${URLUtils.url('Checkout-Begin', 'stage', 'payment')}" />
+    <input type="hidden" id="getCustomerEmailURL" value="${URLUtils.https('StripePayments-GetCustomerEmail')}" />
+    <iscomment> <input type="hidden" id="stripeEpsElementStyle" value="${JSON.stringify(stripeHelper.getStripeEpsElementStyle())}" /> </iscomment>
+    <iscomment> <input type="hidden" id="stripeP24ElementStyle" value="${JSON.stringify(stripeHelper.getStripeP24ElementStyle())}" /> </iscomment>
+    <input type="hidden" id="stripePaymentElementStyle" value="${JSON.stringify(stripeHelper.getStripePaymentElementStyle())}" />
+
+    <input type="hidden" id="paymentElementSubmitOrderURL" value="${URLUtils.https('StripePayments-PaymentElementSubmitOrder')}" />
+    <input type="hidden" id="isStripePaymentElementsSavePaymentsEnabled" value="${customer.authenticated && customer.profile && customer.profile.email && stripeHelper.isStripePaymentElementsSavePaymentsEnabled()}" />
+    <input type="hidden" id="stripeCaptureMethod" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('stripeChargeCapture') ? 'automatic' : 'manual'}" />
+
+    <input type="hidden" name="stripe_source_client_secret" id="stripe_source_client_secret">
+    <input type="hidden" name="stripe_redirect_url" id="stripe_redirect_url">
+
+    <isset name="stripeOrder" value="${require('*/cartridge/scripts/stripe/helpers/checkoutHelper').getStripeOrderDetails(dw.order.BasketMgr.getCurrentBasket())}" scope="page" />
+
+    <input type="hidden" id="stripe_order_amount" value="${stripeOrder.amount}">
+    <input type="hidden" id="stripe_order_currency" value="${stripeOrder.currency}">
+    <input type="hidden" id="stripe_site_id" value="${require('*/cartridge/scripts/stripe/helpers/checkoutHelper').getSiteID()}">
+    <input type="hidden" id="stripe_return_url" value="${URLUtils.https("StripePayments-HandleAPM")}">
+
+    <input type="hidden" id="stripe_purchase_country" value="${stripeOrder.purchase_country}">
+    <input type="hidden" id="stripe_order_items" value="${stripeOrder.order_items}">
+    <input type="hidden" id="stripe_order_shipping" value="${stripeOrder.order_shipping}">
+    <input type="hidden" id="stripe_shipping_first_name" value="${stripeOrder.shipping_first_name}">
+
+    <input type="hidden" id="stripe_shipping_last_name" value="${stripeOrder.shipping_last_name}">
+
+    <input type="hidden" id="stripe_site_locale" value="${require('*/cartridge/scripts/stripe/helpers/checkoutHelper').getSiteLocale()}">
+
+
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isif condition="${stripeEnabled}">
+                <isif condition="${isStripePaymentElementEnabled && !hasSavedCards}">
+                    <iscontinue/>
+                </isif>
+
+                <div class="tab-pane active ${paymentOption.ID}-content" id="${paymentOption.ID}-content" role="tabpanel">
+                    <fieldset class="payment-form-fields">
+
+                        <!--- payment method is credit card --->
+                        <input type="hidden" class="form-control"
+                            name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                            value="${paymentOption.ID}"
+                        >
+                        <input type="hidden" name="cardNumber" value="" class="cardNumber" id="cardNumber">
+                        <input type="hidden" name="stripe_source_id" id="stripe_source_id">
+                        <isinclude template="stripe/checkout/billing/sfra_cardform" />
+                    </fieldset>
+                </div>
+            <iselse/>
+                <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+            </isif>
+
+        <iselseif condition="${paymentOption.ID === 'STRIPE_ACH_DEBIT'}"/>
+            <isinclude template="checkout/billing/paymentOptions/achDebitContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_WECHATPAY'}"/>
+            <isinclude template="checkout/billing/paymentOptions/wechatContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_KLARNA'}"/>
+            <isinclude template="checkout/billing/paymentOptions/klarnaContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_IDEAL'}"/>
+            <isinclude template="checkout/billing/paymentOptions/idealContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_SOFORT'}"/>
+            <isinclude template="checkout/billing/paymentOptions/sofortContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_SEPA_DEBIT'}"/>
+            <isinclude template="checkout/billing/paymentOptions/sepaDebitContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_EPS'}"/>
+            <isinclude template="checkout/billing/paymentOptions/epsContent" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_P24'}"/>
+            <isinclude template="checkout/billing/paymentOptions/p24Content" />
+        <iselseif condition="${paymentOption.ID === 'STRIPE_PAYMENT_ELEMENT'}"/>
+            <isif condition=${pdict.order.billing.payment.applicablePaymentMethods.length == 1 || !hasSavedCards}>
+                <div class="tab-pane ${paymentOption.ID}-content active" id="${paymentOption.ID}-content" role="tabpanel">
+                    <fieldset class="payment-form-fields">
+                        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                            value="${paymentOption.ID}">
+                        <input type="hidden" name="stripe_source_id" id="stripe_source_id">
+                        <div class="row">
+                            <div id="payment-element" style="width:100%">
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            <iselse>
+                <isinclude template="checkout/billing/paymentOptions/stripePaymentElementContent" />
+            </isif>
+        <iselse/>
+            <isif condition="${!(paymentOption.ID === 'COD')}">
+                <div class="tab-pane ${paymentOption.ID}-content" id="${paymentOption.ID}-content" role="tabpanel">
+                    <fieldset class="payment-form-fields">
+
+                        <!--- payment method is credit card --->
+                        <input type="hidden" class="form-control"
+                            name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                            value="${paymentOption.ID}"
+                        >
+                        <input type="hidden" name="stripe_source_id" id="stripe_source_id">
+                    </fieldset>
+                </div>
+            </isif>
+        </isif>
+    </isloop>
+</isif>
+
+<iscomment> ----------- Razorpay Payment------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'razorpay'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+        <isif condition="${paymentOption.ID === 'RazorPay'}">
+            <div class="tab-pane active ${paymentOption.ID}-content" id="${paymentOption.ID}-content"  role="tabpanel">
+                <fieldset class="payment-form-fields">
+                    <!--- payment method is Razorpay --->
+                    <input type="hidden" class="form-control"
+                        name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                        value="${paymentOption.ID}"
+                    >
+                </fieldset>
+                <div data-payment-method-id="RazorPay">
+                    <isinclude template="checkout/billing/paymentOptions/razorpayPaymentContent" />
+                </div>
+            </div>
+        </isif>
+    </isloop>
+</isif>
+
+<iscomment> ----------- Braintree Payment ------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'braintree'}">
+    <isinclude template="braintree/checkout/clientSideJsAndCss" />
+    <div class="braintree-billing-payment-wrap"
+        data-billing-form-fields-names="${JSON.stringify(pdict.braintree.sfraBillingFormFieldsNames)}"
+    >
+    </div>
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="braintree/checkout/creditcardContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'PayPal'}">
+            <isinclude template="braintree/checkout/paypalContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'ApplePay'}">
+            <isinclude template="braintree/checkout/applepayContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'Venmo'}">
+            <isinclude template="braintree/checkout/venmoContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'GooglePay'}">
+            <isinclude template="braintree/checkout/googlepayContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'SRC'}">
+            <isinclude template="braintree/checkout/srcContent" />
+        </isif>
+    </isloop>
+    <isif condition="${pdict.braintree.isActiveLpmPaymentOptions}">
+        <isloop items="${pdict.braintree.lpmPaymentOptions}" var="lpmPaymentOption" status="loopSate">
+            <isinclude template="braintree/checkout/lpmContent" />
+        </isloop>
+    </isif>
+
+</isif>
+
+
+<iscomment> ----------- Default SFRA(No payment processor) ------------------ </iscomment>
+<isif condition="${(dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'default' || dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'cybersource' ) && dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider') == 'affirm'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+        <isif condition="${paymentOption.ID === 'Affirm' && require('*/cartridge/scripts/utils/affirmHelper').IsAffirmApplicable()}">
+            <isinclude template="affirm/paymentMethodInputMF" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+        </isif>
+    </isloop>
+</isif>
+
+
+<iscomment> --------------------------------------------cybersource Payment------------------------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'cybersource' && dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider') != 'affirm'}">
+    <isset name="bankTransferContentLoaded" value="false" scope="page"/>
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="checkout/billing/paymentOptions/creditCardContent" />
+
+        <iselseif condition="${paymentOption.ID === 'DW_APPLE_PAY'}">
+            <isinclude template="checkout/billing/paymentOptions/applePayContent" />
+
+        <iselseif condition="${paymentOption.ID === 'VISA_CHECKOUT'}">
+            <isinclude template="checkout/billing/paymentOptions/visaCheckoutContent" />
+
+        <iselseif condition="${paymentOption.ID === 'PAYPAL'}">
+            <isinclude template="checkout/billing/paymentOptions/payPalContent" />
+
+        <iselseif condition="${paymentOption.ID === 'KLARNA'}">
+            <isinclude template="checkout/billing/paymentOptions/klarnaContent" />
+
+        <iselseif condition="${paymentOption.ID === 'DW_GOOGLE_PAY'}">
+            <isset name="isGooglePayEnabled" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePay')}" scope="page" />
+            <isif condition="${isGooglePayEnabled}">
+                <isinclude template="checkout/billing/paymentOptions/googlePayContent" />
+            </isif>
+        </isif>
+
+    </isloop>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen'}">
+    <isset name="AdyenHelper" value="${require('*/cartridge/adyen/utils/adyenHelper')}" scope="pdict" />
+    <isset name="AdyenConfigs" value="${require('*/cartridge/adyen/utils/adyenConfigs')}" scope="pdict" />
+    <script src="${pdict.AdyenHelper.getCheckoutUrl()}" type="text/javascript"></script>
+    <isset name="adyenPaymentFields" value="${pdict.forms.billingForm.adyenPaymentFields}" scope="page" />
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'AdyenComponent'}">
+            <isinclude template="checkout/billing/paymentOptions/adyenComponentContent" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'AdyenPOS'}">
+            <isinclude template="checkout/billing/paymentOptions/adyenPosContent" />
+        </isif>
+    </isloop>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('cashOnDeliveryEnable')}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentMethod" status="count">
+        <isif condition="${paymentMethod.ID === 'COD'}">
+            <div class="tab-pane ${paymentMethod.ID}-content ${pdict.selectedPaymentMethod == paymentMethod.ID ? 'active' : ''}" id="${paymentMethod.ID}-content" role="tabpanel">
+                <fieldset class="payment-form-fields">
+                    <input type="hidden" class="form-control"
+                        name="${pdict.forms.billingForm.paymentMethod.htmlName}"
+                        value="${paymentMethod.ID}"
+                    >
+                    <p>No card details required. Please ensure you have the exact amount ready at the time of delivery.</p>
+                </fieldset>
+            </div>
+        </isif>
+    </isloop>
+</isif>

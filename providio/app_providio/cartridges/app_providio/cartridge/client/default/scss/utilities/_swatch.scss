@@ -1,0 +1,71 @@
+@each $color in map-keys($swatch-colors) {
+    $colorValue: #{map-get($swatch-colors, $color)};
+
+    .swatch-circle-#{$color} {
+
+        @include circle(2em, $colorValue);
+
+        border: 0.063rem solid rgba(0, 0, 0, 0.1);
+        display: block;
+        position: relative;
+
+        &:hover {
+            border: 0.063rem solid rgba(0, 0, 0, 0.3);
+        }
+
+        &.disabled {
+            opacity: 0.2;
+        }
+    }
+
+    .swatch-filter-#{$color} {
+
+        @include circle(1.38em, $colorValue);
+
+        background-color: $colorValue;
+        display: block;
+        position: relative;
+        border-radius: 0;
+
+        &.disabled {
+            opacity: 0.2;
+        }
+    }
+}
+
+.swatch-circle-miscellaneous {
+    transform: rotate(0deg);
+    width: 2em;
+    height: 2em;
+
+    &.selected::after {
+        transform: rotate (0deg);
+    }
+}
+
+.swatch-filter-miscellaneous {
+    background: linear-gradient(0deg, rgba(130, 30, 145, 1) 0, rgba(130, 30, 145, 1) 25%, rgba(237, 209, 52, 1) 25%, rgba(255, 255, 0, 1) 50%, rgba(237, 209, 52, 1) 50%, #59ba00 50%, #59ba00 76%, #111 76%, #111 100%), linear-gradient(0deg, rgba(14, 92, 209, 1) 0, rgba(14, 92, 209, 1) 50%, rgba(226, 11, 11, 1) 50%, rgba(226, 11, 11, 1) 100%);
+    background-repeat: repeat-y,repeat;
+    background-size: 50% 100%, 100% 100%;
+    border: 0.063em solid rgba(0,0,0,.3);
+    width: 1.38em;
+    height: 1.38em;
+}
+
+@mixin swatch-check-mark() {
+    &.color-value.selected::after {
+        color: $grey2;
+        content: "\F00C";
+        font-size: 1.2em;
+        background: transparent;
+        height: 0.5em;
+        left: 6px;
+        line-height: 1;
+        top: 5px;
+        width: 0.5em;
+    }
+}
+
+.swatch-mark {
+    @include swatch-check-mark();
+}

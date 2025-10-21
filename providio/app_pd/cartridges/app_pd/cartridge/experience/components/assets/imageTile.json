@@ -1,0 +1,78 @@
+{
+  "name": "Image Tile with link and text details",
+  "description": "Image representing a category, text and link to a category",
+  "group": "assets",
+  "attribute_definition_groups": [
+    {
+      "id": "image",
+      "name": "Image",
+      "description": "The visual display of the category in the background.",
+      "attribute_definitions": [
+        {
+          "id": "imageLink",
+          "name": "Image link",
+          "type": "url",
+          "required": true
+        },
+        {
+          "id": "image",
+          "name": "Image",
+          "description": "Recommended size of its container (maximum: 1440px). Do not load higher size image",
+          "type": "image",
+          "required": true
+        },
+        {
+          "id": "imageLazyload",
+          "name": "Lazyload this image",
+          "description": "Lazyload image will improve initial page-load time. Image loads after initial page-load",
+          "type": "enum",
+          "values": ["Yes","No"],
+          "default_value": "Yes",
+          "required": false
+       }
+      ]
+    },
+    {
+      "id": "alignment",
+      "name": "Alignment for Image and Text container",
+      "description": "Alignment for container",
+      "attribute_definitions": [
+        {
+          "id": "imagetext_container",
+          "name": "Alignment for Container",
+          "type": "enum",
+          "values": ["left","center","right"],
+          "default_value": "center",
+          "required": false
+        },
+        {
+          "id": "padding_value",
+          "name": "Remove Padding for Container",
+          "type": "enum",
+          "values": ["p-0"],
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "name": "Text container",
+      "description": "The overlay text on top of the category.",
+      "attribute_definitions": [
+        {
+          "id": "text_headline",
+          "name": "Heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "id": "text_description",
+          "name": "Description",
+          "type": "string",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

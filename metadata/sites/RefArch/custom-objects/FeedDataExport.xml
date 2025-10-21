@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<custom-objects xmlns="http://www.demandware.com/xml/impex/customobject/2006-10-31">
+    <custom-object type-id="FeedDataExport" object-id="GoogleProductFeed">
+        <object-attribute attribute-id="description">Google product feed data export attributes configuration</object-attribute>
+        <object-attribute attribute-id="exportAttributes">{&#13;
+	"id": {&#13;
+		"attributeType": "system",&#13;
+		"attributeId": "ID",&#13;
+		"headerName": "id"&#13;
+	},&#13;
+	"title": {&#13;
+		"attributeType": "system",&#13;
+		"attributeId": "name",&#13;
+		"headerName": "title"&#13;
+	},&#13;
+	"description": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "description",&#13;
+		"headerName": "description"&#13;
+	},&#13;
+	"link": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "link",&#13;
+		"headerName": "link"&#13;
+	},&#13;
+	"image_link": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "image_link",&#13;
+		"headerName": "image_link"&#13;
+	},&#13;
+	"price": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "price",&#13;
+		"headerName": "price"&#13;
+	},&#13;
+	"shipping": {&#13;
+		"attributeType": "static",&#13;
+		"attributeId": "US",&#13;
+		"headerName": "shipping"&#13;
+	},&#13;
+	"availability": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "availability",&#13;
+		"headerName": "availability"&#13;
+	},&#13;
+	"product_type": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "categories",&#13;
+		"headerName": "product_type"&#13;
+	},&#13;
+	"sale_price": {&#13;
+		"attributeType": "dynamic",&#13;
+		"attributeId": "sales",&#13;
+		"headerName": "sale_price"&#13;
+	},&#13;
+	"brand": {&#13;
+		"attributeType": "system",&#13;
+		"attributeId": "brand",&#13;
+		"headerName": "brand"&#13;
+	}&#13;
+}</object-attribute>
+    </custom-object>
+
+</custom-objects>

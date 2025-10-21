@@ -1,0 +1,30 @@
+{
+    "name":"Category Landing Page",
+    "description":"Category Landing Page",
+    "attribute_definition_groups": [
+      {
+        "id": "productList",
+        "name": "Settings",
+        "description": "CLP Settings",
+        "attribute_definitions": [
+        ]
+      }
+    ],
+    "region_definitions":[
+      {
+        "id":"top",
+        "name":"Top Region",
+        "component_type_exclusions": [{ "type_id": "commerce_assets.campaignBanner" }]
+      },
+      {
+        "id":"main",
+        "name":"Main Region",
+        "component_type_exclusions": [{ "type_id": "commerce_assets.campaignBanner" }]
+      },
+      {
+        "id":"bottom",
+        "name":"Bottom Region",
+        "component_type_exclusions": [{ "type_id": "commerce_assets.campaignBanner" }]
+      }
+    ]
+}

@@ -1,0 +1,45 @@
+<div class="countrylanguage">
+    <div class="select-menu form-group country-select ${!empty(pdict.allCountriesList) && pdict.allCountriesList.length == 1 ? 'defaultLanguage' : ''}"
+        data-href="${URLUtils.url('Home-UpdateLanguageList')}">
+        <div class="select-btn form-control country-btn">
+            <div class="country">
+                <button class="sBtn-text selected"
+                    data-flagurl="${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultCountrySelectedCO.custom
+                                  .flagUrl && pdict.defaultCountrySelectedCO.custom.flagUrl.absURL}"
+                    data-countrycode="${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultCountrySelectedCO.custom
+                                      .countryCode}" type="button"
+                    role="button">${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultCountrySelectedCO.custom
+                                  .countryName}</button>
+            </div>
+        </div>
+
+        <ul class="options">
+            <isloop items="${pdict.allCountriesList}" var="Country">
+                <li class="option" role="presentation" data-flagurl="${'flagUrl' in Country.custom && Country.custom.flagUrl ? Country.custom.flagUrl.absURL : ''}"
+                    data-countrycode="${Country.custom.countryCode}">
+                    <button type="button" role="button" class="option-text">${Country.custom.countryName}</button>
+                </li>
+            </isloop>
+        </ul>
+    </div>
+    <span class="countryLanguageField">${Resource.msg('label.language', 'common', null)}</span>
+    <div
+        class="select-menu form-group language-select ${!empty(pdict.allCountriesList) && pdict.allCountriesList.length == 1 ? 'defaultLanguage' : ''}">
+        <div class="select-btn form-control language-btn">
+            <div class="language">
+                <button class="sBtn-text selected" data-languagecode="${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultLanguageSelectedCO
+                                                                      .custom.languageCode}" type="button"
+                    role="button">${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultLanguageSelectedCO
+                                  .custom.languageName}</button>
+            </div>
+        </div>
+
+        <ul class="options">
+            <isloop items="${pdict.allLanguagesList}" var="Language">
+                <li class="option" role="presentation" data-languagecode="${Language.custom.languageCode}">
+                    <button type="button" role="button" class="option-text">${Language.custom.languageName}</button>
+                </li>
+            </isloop>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+<!-- Prices -->
+<div class="prices pull-left">
+    <isset name="price" value="${product.price}" scope="page" />
+    <isinclude template="product/components/pricing/main" />
+</div>
+
+<!-- Product Rating -->
+<div class="ratings pull-right">
+    <isinclude template="product/components/productRating" />
+</div>
+
+<iscomment>
+    To work with base client side files and shouldn't be displayed in storefront 
+</iscomment>
+<div class="d-none">
+    <isinclude template="product/components/productNumber" />
+    <label class="quantity quantity-updater" data-quantity="${parseInt(product.selectedQuantity, 10).toString()}"></label>
+</div>

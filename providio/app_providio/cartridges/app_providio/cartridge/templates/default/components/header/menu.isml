@@ -1,0 +1,70 @@
+<nav class="navbar navbar-expand-lg bg-inverse col-12">
+    <div class="close-menu clearfix d-lg-none">
+        <div class="back pull-left">
+            <button role="button" aria-label="${Resource.msg('label.header.menu.back', 'common', null)}">
+                <span class="caret-left"></span>
+                ${Resource.msg('link.header.menu.back', 'common', null)}
+            </button>
+        </div>
+        <div class="close-button pull-right">
+            <button role="button" aria-label="${Resource.msg('label.header.menu.close', 'common', null)}">
+                <span aria-hidden="true">${Resource.msg('link.header.menu.close', 'common', null)}</span>
+                <i class="fa fa-close"></i>
+            </button>
+        </div>
+    </div>
+    <div class="menu-group" role="navigation">
+        <ul class="nav navbar-nav level-1" role="menu">
+            <isif condition="${pdict.categories}">
+                <isloop items="${pdict.categories}" var="category">
+                    <isif condition="${category.subCategories}">
+                        <li class="nav-item dropdown" role="presentation">
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle text-uppercase font-weight-bold level-1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">${category.name}</a>
+                            <isset name="menuItem" value="${category}" scope="page" />
+                            <isinclude template="components/header/menuItem" />
+                        </li>
+                    <iselse/>
+                        <li class="nav-item" role="presentation">
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link dropdown-toggle text-uppercase font-weight-bold level-1 d-sm-none" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" tabindex="0">${category.name}</a>
+                            <a href="<isprint value="${category.url}" encoding="htmldoublequote"/>" id="${category.id}" class="nav-link text-uppercase font-weight-bold d-none d-sm-block" role="link" tabindex="0">${category.name}</a>
+                        </li>
+                    </isif>
+                </isloop>
+            </isif>
+            <iscomment> Adding MC personalizations link in main menu </iscomment>
+            <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('mcEnableAnalytics')}">
+                <li class="nav-item font-weight-bold" role="presentation">
+                    <a class="nav-link" href="${URLUtils.url('McReco-Show')}" title="${Resource.msg('marketing.personlization.reco','common',null)}">
+                        ${Resource.msg('marketing.personlization.reco','common',null)}
+                    </a>
+                </li>
+            </isif>
+            <isinclude url="${URLUtils.url('Account-Header', 'mobile', true)}" />
+            <isinclude url="${URLUtils.url('Page-Locale', 'mobile', true)}" />
+
+            <iscomment> Preheader links display on mobile nav</iscomment>
+            <li class="nav-item d-lg-none preheader-link" role="menuitem">
+                <a class="nav-link" href="javascript:void(0)" title="Help">
+                    <i class="fa fa-question-circle" aria-hidden="true"></i>
+                    ${Resource.msg('header.text.help','common',null)}
+                </a>
+            </li>
+            <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}">
+                <li class="nav-item d-lg-none preheader-link" role="menuitem">
+                    <a class="nav-link" href="${URLUtils.url('Stores-Find')}" title="${Resource.msg('title.hero.text','storeLocator',null)}">
+                        <i class="fa fa-map-marker mr-1" aria-hidden="true"></i>
+                        ${Resource.msg('title.hero.text','storeLocator',null)}
+                    </a>
+                </li>
+            </isif>
+            
+            <li class="nav-item d-lg-none preheader-link" role="menuitem">
+                <div class="nav-link dropdown country-selector">
+                    <span class="country-selector_button country-container-selected" aria-haspopup="true">        
+                        ${Resource.msg('header.text.choose.location','common',null)}                        
+                    </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>

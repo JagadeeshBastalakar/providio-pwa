@@ -1,0 +1,5 @@
+<div class="scroll-top d-none">
+    <div class="scroll-icon d-flex align-items-center justify-content-center">
+        <a href="#" aria-label="go to top link"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
+    </div>
+</div>

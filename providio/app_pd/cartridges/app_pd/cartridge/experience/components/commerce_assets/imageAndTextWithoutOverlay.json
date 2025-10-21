@@ -1,0 +1,119 @@
+{
+    "name": "Image And Text Without Overlay",
+    "description": "Image and Text in different containers",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "imageAndTextWithoutOverlayContainer",
+            "name": "Display image and text side by side in Desktop, Mobile one below the other",
+            "description": "Text will not overlay on the Image",
+            "attribute_definitions": [
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "description": "This background color will display behind the container",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "image",
+                    "name": "Image",
+                    "description": "Recommended image size: 840px width",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageLazyload",
+                    "name": "Lazyload this image",
+                    "description": "Lazyload image will improve initial page-load time. Image loads after initial page-load",
+                    "type": "enum",
+                    "values": ["Yes","No"],
+                    "default_value": "Yes",
+                    "required": false
+                },
+                {
+                    "id": "altText",
+                    "name": "Alt Text",
+                    "description": "Alternate Text for Image",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageToRight",
+                    "name": "Position Image To Right",
+                    "description": "Select if Image need to be displayed on right, by default it will be displayed on left.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "title",
+                    "name": "Title heading",
+                    "description": "This title is displayed beside the image at the center.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "description",
+                    "name": "Description",
+                    "description": "Description is shown below the title.",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "richText",
+                    "name": "content",
+                    "description": "This is the rich text content area",
+                    "type": "custom",
+                    "required": false,
+                    "editor_definition": {
+                      "type": "com.sfcc.htmlEditor"
+                    }
+                },
+                {
+                    "id": "textColor",
+                    "name": "Text Color",
+                    "description": "This text color will display for the text",
+                    "type": "string",
+                    "required": false
+                }
+                
+            ]
+        },
+        {
+            "id": "buttonsettings",
+            "name": "Button Settings",
+            "description": "Button Settings in the component",
+            "attribute_definitions": [
+		        {
+		          "id": "buttonText",
+		          "name": "Button Text",
+		          "description": "Text to be displayed on the button.",
+		          "type": "string",
+		          "required": false
+		        },
+		        {
+		          "id": "buttonSize",
+		          "name": "Button Size",
+		          "description": "Change the button sizes.",
+		          "type": "enum",
+		          "values": [
+		                        "btn-large",
+		                        "btn-small"
+		                    ],
+		          "default_value": "btn-small",
+		          "required": false
+		        },
+		        {
+		          "id": "categoryLink",
+		          "name": "Category Link",
+		          "description": "Provide Category URL user should be navigated to.",
+		          "type": "url",
+		          "required": false
+		        }
+                
+            ]
+        }
+    ],
+   
+    "region_definitions": []
+}

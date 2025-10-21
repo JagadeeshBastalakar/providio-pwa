@@ -1,0 +1,12 @@
+<isset name="braintreeVenmoPaymentMehtodId" value="${paymentOption.ID}" scope="page" />
+
+<div data-method-id="${braintreeVenmoPaymentMehtodId}" class="tab-pane venmo-content js_dropin_venmoContent" id="venmo-content" role="tabpanel" data-paypal-is-hide-continue-button="${pdict.braintree.venmoConfig.isNeedHideContinueButton}">
+    <fieldset class="payment-form-fields">
+        <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="${braintreeVenmoPaymentMehtodId}" />
+        <input id="braintreeVenmoUserId" type="hidden" name="braintreeVenmoUserId" value=""/>
+        <input type="hidden" id="braintreeVenmoNonce" name="braintreeVenmoNonce" value="${pdict.braintree.venmoConfig.braintreePaymentMethodNonce}"/>
+        <input type="hidden" id="braintreeVenmoDeviceData" name="braintreeVenmoRiskData" value=""/>
+        <input type="hidden" id="braintreeVenmoBilling" name="braintreeVenmoBilling"/>
+    </fieldset>
+</div>

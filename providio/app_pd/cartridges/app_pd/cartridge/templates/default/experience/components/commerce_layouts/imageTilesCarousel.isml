@@ -1,0 +1,8 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/imageTilesCarousel.js')
+</isscript>
+
+<div class="container mb-4">
+    <isprint value="${pdict.regions.slides.setClassName("imagetiles-carousel").render()}" encoding="off"/>
+</div>

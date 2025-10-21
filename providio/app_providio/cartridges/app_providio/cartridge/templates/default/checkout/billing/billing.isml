@@ -1,0 +1,139 @@
+<div class="card ghost payment">
+    <div class="card-header">
+        <h2 class="card-header-custom">${Resource.msg('heading.payment', 'checkout', null)}</h2>
+    </div>
+</div>
+
+<div class="card payment-form">
+    <div class="card-body">
+        <form autocomplete="on" method="POST" action="${URLUtils.url('CheckoutServices-SubmitPayment')}"
+            data-address-mode="${!pdict.order.billing.billingAddress.address ? 'new' : 'edit'}" <isprint
+            value=${pdict.forms.billingForm.attributes} encoding="off" /> novalidate>
+
+        <fieldset class="billing-address-block billing-input">
+            <!-------------------------------------------------------------------------->
+            <!-- Billing Address Selector                                             -->
+            <!-------------------------------------------------------------------------->
+            <fieldset class="address-selector-block">
+                <div class="form-group m-0">
+                    <label class="form-control-label" for="">
+                        ${Resource.msg('heading.billing.address', 'checkout', null)}
+                    </label>
+                    <isif
+                        condition="${pdict.order.shipping && pdict.order.shipping.length > 0 && pdict.order.shipping[0]}">
+                        <isinclude template="checkout/billing/addressSelector" />
+                    </isif>
+                    <div class="invalid-feedback"></div>
+                    <div class="d-flex mt-2 mb-3">
+                        <button class="text-center btn-show-details btn mr-2" type="button">
+                            <i class="fa fa-pencil-square-o pr-1" aria-hidden="true"></i>
+                            ${Resource.msg('action.update.address', 'checkout', null)}
+                        </button>
+                        <button class="text-center btn-add-new btn mx-2" type="button">
+                            <i class="fa fa-map-marker pr-1" aria-hidden="true"></i>
+                            ${Resource.msg('action.add.new.address', 'checkout', null)}
+                        </button>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-------------------------------------------------------------------------->
+            <!-- Billing Address                                                      -->
+            <!-------------------------------------------------------------------------->
+            <fieldset class="billing-address">
+                <isinclude template="checkout/billing/billingAddress" />
+            </fieldset>
+
+            <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+            <input type="hidden" name="localizedNewAddressTitle"
+                value="${Resource.msg('msg.new.address', 'checkout', null)}" />
+        </fieldset>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <!-------------------------------------------------------------------------->
+                <!-- Contact Info (Email and Phone)                                       -->
+                <!-------------------------------------------------------------------------->
+                <fieldset class="contact-info-block border-bottom-0">
+                    <div class="phone-block">
+                        <div class="country-code ${pdict.hideCountryCodeField ? 'd-none' : ''}">
+                            <div
+                                class="form-group
+                                                                    <isif condition=${pdict.forms.billingForm.addressFields.countryPhoneNumCode.mandatory === true}>required</isif> ${pdict.forms.billingForm.addressFields.countryPhoneNumCode.htmlName}">
+                                <select class="form-control countryPhoneCode custom-select"
+                                    selected-countryCode="${pdict.order.billing.billingAddress.address ? pdict.order.billing.billingAddress.address.countryPhoneNumCode || '' : ''}"
+                                    id="countryPhoneNumCode"
+                                    value="${pdict.order.billing.billingAddress.address ? pdict.order.billing.billingAddress.address.countryPhoneNumCode || '' : ''}"
+                                    <isprint
+                                    value=${pdict.forms.billingForm.addressFields.countryPhoneNumCode.attributes}
+                                    encoding="off" />
+                                aria-describedby="phoneInvalidMessage" >
+                                <isloop items=${pdict.forms.billingForm.addressFields.countryPhoneNumCode.options}
+                                    var="countryPhoneNumCode" status="Status">
+                                    <option id="${countryPhoneNumCode.id}" value="${countryPhoneNumCode.label}"
+                                        ${pdict.order.billing.billingAddress.address.countryPhoneNumCode && countryPhoneNumCode.label === pdict.order.billing
+                                        .billingAddress.address.countryPhoneNumCode ? 'selected' : ''}>
+                                        ${countryPhoneNumCode.label}</option>
+                                    <isif
+                                        condition="${Status && !empty(Status) && !empty(Status.count) && Status.count == 2}">
+                                        <option id="" disabled value="--------">--------------------</option>
+                                    </isif>
+                                </isloop>
+                                </select>
+                                <div class="invalid-feedback" id="countryPhoneCodeInvalidMessage"></div>
+                            </div>
+                        </div>
+
+                        <div class="phone-number">
+                            <div class="form-group
+                                            <isif condition=${pdict.forms.billingForm.contactInfoFields.phone.mandatory === true}>required</isif>
+                                            ${pdict.forms.billingForm.contactInfoFields.phone.htmlName}">
+
+
+                                <label class="label-block" for="phoneNumber">
+                                    <i class="sr-only">${Resource.msg('field.customer.phone.number', 'checkout', null)}</i>
+                                </label>
+                                <input placeholder="${Resource.msg('field.shipping.address.phone', 'address', null)}"
+                                    type="tel" class="form-control phone" id="phoneNumber"
+                                    value="${pdict.order.billing.billingAddress.address ? pdict.order.billing.billingAddress.address.phone || '' : ''}"
+                                    <isprint value=${pdict.forms.billingForm.contactInfoFields.phone.attributes}
+                                    encoding="off" />
+                                aria-describedby="phoneInvalidMessage" >
+                                <div class="invalid-feedback" id="phoneInvalidMessage"></div>
+                            </div>
+                        </div>
+                        <!--------------------------Stripe Payment- hidden email field - do not remove it--------------------->
+                        <isif
+                            condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'stripe'}">
+                            <div class="form-group ${pdict.forms.billingForm.contactInfoFields.email.htmlName} hide m-0"
+                                id="EmailInvalidMessage">
+                                <input type="hidden" class="form-control email" value="" <isprint
+                                    value=${pdict.forms.billingForm.contactInfoFields.email.attributes}
+                                    encoding="off" />
+                                aria-describedby="EmailInvalidMessage" >
+                            </div>
+                        </isif>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+
+        <!-------------------------------------------------------------------------->
+        <!-- Payment Options                                                      -->
+        <!-------------------------------------------------------------------------->
+        <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isGiftCertEnabled') && pdict.order.giftCertificateItems.length ===
+                         0}">
+            <isinclude template="checkout/billing/paymentOptions/giftCertificateContent" />
+        </isif>
+        <div class="js-payment-options ${pdict.order.orderIsPaid ? 'd-none' : ''}">
+            <fieldset>
+                <label class="form-control-label" for="">
+                    ${Resource.msg('heading.payment.method', 'checkout', null)}
+                </label>
+                <isinclude template="checkout/billing/paymentOptions" />
+            </fieldset>
+        </div>
+        </form>
+    </div>
+</div>

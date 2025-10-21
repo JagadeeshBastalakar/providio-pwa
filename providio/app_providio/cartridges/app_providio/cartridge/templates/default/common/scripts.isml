@@ -1,0 +1,40 @@
+<script>//common/scripts.isml</script>
+<isset name="corePreferences" value="${typeof(corePreferences) != "undefined" && corePreferences != null ? corePreferences : require('*/cartridge/scripts/helpers/corePreferences')}" scope="page" />
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    if (corePreferences.getPreference('paymentProvider') == 'braintree') {
+        var prefs = require('*/cartridge/config/braintreePreferences');
+        assets.addJs(prefs.clientSdk3ClientUrl);
+        assets.addJs(prefs.clientSdk3DataCollectorUrl);
+        assets.addJs(prefs.clientSdk3PayPalUrl);
+        assets.addJs(prefs.clientSdk3PayPalCheckoutUrl);
+        assets.addJs('/js/int_braintree.min.js');
+        assets.addCss('/css/braintree.css');
+        if(pdict.creditMessageAvailable) {
+            assets.addJs('js/loadPayPalSdk.js');
+        }
+    }
+
+    if (corePreferences.getPreference('bnplProvider') == 'affirm' && corePreferences.getPreference('AffirmOnline')) {
+        assets.addJs('/js/vcn.js');
+    }
+</isscript>
+
+<script>//common/scripts.isml</script>
+<script defer type="text/javascript" src="${URLUtils.staticURL('/js/main.js')}"></script>
+<script defer src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+<isloop items="${ require('*/cartridge/scripts/assets.js').scripts }" var="script">
+    <script defer type="text/javascript" src="${script.src}"
+        <isif condition="${script.integrity != null}">integrity="${script.integrity}" crossorigin="anonymous"></isif>
+        >
+    </script>
+</isloop>
+
+<isif condition="${corePreferences.getPreference('subscriptionProvider') == 'ordergroove'}">
+    <isinclude sf-toolkit="off" template="components/ordergroove"/>
+</isif>
+
+<isif condition="${corePreferences.getPreference('enableGooglePayButton') && corePreferences.getPreference('paymentProvider') == 'adyen'}">
+    <script async src = "https://pay.google.com/gp/p/js/pay.js"> </script>
+</isif>

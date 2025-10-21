@@ -1,0 +1,7 @@
+<isset name="store" value="${pdict.store}" scope="page"/>
+<isif condition="${store}" >
+    <div class="selected-storedata">
+        <b><isprint value="${Resource.msg('your.selected.store','common',null)}" encoding="off" /></b><br/>
+        <isinclude template="storeLocator/storeDetails" />
+    </div>
+</isif>

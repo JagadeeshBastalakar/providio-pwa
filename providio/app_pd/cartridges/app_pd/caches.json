@@ -1,0 +1,8 @@
+{
+  "caches": [
+      {
+          "id": "Scorchers",
+          "expireAfterSeconds": 86400
+      }
+  ]
+}

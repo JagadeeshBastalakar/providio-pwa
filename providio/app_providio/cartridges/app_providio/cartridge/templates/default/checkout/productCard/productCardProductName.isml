@@ -1,0 +1,5 @@
+<div class="line-item-name">
+    <a class="line-item-text" href="${URLUtils.url('Product-Show', 'pid', lineItem.id)}" role="link">
+          <isprint value="${lineItem.productName}" encoding="off" />
+    </a>
+</div>

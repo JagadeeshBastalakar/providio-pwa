@@ -1,0 +1,25 @@
+<div class="col-12">
+    <div class="form-group">
+        <label for="shippingMethods">${Resource.msg('field.selectshippingmethod','cart',null)}</label>
+        <select class="custom-select form-control shippingMethods"
+                id="shippingMethods" name="shippingMethods"
+                data-actionUrl="${pdict.actionUrls.selectShippingUrl}" ${pdict.disableShippingMethodField}>
+            <isif condition="${pdict.shipments && pdict.shipments[0] && pdict.shipments[0].shippingMethods}">
+                <isloop items="${pdict.shipments[0].shippingMethods}" var="option" status="loopstate">
+                    <isif condition="${!pdict.pickUpInStore && option.ID == pdict.storePickupID}">
+                        <isset name="pickupAvailable" value="d-none" scope="page"/>
+                        <isset name="isDisabled" value="disabled" scope="page"/>
+                    <iselse/>
+                        <isset name="pickupAvailable" value="" scope="page"/>
+                        <isset name="isDisabled" value="" scope="page"/>
+                    </isif>
+                    <isif condition="${(pdict.pickUpInStore && pdict.pickUpInStore == true) || pdict.shipments && pdict.shipments[0] && (pdict.shipments[0].selectedShippingMethod === option.ID)}">
+                        <option selected data-shipping-id="${option.ID}"><isprint value="${option.displayName}" encoding="off" /> <isif condition="${option.estimatedArrivalTime}"><isprint value="${Resource.msgf('option.estimated.arrival.time', 'checkout', null, option.estimatedArrivalTime)}" encoding="off" /></isif></option>
+                    <iselse/>
+                        <option class="${pickupAvailable}" data-shipping-id="${option.ID}" ${isDisabled}><isprint value="${option.displayName}" encoding="off" /> <isif condition="${option.estimatedArrivalTime}"><isprint value="${Resource.msgf('option.estimated.arrival.time', 'checkout', null, option.estimatedArrivalTime)}" encoding="off" /></isif></option>
+                    </isif>
+                </isloop>
+            </isif>
+        </select>
+    </div>
+</div>

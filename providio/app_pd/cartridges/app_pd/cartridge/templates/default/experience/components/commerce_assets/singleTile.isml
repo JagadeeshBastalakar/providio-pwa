@@ -1,0 +1,7 @@
+<div class="difference-tiles">
+    <img class="img-responsive" src="${pdict.DifferenceImage.src.desktop}" alt=""/>
+    <div class="difference-footer">
+        <h3 class="difference-title text-h5">${pdict.title}</h3>
+        <p class="difference-description text-b2">${pdict.descriptionTitle}</p>
+    </div>
+</div>

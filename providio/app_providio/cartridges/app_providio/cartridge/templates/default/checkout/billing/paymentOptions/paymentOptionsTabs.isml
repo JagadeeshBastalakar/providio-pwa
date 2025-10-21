@@ -1,0 +1,165 @@
+
+<iscomment> ----------- Stripe Payment------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'stripe'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+        <isif condition="${paymentOption.ID.equals('STRIPE_PAYMENT_REQUEST_BTN')}"><iscontinue/></isif>
+        <isif condition="${paymentOption.ID.equals('CREDIT_CARD') && isStripePaymentElementEnabled && !hasSavedCards}"><iscontinue/></isif>
+        <isset name="selectedPaymentInstruments" value="${pdict.order.billing.payment.selectedPaymentInstruments}" scope="page" />
+        <isset name="selectedPaymentInstrument" value="${selectedPaymentInstruments && selectedPaymentInstruments.length ? selectedPaymentInstruments[0] : null}" scope="page" />
+        <isset name="isActive" value="${selectedPaymentInstrument && selectedPaymentInstrument.paymentMethod === paymentOption.ID}" scope="page" />
+        <isset name="isFirstPaymentOption" value="${pdict.order.billing.payment.applicablePaymentMethods[0].ID === paymentOption.ID}" scope="page" />
+        <isset name="checkOption" value="${isActive || empty(selectedPaymentInstrument) && isFirstPaymentOption}" scope="page" />
+        <isif condition="${!['STRIPE_PAYMENT', 'PAYPAL', 'GIFT_CERTIFICATE','COD'].includes(paymentOption.ID)}">
+            <li class="nav-item" data-method-id="${paymentOption.ID}">
+                <a class="nav-link credit-card-tab <isif condition="${checkOption}">active</isif>" data-toggle="tab" href="${'#'}${paymentOption.ID}-content" role="tab"
+                    <isif condition="${paymentOption.ID === 'STRIPE_PAYMENT_ELEMENT'}">id="${paymentOption.ID}-tab"</isif>>
+                    <isif condition="${isStripePaymentElementEnabled && paymentOption.ID === 'CREDIT_CARD' && hasSavedCards}">
+                        ${Resource.msg('paymentelement.savedmethod', 'stripe', null)}
+                    <iselse/>
+                        ${paymentOption.name}
+                    </isif>
+                </a>
+            </li>
+        </isif>
+    </isloop>
+</isif>
+
+<iscomment> ----------- Razorpay Payment------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'razorpay'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'RazorPay'}">
+            <li class="nav-item" data-method-id="${paymentOption.ID}">
+                <a class="nav-link razorpay-tab active" data-toggle="tab" href="${'#'}${paymentOption.ID}-content" role="tab" id="${paymentOption.ID}-tab">
+                   ${paymentOption.name}
+                </a>
+            </li>
+        </isif>
+    </isloop>
+</isif>
+
+<iscomment> ----------- Braintree Payment ------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'braintree'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="braintree/checkout/creditcardTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'PayPal'}">
+            <isinclude template="braintree/checkout/paypalTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'ApplePay'}">
+            <isinclude template="braintree/checkout/applepayTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'Venmo'}">
+            <isinclude template="braintree/checkout/venmoTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'GooglePay'}">
+            <isinclude template="braintree/checkout/googlepayTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'SRC'}">
+            <isinclude template="braintree/checkout/srcTab" />
+        </isif>
+    </isloop>
+    <!--- Hide LPM when intent isn't sale --->
+    <isif condition="${pdict.braintree.isActiveLpmPaymentOptions && pdict.braintree.isSettle}">
+        <isloop items="${pdict.braintree.lpmPaymentOptions}" var="lpmPaymentOption" status="loopSate">
+            <isinclude template="braintree/checkout/lpmTab" />
+        </isloop>
+    </isif>
+</isif>
+
+
+<iscomment> ----------- Default SFRA(No payment processor) ------------------ </iscomment>
+<isif condition="${(dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'default' || dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'cybersource' ) && dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider') == 'affirm'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption">
+        <isif condition="${paymentOption.ID === 'Affirm' && require('*/cartridge/scripts/utils/affirmHelper').IsAffirmApplicable()}">
+        <isinclude template="affirm/affirmpaymethodli" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+        </isif>
+    </isloop>
+</isif>
+
+
+<iscomment> --------------------------------------------cybersource Payment------------------------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'cybersource' && dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider') != 'affirm'}">
+    <isset name="isCartridgeEnabled" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('IsCartridgeEnabled')}" scope="page" />
+    <isif condition="${isCartridgeEnabled}">
+        <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopState">
+
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+                <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+
+            <iselseif condition="${paymentOption.ID === 'DW_APPLE_PAY'}">
+                <isinclude template="checkout/billing/paymentOptions/applePayTab" />
+
+            <iselseif condition="${paymentOption.ID === 'VISA_CHECKOUT'}">
+                <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('CsEnableVisaCheckout')}">
+                    <isinclude template="checkout/billing/paymentOptions/visaCheckoutTab" />
+                </isif>
+
+            <iselseif condition="${paymentOption.ID === 'PAYPAL'}">
+                <isset name="isPayPalEnabled" value="${dw.system.Site.current.getCustomPreferenceValue('CsEnableExpressPaypal')}" scope="page" />
+                <isif condition="${isPayPalEnabled}">
+                    <isinclude template="checkout/billing/paymentOptions/payPalTab" />
+                </isif>
+
+            <iselseif condition="${paymentOption.ID === 'DW_GOOGLE_PAY'}">
+                <isset name="isGooglePayEnabled" value="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePay')}" scope="page" />
+                <isif condition="${isGooglePayEnabled}">
+                    <isinclude template="checkout/billing/paymentOptions/googlePayTab"/>
+                </isif>
+
+            <iselseif condition="${paymentOption.ID === 'ALIPAY'}">
+                <isinclude template="checkout/billing/paymentOptions/aliPayTab" />
+
+            <iselseif condition="${paymentOption.ID === 'SOF'}">
+                <isinclude template="checkout/billing/paymentOptions/sofortTab" />
+
+            <iselseif condition="${paymentOption.ID === 'IDL'}">
+                <isinclude template="checkout/billing/paymentOptions/iDealTab" />
+
+            <iselseif condition="${paymentOption.ID === 'MCH'}">
+                <isinclude template="checkout/billing/paymentOptions/bancontactTab" />
+
+            <iselseif condition="${paymentOption.ID === 'KLARNA'}">
+                <isinclude template="checkout/billing/paymentOptions/klarnaTab" />
+
+            <iselseif condition="${paymentOption.ID === 'WECHAT'}">
+                <isinclude template="checkout/billing/paymentOptions/weChatTab" />
+            </isif>
+
+        </isloop>
+    <iselse>
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopState">
+        <isif condition="${paymentOption.ID === 'CREDIT_CARD'}">
+            <isinclude template="checkout/billing/paymentOptions/creditCardTab" />
+        </isif>
+    </isloop>
+    </isif>
+</isif>
+
+<iscomment>------------------ Adyen Payment ------------------</iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen'}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'AdyenComponent'}">
+            <isinclude template="checkout/billing/paymentOptions/adyenComponentTab" />
+        </isif>
+        <isif condition="${paymentOption.ID === 'AdyenPOS'}">
+            <isinclude template="checkout/billing/paymentOptions/adyenPosTab" />
+        </isif>
+    </isloop>
+</isif>
+
+<iscomment> ----------- Cash on Delivery Payment ------------------ </iscomment>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('cashOnDeliveryEnable')}">
+    <isloop items="${pdict.order.billing.payment.applicablePaymentMethods}" var="paymentOption" status="loopSate">
+        <isif condition="${paymentOption.ID === 'COD'}">
+            <li class="nav-item" data-method-id="${paymentOption.ID}">
+                <a class="nav-link cod-tab <isif condition="${checkOption}">active</isif>" data-toggle="tab" href="${'#'}${paymentOption.ID}-content" role="tab" id="${paymentOption.ID}-tab">
+                    Cash on Delivery
+                </a>
+            </li>
+        </isif>
+    </isloop>
+</isif>

@@ -1,0 +1,139 @@
+<isset name="productCopy" value="${pdict.product}" scope="page"/>
+<isset name="product" value="${pdict.product}" scope="page"/>
+<isset name="isBundle" value="${false}" scope="page"/>
+<isset name="isQuickView" value="${true}" scope="page"/>
+<isset name="isProductSet" value="${false}" scope="page" />
+<isset name="loopState" value="${{count: 1}}" scope="page" />
+<isset name="gaData" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('isGoogleAnalyticsEnabled') ? JSON.stringify(require('*/cartridge/scripts/ga/helper').getProductDetails(product, false, 1, pdict.action)) : ''}" scope="page" />
+<div class="product-quickview product-${product.productType} col product-wrapper product-detail" data-pid="${product.id}" 
+    data-gtmdata="${gaData}">
+    <iscomment>Dont remove these input hiden fields that are used for GA events </iscomment>
+    <input type="hidden" class="gaAffiliation" value="${require('dw/system/Site').getCurrent().getID()}">
+    <input type="hidden" class="gaCurrency" value="${require('dw/system/Site').getCurrent().getDefaultCurrency()}">
+    <div class="row">
+        <div class="col-12 col-sm-8">
+            <!-- Product Images Carousel -->
+            <isinclude template="product/components/imageCarousel" />
+        </div>
+
+        <!-- Product Name and Number -->
+        <div class="col-12 col-sm-4">
+            <!-- Product Number -->
+            <div>
+                <div class="product-number d-flex align-items-center">
+                    <isinclude template="product/components/productNumber" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <section>
+                        <h1 class="product-name">${product.productName}</h1>
+                    </section>
+                </div>
+            </div>
+            <div class="row qv-ratings">
+                <div class="col flex-wrap justify-content-between align-items-center">
+                    <div class="product-price-rating clearfix">
+                        <isinclude template="product/components/pidRating" />
+                    </div>
+                </div>
+            </div>
+            <div class="col availability align-self-end global-availability row" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                <div class="row">
+                    <isinclude template="product/components/availability" />
+                </div>
+            </div>
+
+            <div class="detail-panel ${product.productType && product.productType === 'bundle' ? 'bundle-footer' : ''}">
+                <!-- Attributes -->
+                <section class="attributes">
+
+                    <isinclude template="product/components/mainAttributes" />
+
+                    <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                        <div data-attr="${attr.id}" class="swatch row">
+                            <div class="col-12">
+                                <isinclude template="product/components/variationAttribute" />
+                            </div>
+                        </div>
+                    </isloop>
+
+                    <!-- Product Subscriptions -->
+                    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') == 'ordergroove'}">
+                        <isif condition="${!empty(dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveEnable')) && dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveEnable') == true}">
+                            <isif condition="${empty(dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveLegacyOffer')) || dw.system.Site.getCurrent().getCustomPreferenceValue('OrderGrooveLegacyOffer') == true}">
+                                <div class="og-offer" data-og-module="qv" data-og-product="*"></div>
+                            <iselse/>
+                                <div class="og-offers">
+                                    <og-offer product="${product.id}" location="pdp"></og-offer>
+                                </div>
+                            </isif>
+                        </isif>
+                    </isif>
+
+                    <!-- Quantity Drop Down Menu -->
+                    <div class="attribute quantity col-12">
+                        <isif condition="${pdict.addToCartUrl || pdict.updateCartUrl}">
+                            <isinclude template="product/components/quantity" />
+                        </isif>
+                    </div>
+
+                    <div class="d-none row availability align-self-end " data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                        <isinclude template="product/components/availability" />
+                    </div>
+
+                    <!-- Applicable Promotions -->
+                    <div class="row">
+                        <div class="col-12 promotions">
+                            <div class="align-self-center">
+                                <isinclude template="product/components/promotions" />
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="prices-add-to-cart-actions">
+                        <!-- Cart and [Optionally] Apple Pay -->
+                        <isif condition="${pdict.addToCartUrl}">
+                            <isinclude template="product/components/addToCartGlobal" />
+                        <iselse>
+                            <isinclude template="product/components/updateProduct" />
+                        </isif>
+                    </div>
+                </section>
+
+                <isif condition="${product.productType !== 'bundle'}">
+                    <!-- Options -->
+                    <isif condition="${product.options && product.options.length > 0}">
+                            <isinclude template="product/components/options" />
+                    </isif>
+                </isif>
+            </div>
+        </div>
+    </div>
+
+    <isif condition="${product.productType === 'bundle'}">
+        <div class="hidden-xs-down">
+            <hr>
+        </div>
+        <isinclude template="product/components/bundleItems" />
+
+        <hr>
+
+        <!-- Quantity Drop Down Menu -->
+        <div class="row d-sm-none">
+            <div class="quantity col-10 mx-auto">
+                <isinclude template="product/components/quantity" />
+            </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="row d-sm-none">
+            <div class="col-11 mx-auto availability" data-ready-to-order="${product.readyToOrder}" data-available="${product.available}">
+                <isinclude template="product/components/availability" />
+            </div>
+        </div>
+    </isif>
+
+    <isset name="product" value="${productCopy}" scope="page"/>
+</div>
+

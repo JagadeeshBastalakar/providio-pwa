@@ -1,0 +1,22 @@
+{
+	"_v": "18.1",
+	"clients": [
+		{
+			"client_id": "5d5667fb-1401-43f0-8277-9df51aaf6ea8",
+			"resources": [
+				{
+					"methods": [
+						"get",
+						"post",
+						"put",
+						"patch",
+						"delete"
+					],
+					"read_attributes": "(**)",
+					"write_attributes": "(**)",
+					"resource_id": "/**"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,105 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+
+  pre_build:
+    commands:
+      # Install SFCC CI
+      - cd submodules/sfcc-ci
+      - npm install
+      - npm link
+
+      # Install sgmf-scripts
+      - cd ../sgmf-scripts
+      - npm install
+      - npm link
+
+      # Concatenation and Minification of CSS & JS files for the cartridge storefront-reference-architecture
+      - cd ../storefront-reference-architecture
+      - npm install
+      - npm run build
+
+      # oncatenation and Minification of CSS & JS files for the cartridge link_stripe
+      - cd ../link_stripe
+      - npm install
+      - npm run compile:js
+      - npm run compile:scss
+
+      # Concatenation and Minification of CSS & JS files for the cartridge plugin_wishlists
+      - cd ../plugin_wishlists
+      - npm install
+      - npm run build
+
+      # Concatenation and Minification of CSS & JS files for the cartridge plugin_commercepayments
+      - cd ../plugin_commercepayments
+      - npm install
+      - npm run build
+
+      # Concatenation and Minification of CSS & JS files for the cartridge plugin_commercepayments
+      #- cd ../link_braintreecbu
+      #- npm install
+      #- npm run compile:js
+
+      # Concatenation and Minification of CSS & JS files for the cartridge link_ordergroove
+      - cd ../link_ordergroove
+      - npm install
+      - npm run compile:js
+
+      # Concatenation and Minification of CSS & JS files for the cartridge adyen-salesforce-commerce-cloud-main
+      - cd ../adyen-salesforce-commerce-cloud-main
+      - npm install
+      - npm run build
+
+      # Concatenation and Minification of JS files for the cartridge plugin_google_analytics
+      - cd ../../providio/plugin_google_analytics
+      - npm install
+      - npm run build
+
+      # Concatenation and Minification of CSS & JS files for the cartridge app_pd
+      - cd ../app_pd
+      - npm install
+      - npm run build
+
+      # Concatenation and Minification of CSS & JS files for the cartridge app_providio
+      - cd ../app_providio
+      - npm install
+      - npm run build
+
+  build:
+    commands:
+      # Environment Variables
+      - BUILD_NAME=Build${CODEBUILD_BUILD_NUMBER}_$(date +"%d%m%Y")
+      - STAGING_NAME=cert.staging.na01.abc.demandware.net
+      - P12_FILE=$CODEBUILD_SRC_DIR/test.p12
+
+      # Create a tmp directory
+      - cd $CODEBUILD_SRC_DIR
+      - mkdir -p tmp/${BUILD_NAME}
+
+      # Don't upload the cartridges from "src" folder, cartridges needs to be uploaded from "cartridges" folder
+      - rm -rf submodules/adyen-salesforce-commerce-cloud-main/src
+
+      # copy all the catridges into temp/BUILD_NAME folder & Package the cartridges into a Zip file
+      - cp -R */*/cartridges/* */b2c-crm-sync/src/sfcc/cartridges/*  tmp/${BUILD_NAME}
+      - cd tmp
+      - zip -r -q ${BUILD_NAME}.zip ${BUILD_NAME}
+
+      # Deploy to instance
+      - sfcc-ci client:auth $API_KEY $API_SECRET
+      - |
+        if [ "$SFCC_INSTANCE_NAME" = "$STAGING_NAME" ]; then
+          # Create an dw.json file dynamically to bypass SSL certificate strict validations
+          echo $DW_JSON_OBJECT > dw.json
+          sfcc-ci code:deploy ${BUILD_NAME}.zip -i $SFCC_INSTANCE_NAME -c $P12_FILE -p $P12_Password
+          sfcc-ci code:activate ${BUILD_NAME} -i $SFCC_INSTANCE_HOST_NAME
+        else
+          sfcc-ci code:deploy ${BUILD_NAME}.zip -i $SFCC_INSTANCE_NAME
+          sfcc-ci code:activate ${BUILD_NAME} -i $SFCC_INSTANCE_NAME
+        fi
+
+  post_build:
+    commands:
+      - echo Build completed

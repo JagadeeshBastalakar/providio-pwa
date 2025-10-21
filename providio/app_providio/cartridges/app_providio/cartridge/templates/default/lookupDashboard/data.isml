@@ -1,0 +1,119 @@
+<isif condition="${pdict.productIds.length > 0}">
+    <table border="1">
+        <thead>
+            <tr align="center">
+                <th>${Resource.msg('label.productid', 'common', null)}</th>
+                <th>${Resource.msg('label.titlemame', 'common', null)}</th>
+                <th>${Resource.msg('label.skucode', 'common', null)}</th>
+                <th>${Resource.msg('label.producttype', 'common', null)}</th>
+                <th>${Resource.msg('label.ats', 'common', null)}</th>
+                <th>${Resource.msg('label.onorder', 'common', null)}</th>
+                <th>${Resource.msg('label.backorder', 'common', null)}</th>
+                <th>${Resource.msg('label.preorder', 'common', null)}</th>
+                <th>${Resource.msg('label.online', 'common', null)}</th>
+                <th>${Resource.msg('label.lastmodified', 'common', null)}</th>
+            </tr>
+        </thead>
+        
+        <tbody align="center">
+            <isloop items="${pdict.productIds}" var="product" status="loopstatus">
+                <tr>
+                    <iscomment> Product id </iscomment>
+                    <td>${product.ID ? product.ID : ''}</td>
+                    <iscomment> Product name with product url </iscomment>
+                    <td>
+                        <div class="line-item-name">
+                            <a class="line-item-text" href="${URLUtils.url('Product-Show', 'pid', product.ID)}" role="link">
+                                <isprint value="${product.name}" encoding="off" />
+                            </a>
+                        </div>
+                    </td>
+                    <td>
+                        <iscomment> Sku code </iscomment>
+                        <b>${product.ID ? product.ID : ''}</b></br>
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus">
+                                <isprint value="${variant.ID}" encoding="on" /></br>
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product type </iscomment>
+                        <isif condition="${product.master}">
+                            <isprint value="${Resource.msg('label.masterproduct', 'common', null)}" encoding="on" />
+                        <iselse/>
+                            <isprint value="${Resource.msg('label.variationproduct', 'common', null)}" encoding="on" />
+                        </isif></br>
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus">
+                                <isprint value="${Resource.msg('label.variationproduct', 'common', null)}"
+                                    encoding="on" /></br>
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Products ATS </iscomment>
+                        ${product.availabilityModel.inventoryRecord ? product.availabilityModel.inventoryRecord.ATS.value : 0}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.availabilityModel.inventoryRecord.ATS.value}" encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product On order </iscomment>
+                        ${product.availabilityModel.inventoryRecord ? product.availabilityModel.inventoryRecord.onOrder.value : 0}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.availabilityModel.inventoryRecord.onOrder.value}"
+                                    encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product backorder </iscomment>
+                        ${product.availabilityModel.inventoryRecord ? product.availabilityModel.inventoryRecord.backorderable : 0}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.availabilityModel.inventoryRecord.backorderable}"
+                                    encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product preorder </iscomment>
+                        ${product.availabilityModel.inventoryRecord ? product.availabilityModel.inventoryRecord.preorderable : 0}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.availabilityModel.inventoryRecord.preorderable}"
+                                    encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product online status </iscomment>
+                        ${product.online}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.online}" encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                    <td>
+                        <iscomment> Product last modified info </iscomment>
+                        ${product.lastModified ? product.lastModified : ''}
+                        <isif condition="${pdict.fetchVariations == 'true' && product.variants}">
+                            <isloop items="${product.variants}" var="variant" status="loopstatus"></br>
+                                <isprint value="${variant.lastModified}" encoding="on" />
+                            </isloop>
+                        </isif>
+                    </td>
+                </tr>
+            </isloop>
+        </tbody>
+    </table>
+<iselse/>
+    <div class="noProductDashboard">
+        <isprint value="${Resource.msg('noproduct.please.enter', 'common', null)}" encoding="on" />
+    </div>
+</isif>

@@ -1,0 +1,66 @@
+<iscontent type="text/html" charset="UTF-8" compact="true"/>
+<isset name="enableStorePickUp" value="${pdict.enableStorePickUp  || require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}" scope="pdict"/>
+
+<isif condition="${pdict.enableStorePickUp}">
+    <div class="row store-cart">
+        <div class="col-12">
+            <isset name="prodInventory" value="${lineItem.inventory}" scope="page"/>
+            <isset name="storeinventoryATS" value="${lineItem.storeInventory}" scope="page"/>
+            <isset name="store" value="${pdict.store}" scope="page"/>
+            <isif condition="${!empty(store) && (empty(storeinventoryATS) || storeinventoryATS == null)}">
+                <isset name="storeinventorylist" value="${store.custom.inventoryListId ? require('dw/catalog/ProductInventoryMgr').getInventoryList(store.custom.inventoryListId) : null}" scope="page"/>
+                <isif condition="${storeinventorylist && !empty(storeinventorylist) && !empty(storeinventorylist.getRecord(lineItem.id))}">
+                    <isset name="storeinventoryATS" value="${storeinventorylist.getRecord(lineItem.id).stockLevel.value}" scope="page"/>
+                <iselse/>
+                    <isset name="storeinventoryATS" value="" scope="page"/>
+                </isif>
+            </isif>
+            <isif condition="${lineItem.productType && lineItem.productType != 'bundle' && lineItem.productType != 'set'}">
+                <div class=" label-inline home-delivery d-flex">
+                    <input id="delivery-options-home" type="radio" class="delivery-option delivery-options-home" name="delivery_option_${lineItem.uuid}" value="home" data-store-id="" data-pid="${lineItem.id}" data-url="${URLUtils.url('Stores-SaveDeliveryDetail')}" 
+                        ${(!(lineItem.fromStoreId) || (lineItem.fromStoreId && (typeof storeinventoryATS == 'undefined' || empty(storeinventoryATS) || storeinventoryATS < lineItem.quantity) || (!empty(storeinventoryATS) && storeinventoryATS >= lineItem.quantity && lineItem.fromStoreId != session.custom.storeId ))) ? 'checked' : '' } />
+                    <label class="mb-0 pl-2"><isprint value="${Resource.msg('cart.store.homedelivery', 'checkout', null)}" encoding="off" /></label>
+                </div>
+
+                <div class=" label-inline instore-delivery">
+                    <div class="d-flex ${!empty(session.custom.storeId) ? '' : 'find-a-store'}">
+                        <input id="delivery-options-store" type="radio" class="delivery-option delivery-options-store" value="store" name="delivery_option_${lineItem.uuid}"  data-store-id="${session.custom.storeId}" data-pid="${lineItem.id}" data-url="${URLUtils.url('Stores-SaveDeliveryDetail')}" 
+                            ${(typeof storeinventoryATS == 'undefined' || empty(storeinventoryATS) || storeinventoryATS < lineItem.quantity) ? 'disabled' : '' } 
+                            ${(lineItem.fromStoreId && lineItem.fromStoreId == session.custom.storeId && (typeof storeinventoryATS !== 'undefined') && !empty(storeinventoryATS) && storeinventoryATS >= lineItem.quantity) ? 'checked' : '' }  />
+                        <label class="mb-0 pl-2"><isprint value="${Resource.msg('cart.store.instorepickup', 'checkout', null)}" encoding="off" /></label>
+                    </div>
+                    <div class="address-store">
+                        <div class="selected-store-address" data-store-id="${store ? store.ID : ''}">
+                            <isif condition="${store}" >
+                                <isprint value="${store.address1}"/><br />
+                                <isprint value="${store.city}"/><isif condition="${store.city != null && store.stateCode != null}">,</isif> <isprint value="${store.stateCode}"/> <isprint value="${store.postalCode}"/>
+                            </isif>
+                        </div>
+
+                        <isset name="status" value="" scope="page" />
+                        <isset name="statusText" value="" scope="page" />
+                        <isif condition="${(typeof storeinventoryATS !== 'undefined') && !empty(storeinventoryATS) && storeinventoryATS >= lineItem.quantity}">
+                            <isset name="status" value="store-in-stock" scope="page" />
+                            <isset name="statusText" value="${StringUtils.format(Resource.msg('global.instock', 'checkout', null))}" scope="page" />
+                        <iselseif condition="${!empty(session.custom.storeId)}">
+                            <isset name="status" value="store-not-available" scope="page" />
+                            <isset name="statusText" value="${StringUtils.format(Resource.msg('cart.store.notavailable', 'checkout', null))}" scope="page" />
+                        </isif>
+                        <div class="selected-store-availability " data-status="${status}">${statusText}</div>
+                        <div>
+                            <a href="${URLUtils.url('Stores-Find', 'isFindInStoreModal', true)}"  class="btn-find-in-store store-init mb-5"
+                                data-toggle="modal"
+                                data-target="#findInStoreModal">
+                                    <isif condition="${!empty(session.custom.storeId)}">
+                                        <isprint value="${Resource.msg('button.change.store', 'instorePickup', null)}" />
+                                    <iselse/>
+                                        <isprint value="${Resource.msg('button.find.a.store', 'common', null)}" />
+                                    </isif>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+        </div>
+    </div>
+</isif>

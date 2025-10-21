@@ -1,0 +1,14 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/slickCarouselContainer.css');
+    assets.addJs('/js/pdSlickCarousel.js');
+</isscript>
+
+<div class="container">
+    <div class="multi-image-container" no-of-slides="${pdict.slideToDisplay}">
+        <isif condition="${pdict.title != null && pdict.title != 'undefined'}">
+            <h3 class="heading">${pdict.title}</h3>
+        </isif>
+        <isprint value="${pdict.regions.slides.setClassName("pd-slick-carousel").render()}" encoding="off"/>
+    </div>
+</div>

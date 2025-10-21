@@ -1,0 +1,20 @@
+<isif condition="${pdict.localeModel.locale.localeLinks.length > 0}">
+    <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('multiCountryEnabled')}">
+        <li class="nav-item menu-item dropdown country-selector d-lg-none" data-url="${URLUtils.url('Page-SetLocale')}">
+            <span class="dropdown-toggle font-weight-bold nav-link" id="dropdownCountrySelector" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <i class="fi fi-${pdict.localeModel.locale.countryCode.toLowerCase()}"></i>
+                ${pdict.localeModel.locale.displayName}
+            </span>
+            <div class="dropdown-menu dropdown-country-selector" aria-labelledby="dropdownCountrySelector">
+                <isloop items="${pdict.localeModel.locale.localeLinks}" var="localeLink">
+                    <a class="dropdown-item" href="${'#'}" data-locale="${localeLink.localID}"
+                        data-currencyCode="${localeLink.currencyCode}">
+                        <i class="fi fi-${localeLink.country.toLowerCase()}"></i>
+                        <span class="country-name">${localeLink.displayName}</span>
+                    </a>
+                </isloop>
+            </div>
+        </li>
+    </isif>
+</isif>

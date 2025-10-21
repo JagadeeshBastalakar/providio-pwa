@@ -1,0 +1,92 @@
+<isdecorate template="common/layout/page">
+    <isinclude template="/components/modules" sf-toolkit="off" />
+
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/giftcert.js')
+        assets.addCss('/css/giftcert.css');
+    </isscript>
+    <div class="container gift-certificate-main">
+        <div class="pt-sm-3">
+            <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+        </div>
+
+        <div class="page-title d-flex d-sm-none pt-2">
+            <isprint value="${Resource.msg('gift.cert.heading', 'giftcert', null)}" /> 
+        </div>
+        <div class="row justify-content-center equal-height">
+            <div class="col-12 col-md-5 col-lg-4 gift-details">
+                <isif condition="${pdict.gcImagesURL && pdict.gcImagesURL.length > 0}">
+                    <div class="giftimage-container">
+                        <img alt="gift certificate" src="${pdict.gcImagesURL[0] || ''}" title=""/>
+                        <div class="gc-image-title">
+                            <isprint value="${Resource.msg('giftcertificate.image.label', 'giftcert', null)}" encoding="on" />
+                        </div>
+                        <div class="flex-wrap card-tile">
+                            <isloop items="${pdict.gcImagesURL}" var="imageURL" status="loopstatus">
+                                <div class="giftcertificate image-${loopstatus.count}">
+                                    <img src="${imageURL}" alt="gift ceriticate">
+                                </div>
+                            </isloop>
+                        </div>
+                    </div>
+                <iselse/>
+                    <iscontentasset aid="gift-details"/>
+                </isif>
+            </div>
+            <div class="col-12 col-md-7 col-lg-8 giftcert-form">
+                <div class="page-title d-none d-sm-flex">
+                    <isprint value="${Resource.msg('gift.cert.heading', 'giftcert', null)}" /> 
+                </div>
+                <isinclude template="checkout/giftcert/giftCertificateNoDecorator" sf-toolkit="off" />
+            </div>
+        </div>
+        <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('isGiftCertCheckBalanceEnabled')}">
+            <div class="row equal-height mt-5 check-balance-section">
+                <iscontentasset aid="gift-check-balance" />
+                <form method="post" class="suppress check-balance" action="${URLUtils.url('GiftCert-CheckBalance')}">
+                    <fieldset>
+                    <div class="form-group
+                            <isif condition="${!!pdict.giftCertForm.purchase.from.mandatory === true}">required</isif>">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="giftcert_balance_giftCertID"
+                                data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                                aria-describedby="form-giftCertID-error"
+                                <isprint value=${pdict.giftCertForm.balance.giftCertID.attributes} encoding="off" />>
+                                <div class="invalid-feedback" id="form-giftCertID-error"></div>
+                                <div id="gift-balance-msg"></div>
+                        </div> 
+
+
+                        <button type="submit" class="btn btn-block btn-primary" id="CheckBalanceButton" value="${Resource.msg('global.checkbalance', 'giftcert', null)}">
+                            ${Resource.msg('global.checkbalance', 'giftcert', null)}
+                        </button>
+
+
+                        <isif condition="${pdict.ErrorMsg}">
+                            <div class="form-row error">
+                                <isprint value="${pdict.ErrorMsg}"/>
+                            </div>
+                        <iselseif condition="${pdict.GiftCertificate != null}">
+                            <div class="form-row error">
+                                ${Resource.msg('giftcertpurchase.balancealert', 'checkout', null)} <isprint value="${pdict.GiftCertificate.balance}"/>
+                            </div>
+                        </isif>
+
+                    </fieldset>
+                </form>
+            </div>
+        </isif>
+        <div class="itemno-giftcard">
+            <isprint value="${Resource.msg('gift.cert.item.no.label', 'giftcert', null)}" encoding="on" />
+            <p id="itemNo"></p>
+        </div>
+
+        <div class="d-flex justify-content-center equal-height mt-1">
+            <iscontentasset aid="gift-additional-details" />
+        </div>
+
+    </div>
+</isdecorate>

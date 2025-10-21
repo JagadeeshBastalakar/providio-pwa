@@ -1,0 +1,27 @@
+<div class="store-details ml-0" data-store-id="${store.ID}">
+    <div class="store-name"><isprint value="${store.name}" encoding="off" /></div>
+    <address>
+        <a class="store-map" target='_blank' href="https://maps.google.com/?daddr=${store.latitude},${store.longitude}">
+            <isprint value="${store.address1}" encoding="off" />
+            <isprint value="${store.address2}" encoding="off" />
+            <isprint value="${store.city}" encoding="off" />
+            <isprint value="${store.stateCode}" encoding="off" />
+            <isprint value="${store.postalCode}" encoding="off" />
+        </a>
+        <div class="store-hours">
+            <isif condition="${store.storeHours}">
+                <isprint value="${store.storeHours}" encoding="off"/>
+            </isif>
+        </div>
+        <p>
+            <isif condition="${store.phone}">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                <span>
+                    <a class="storelocator-phone" href="tel:${store.phone}">
+                        <isprint value="${store.phone}" encoding="off" />
+                    </a>
+                </span>
+            </isif>
+        </p>
+    </address>
+</div>

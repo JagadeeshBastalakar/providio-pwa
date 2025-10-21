@@ -1,0 +1,70 @@
+
+<iscomment>
+    This template displays a background image and overlay text contents in its center
+</iscomment>
+
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/heroBanner.css');
+</isscript>
+
+<div class="hero-banner ${pdict.hoverGradient ? 'hoverGradient' : ''}">
+    <div class="hero-banner-image-wrapper align-self-start <isif condition="${pdict.imageBlockHeight != null}"> ${pdict.imageBlockHeight}</isif>">
+    
+        <isset name="imageName" value="${Resource.msg('pd.ITC.image.alt','pageDesigner',null)}" scope="page"/>
+        <a href="${pdict.categoryLink}" aria-label="${Resource.msgf('pd.ITC.image.link','pageDesigner', null, imageName)}">
+            <picture class="banner-image d-block">
+                <source 
+                    srcset="${pdict.desktopCategoryImage.src.desktop}" 
+                    media="(min-width: 768px)"
+                    style="--focal-point-x:${pdict.desktopCategoryImage.focalPointX}; --focal-point-y:${pdict.desktopCategoryImage.focalPointY}"
+                />
+                <img ${pdict.isLazy}
+                    src="${pdict.mobileCategoryImage.src.mobile}" class ="w-100"
+                    style="--focal-point-x:${pdict.mobileCategoryImage.focalPointX}; --focal-point-y:${pdict.mobileCategoryImage.focalPointY}"
+                    alt="${imageName}" title="${imageName}"
+                />
+            </picture>
+        </a>
+    </div>
+    <div class="hero-banner-overlay-wrapper">
+        <isif condition = "${pdict.desktopTextAlignment == 'center'}">
+            <isset name = "desktopAlignment" value = "justify-content-lg-center " scope = "page"/>
+        <iselseif condition="${pdict.desktopTextAlignment == 'left'}" > 
+            <isset name = "desktopAlignment" value = "justify-content-lg-start " scope = "page"/>
+        <iselseif condition="${pdict.desktopTextAlignment == 'right'}" >    
+            <isset name = "desktopAlignment" value = "justify-content-lg-end" scope = "page"/>  
+        </isif>
+        <isif condition = "${pdict.mobileTextAlignment == 'center'}">
+            <isset name = "mobileAlignment" value = "align-items-center " scope = "page"/>
+        <iselseif condition="${pdict.mobileTextAlignment == 'top'}" >   
+            <isset name = "mobileAlignment" value = "align-items-start " scope = "page"/>
+        <iselseif condition="${pdict.mobileTextAlignment == 'bottom'}" >    
+            <isset name = "mobileAlignment" value = "align-items-end" scope = "page"/>  
+        </isif>
+        
+        <div class="hero-banner-overlay d-flex ${desktopAlignment} ${mobileAlignment} align-items-lg-center justify-content-center">
+            <div class="hero-banner-overlay-inner">
+                 <isif condition = ${pdict.subtitle != 'undefined'}>
+                    <p class="banner-subtitle"><isprint value = "${pdict.subtitle}"/></p>
+                </isif>
+                <div class="banner-title h1 font-weight-bold pb-2 ${pdict.title_font_Size != null ? pdict.title_font_Size : ''}">
+                    <strong><isprint value="${pdict.title}"/></strong>
+                </div>
+                <div class="banner-description h4 pb-2" style="color: #fff">
+                    <h4><isprint value="${pdict.description}"/></h4>
+                </div>
+                <isif condition = "${pdict.categoryLink != null}">
+                	<a class="banner-button btn text-center btn-primary btn-lg ${pdict.buttonStyle != null ? pdict.buttonStyle : ''}" href="${pdict.categoryLink}">
+                		<isprint value="${pdict.buttonText}"/>
+                	</a>
+               	</isif>
+               	<isif condition="${pdict.categoryLinkSecondary != null}">
+                	<a class="banner-button btn text-center btn-primary btn-lg ${pdict.buttonStyleSecondary != null ? pdict.buttonStyleSecondary : ''}" href="${pdict.categoryLinkSecondary}">
+                		<isprint value="${pdict.buttonTextSecondary}"/>
+                	</a>
+               	</isif>
+            </div>
+        </div>
+    </div>
+</div>

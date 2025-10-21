@@ -1,0 +1,44 @@
+<script>
+    window.resources = {
+        urls: {
+            AddToCart: '${URLUtils.url("Cart-AddProduct")}',
+            getShipRocketRates: '${URLUtils.url("Checkout-GetShipRocketRates")}',
+            updateBasketTotals: '${URLUtils.url("Checkout-UpdateBasketTotals")}'
+        },
+        preferences: {
+            isGTMEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('GTMEnable')}",
+            PLPAddToCart: ${dw.system.Site.getCurrent().getCustomPreferenceValue("ffTileAddtocartFeature")},
+            CustomQuantitySelector: ${dw.system.Site.getCurrent().getCustomPreferenceValue("enableCustomQuantitySelector")},
+            InfinteScrolling: ${dw.system.Site.getCurrent().getCustomPreferenceValue("enableInfiniteScroll")},
+            bnplProvider: "${dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider')}",
+            paymentProvider: "${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider')}",
+            colorSwatch: "${dw.system.Site.getCurrent().getCustomPreferenceValue('colorSwatchPdp')}",
+            swatchSizeStyle: "${dw.system.Site.getCurrent().getCustomPreferenceValue('sizeStyle')}",
+            subscriptionProvider: "${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider')}",
+            segmentEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('segmentEnabled')}",
+            isGiftCertEnabled: ${dw.system.Site.getCurrent().getCustomPreferenceValue('isGiftCertEnabled')},
+            isStorePickUpEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('enableStorePickUp')}",
+            listrakCartridgeEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('Listrak_Cartridge_Enabled')}",
+            quickViewZoomEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('quickviewEnableZoom')}",
+            reviewsProvider: "${dw.system.Site.getCurrent().getCustomPreferenceValue('reviewsProvider')}",
+            isGAEnabled: "${dw.system.Site.getCurrent().getCustomPreferenceValue('isGoogleAnalyticsEnabled')}",
+            retainSorting: ${dw.system.Site.getCurrent().getCustomPreferenceValue('retainSorting')},
+            isGooglePayEnabled: ${dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePayButton')},
+            postalCodeHideCountries: "${JSON.stringify(dw.system.Site.getCurrent().getCustomPreferenceValue('postalCodeHideCountries'))}",
+            restrictedCountries: "${JSON.stringify(dw.system.Site.getCurrent().getCustomPreferenceValue('countriesGroup'))}",
+            shipRocketEnable: ${dw.system.Site.getCurrent().getCustomPreferenceValue('shipRocketEnable')}
+        },
+        properties: {
+            stateMissingMessage: "${Resource.msg('error.message.statemissing','forms','')}",
+            inStockMessage: "${Resource.msg('label.in.stock','product','In Stock')}",
+            outOfStockMessage: "${Resource.msg('label.out.of.stock','product','Out of Stock')}",
+            zipcodeMissingMessage: "${Resource.msg('error.message.zipcodemissing','forms','')}",
+            notavailableMessage: "${Resource.msg('cart.store.notavailable','checkout','')}",
+            storeinstockmessage: "${Resource.msg('store.instock.status','cart','')}",
+            storeoutofstockmessage: "${Resource.msg('store.outofstock.status','cart','')}",
+            deleteDataMessage: "${Resource.msg('delete.data.message','account','')}",
+            noproductddata:"${Resource.msg('noproduct.please.enter', 'common', null)}",
+            wishlistMessage: "${Resource.msg('button.add_to_wishlist.txt','wishlist','')}"
+        }
+    };
+</script>

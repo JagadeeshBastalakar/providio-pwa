@@ -1,0 +1,26 @@
+@import "~base/account/dashboard";
+@import "../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+@import "account";
+
+.account-image {
+    background-image: url(../../images/account.jpg);
+}
+
+.delete-data-message {
+    transform: translate(-50%, -50%);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+
+    .delete-data-message-alert {
+        color: black;
+        animation: fade 5s linear forwards;
+        box-shadow: 1px 1px 5px grey;
+        padding: 0.75rem 1.25rem;
+        border: 1px solid transparent;
+        border-radius: 0.1875rem;
+    }
+}

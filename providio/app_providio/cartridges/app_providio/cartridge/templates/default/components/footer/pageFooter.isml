@@ -1,0 +1,83 @@
+<isset name="enableStorePickUp"
+    value="${pdict.enableStorePickUp || require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}"
+    scope="pdict" />
+<isif condition="${pdict.enableStorePickUp}">
+    <isinclude template="product/components/findInStoreModal" />
+</isif>
+<footer id="footercontent" class="py-1 mt-2">
+    <div class="container">
+        <div class="footer-logo text-center py-2 py-md-3">
+            <iscontentasset aid="footer-logo" />
+        </div>
+
+        <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('multiCountryEnabled')}">
+            <div class="footer-country-selector mb-2">
+                <div class="countrySelector <isif condition="${pdict.action == 'Checkout-Begin'}">disabled</isif>" data-href="${URLUtils.url('Home-CountrySelector')}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M15 8C15 4.13401 11.866 1 8 1C4.13401 1 1 4.13401 1 8C1 11.866 4.13401 15 8 15C11.866 15 15 11.866 15 8ZM13.1186 5.2C12.4827 4.04032 11.4643 3.12024 10.2331 2.60966C10.6517 3.30413 10.9881 4.18992 11.2088 5.2H13.1186ZM13.8334 8.00033C13.8334 7.51761 13.7748 7.04859 13.6643 6.6H11.43C11.4759 7.05235 11.5 7.52055 11.5 8C11.5 8.47959 11.4759 8.94792 11.4299 9.40039H13.6643C13.7748 8.95188 13.8334 8.48295 13.8334 8.00033ZM10.0999 8.00039C10.0999 8.47979 10.073 8.94902 10.0218 9.40039H5.97803C5.92678 8.94902 5.8999 8.47979 5.8999 8.00039C5.8999 7.52085 5.92679 7.05149 5.97808 6.6H10.0217C10.073 7.05149 10.0999 7.52085 10.0999 8.00039ZM9.22258 12.324C9.44356 11.8821 9.62871 11.3671 9.77109 10.8004H6.22872C6.3711 11.3671 6.55624 11.8821 6.77723 12.324C7.21675 13.2031 7.68642 13.6004 7.9999 13.6004C8.31339 13.6004 8.78305 13.2031 9.22258 12.324ZM4.5 8C4.5 8.47959 4.52412 8.94792 4.57005 9.40039H2.33585C2.22536 8.95188 2.16675 8.48295 2.16675 8.00033C2.16675 7.51761 2.22538 7.04859 2.33591 6.6H4.57001C4.5241 7.05235 4.5 7.52055 4.5 8ZM5.76737 13.3911C5.3486 12.6966 5.01206 11.8107 4.79132 10.8004H2.88147C3.51732 11.9603 4.53595 12.8805 5.76737 13.3911ZM10.2326 13.3912C11.4641 12.8806 12.4828 11.9604 13.1187 10.8004H11.2087C10.9879 11.8107 10.6514 12.6967 10.2326 13.3912ZM9.77099 5.2C9.62862 4.63346 9.44351 4.11861 9.22258 3.67674C8.78305 2.7977 8.31339 2.40039 7.9999 2.40039C7.68642 2.40039 7.21675 2.7977 6.77723 3.67674C6.55629 4.11861 6.37118 4.63346 6.22881 5.2H9.77099ZM4.79123 5.2C5.01188 4.18997 5.34826 3.3042 5.76685 2.60975C4.53576 3.12035 3.51739 4.04039 2.88161 5.2H4.79123Z"
+                            fill="#000" />
+                    </svg>
+                    ${Resource.msg('label.change.region', 'common', null)}
+                </div>
+            </div>
+        </isif>
+
+
+        <div class="footer-container row flex-column-reverse flex-lg-row mb-5">
+            <div class="col-lg-4 col-sm-12">
+                <div class="footer-info newsletter">
+                    <isif
+                        condition="${require('dw/system/Site').current.getCustomPreferenceValue('mcEnableMailingLists')}">
+                        <h5 class="text-uppercase">
+                            <isprint value="${Resource.msg('email.signup.title', 'forms', '')}" />
+                        </h5>
+                        <p>
+                            <isprint value="${Resource.msg('email.signup.content', 'forms', '')}" />
+                        </p>
+                        <isinclude url="${URLUtils.url('MCSubscription-SubscribeFooter')}" />
+                        <iscontentasset aid="footer-social-links" />
+                    <iselse/>
+                        <iscontentasset aid="footer-newsletter" />
+                    </isif>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row px-sm-3">
+                    <div class="col-md-3 collapsible-xs">
+                        <iscontentasset aid="footer-shop" />
+                    </div>
+                    <div class="col-md-3 collapsible-xs">
+                        <iscontentasset aid="footer-resourses" />
+                    </div>
+                    <div class="col-md-3 collapsible-xs">
+                        <iscontentasset aid="footer-customer-service" />
+                    </div>
+                    <div class="col-md-3 collapsible-xs">
+                        <iscontentasset aid="footer-about" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <iscontentasset aid="footer-copyright" />
+    <div class="scroll-top d-none">
+        <div class="scroll-icon d-flex align-items-center justify-content-center">
+            <button class="back-to-top" title="${Resource.msg('button.back_to_top', 'common', null)}"
+                aria-label="${Resource.msg('button.back_to_top', 'common', null)}">
+                <span class="fa-stack fa-angle-up" aria-hidden="true">
+                    <i class="fa fa-circle fa-inverse fa-stack-2x"></i>
+                    <i class="fa fa-arrow-up fa-stack-1x"></i>
+                </span>
+            </button>
+        </div>
+    </div>
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('Listrak_Cartridge_Enabled')}">
+        <isinclude url="${URLUtils.url('ltkInclude-Start')}" />
+    </isif>
+    <isif condition="${'salesforceChatEnabled' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom
+                     .salesforceChatEnabled}">
+        <isinclude url="${URLUtils.url('Salesforce-Chat')}" />
+    </isif>
+
+</footer>

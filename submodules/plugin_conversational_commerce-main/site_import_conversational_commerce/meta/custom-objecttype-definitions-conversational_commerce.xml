@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="embeddedMessagingCodeSnippet">
+                <display-name xml:lang="x-default">Embedded Messaging for In-App and Web Code Snippet</display-name>
+                <type>html</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableEmbeddedMessaging">
+                <display-name xml:lang="x-default">Enable Embedded Messaging</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="hostname">
+                <display-name xml:lang="x-default">Hostname</display-name>
+                <description xml:lang="x-default">used to determine the default hostname for OCAPI and SCAPI if http-host and https-host do not exist in the alias configuration</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="Commerce Concierge">
+                <display-name xml:lang="x-default">Conversational Commerce</display-name>
+                <attribute attribute-id="enableEmbeddedMessaging"/>
+                <attribute attribute-id="embeddedMessagingCodeSnippet"/>
+                <attribute attribute-id="hostname"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+</metadata>

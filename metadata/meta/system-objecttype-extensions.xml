@@ -1,0 +1,1243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+
+    <type-extension type-id="Category">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="headerMenuItemAssets">
+                <display-name xml:lang="x-default">Header Menu Item Assets</display-name>
+                <description xml:lang="x-default">configure content asset Id's that needs to show in
+                    respective category in header menu navigation</description>
+                <type>set-of-string</type>
+                <localizable-flag>true</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+	        <attribute-definition attribute-id="clpContentPageID">
+                <display-name xml:lang="x-default">CLP Content Page ID</display-name>
+                <type>string</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="customAttributes">
+                <display-name xml:lang="x-default">Custom</display-name>
+                <attribute attribute-id="sizeChartID" />
+                <attribute attribute-id="showInMenu" />
+                <attribute attribute-id="enableCompare" />
+                <attribute attribute-id="catBannerID" />
+                <attribute attribute-id="headerMenuOrientation" />
+                <attribute attribute-id="headerMenuBanner" />
+                <attribute attribute-id="alternativeUrl" />
+                <attribute attribute-id="headerMenuItemAssets" />
+				<attribute attribute-id="clpContentPageID"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="Product">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="isGoogleProductFeedExcluded">
+                <display-name xml:lang="x-default">Exclude from the Google Feed</display-name>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+
+			<attribute-definition attribute-id="googleFeedCategory">
+                <display-name xml:lang="x-default">Google Category</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+
+            <attribute-definition attribute-id="maxOrderQuantity">
+                <display-name xml:lang="x-default">Max. Order Quantity</display-name>
+                <type>int</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+
+            <attribute-definition attribute-id="enableBuyNow">
+                <display-name xml:lang="x-default">Enable BuyNow On PDP</display-name>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+
+            <attribute-definition attribute-id="nonRMA">
+                <display-name xml:lang="x-default">Salesforce non-returnable items</display-name>
+                <description xml:lang="x-default">Set the created flag to a positive value for
+                    non-returnable items.</description>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isGoogleProductFeedExcluded">
+                <display-name xml:lang="x-default">Exclude from the Google Feed</display-name>
+                <type>boolean</type>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+
+			<attribute-definition attribute-id="scorcherPrice">
+                <display-name xml:lang="x-default">Scorcher Price</display-name>
+                <type>double</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>false</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+            </attribute-definition>
+			<attribute-definition attribute-id="badges">
+                <display-name xml:lang="x-default">Product Badges</display-name>
+                <type>enum-of-string</type>
+                <localizable-flag>false</localizable-flag>
+                <site-specific-flag>true</site-specific-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <visible-flag>false</visible-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <order-required-flag>false</order-required-flag>
+                <externally-defined-flag>false</externally-defined-flag>
+                <select-multiple-flag>true</select-multiple-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">New Color</display>
+                        <value>newcolor</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">New</display>
+                        <value>new</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Sale</display>
+                        <value>sale</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">Best Seller</display>
+                        <value>bestseller</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="badges">
+                <display-name xml:lang="x-default">Badges</display-name>
+		        <attribute attribute-id="badges"/>
+            </attribute-group>
+            <attribute-group group-id="enableBuyNow">
+                <display-name xml:lang="x-default">Enable buy now</display-name>
+		        <attribute attribute-id="enableBuyNow"/>
+            </attribute-group>
+            <attribute-group group-id="Salesforce OMS">
+                <display-name xml:lang="x-default">Salesforce OMS</display-name>
+                <attribute attribute-id="nonRMA" />
+            </attribute-group>
+            <attribute-group group-id="Order">
+                <display-name xml:lang="x-default">Order Attributes</display-name>
+                <attribute attribute-id="maxOrderQuantity" />
+            </attribute-group>
+			<attribute-group group-id="scorcherPrice">
+                <display-name xml:lang="x-default">Scorcher Price</display-name>
+                <attribute attribute-id="scorcherPrice"/>
+            </attribute-group>
+            <attribute-group group-id="Google Feed Export">
+                <display-name xml:lang="x-default">Google Feed Export</display-name>
+				<attribute attribute-id="isGoogleProductFeedExcluded"/>
+				<attribute attribute-id="googleFeedCategory"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="Profile">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="b2ccrm_sync__starLevel">
+                <display-name xml:lang="x-default">Salesforce Platform Star Level</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="b2ccrm_sync_accountType">
+                <display-name xml:lang="x-default">Salesforce Platform Account Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="b2ccrm_sync_platinumStatus">
+                <display-name xml:lang="x-default">Salesforce Platform Platinum Status</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="b2ccrm_customerType">
+                <display-name xml:lang="x-default">Salesforce Platform Customer Type</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="b2ccrm_gsk">
+                <display-name xml:lang="x-default">Salesforce Platform GSK</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="b2ccrm_birthday">
+                <display-name xml:lang="x-default">Salesforce Platform BirthDay</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="B2CCRMSync">
+                <display-name xml:lang="x-default">b2c-crm-sync Properties</display-name>
+                <attribute attribute-id="b2ccrm_accountId"/>
+                <attribute attribute-id="b2ccrm_contactId"/>
+                <attribute attribute-id="b2ccrm_syncStatus"/>
+                <attribute attribute-id="b2ccrm_syncResponseText"/>
+                <attribute attribute-id="b2ccrm_sync_platinumStatus"/>
+                <attribute attribute-id="b2ccrm_sync__starLevel"/>
+                <attribute attribute-id="b2ccrm_sync_accountType"/>
+				<attribute attribute-id="b2ccrm_customerType"/>
+                <attribute attribute-id="b2ccrm_birthday"/>
+                <attribute attribute-id="b2ccrm_gsk"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="ProductLineItem">
+        <custom-attribute-definitions>
+			<attribute-definition attribute-id="isScorcherDeal">
+                <display-name xml:lang="x-default">Is Scorcher Deal</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+		</custom-attribute-definitions>
+    </type-extension>
+
+    <type-extension type-id="ProductList">
+        <custom-attribute-definitions>
+			<attribute-definition attribute-id="gcLists">
+                <display-name xml:lang="x-default">GcLists</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+		</custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="custom">
+                <attribute attribute-id="gcLists"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="GiftCertificateLineItem">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="giftCertificateNumber">
+                <display-name xml:lang="x-default">GiftCertificate Number</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gcImageURL">
+                <display-name xml:lang="x-default">GC Image URL</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="scheduledDate">
+                <display-name xml:lang="x-default">Scheduled Date</display-name>
+                <description xml:lang="x-default">GC Scheduled Date</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="custom">
+                <display-name xml:lang="x-default">Custom Attributes</display-name>
+                <attribute attribute-id="senderEmail"/>
+                <attribute attribute-id="merchantID"/>
+				<attribute attribute-id="giftCertificateNumber"/>
+                <attribute attribute-id="gcImageURL"/>
+                <attribute attribute-id="scheduledDate"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="GiftCertificate">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="gcImageURL">
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="scheduledDate">
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="baseEncodedGcCode">
+                <display-name xml:lang="x-default">Base Encoded Gift Certificate Code</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="externalCustomerNumber">
+                <display-name xml:lang="x-default">Venue Customer ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="sendEmail">
+                <display-name xml:lang="x-default">Send Email</display-name>
+                <description xml:lang="x-default">Send Email</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="senderEmail">
+                <display-name xml:lang="x-default">Sender Email</display-name>
+                <description xml:lang="x-default">The email address of the person who is sending the gift certificate.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="custom">
+                <display-name xml:lang="x-default">custom</display-name>
+                <attribute attribute-id="customerNumber"/>
+                <attribute attribute-id="gcImageURL"/>
+                <attribute attribute-id="scheduledDate"/>
+            </attribute-group>
+			<attribute-group group-id="Gift Certificate">
+                <display-name xml:lang="x-default">Gift Certificate</display-name>
+                <attribute attribute-id="externalCustomerNumber"/>
+                <attribute attribute-id="sendEmail"/>
+                <attribute attribute-id="senderEmail"/>
+				<attribute attribute-id="baseEncodedGcCode"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+            <attribute-definition attribute-id="isGiftCertEnabled">
+                <display-name xml:lang="x-default">Is Gift Certificate Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="giftcardMaxAmount">
+                <display-name xml:lang="x-default">maximum amount</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="giftcardMinAmount">
+                <display-name xml:lang="x-default">minimum amount</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isGiftCertCheckBalanceEnabled">
+                <display-name xml:lang="x-default">Is Gift Certificate Check Balance Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableOCAPIGCEmailIssued">
+                <display-name xml:lang="x-default">Enable OCAPI GC Email Issued</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="giftcertificateAmount">
+                <display-name xml:lang="x-default">giftcertificateAmount</display-name>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gc_image_catalog_id">
+                <display-name xml:lang="x-default">GC Images Catalog</display-name>
+                <description xml:lang="x-default">Here we can modify the catalog id of uploaded GC Images folder path</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="gcImages">
+                    <display-name xml:lang="x-default">GC Image</display-name>
+                    <description xml:lang="x-default">Add the GC Images to render on GC Landing Page. If this preference is not configured, GC images will be sorted as alphabetical order.</description>
+                    <type>set-of-string</type>
+                    <mandatory-flag>false</mandatory-flag>
+                    <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableSplitShipmentsForGC">
+                <display-name xml:lang="x-default">EnablevSplit Shipments For GC</display-name>
+                <description xml:lang="x-default">Enabling this preference will create a separate shipment for GC if the order has GC and normal products</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="GTMEnable">
+                <display-name xml:lang="x-default">Enable GTM</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="GTMEnableGA4">
+                <display-name xml:lang="x-default">Enable GTM GA4</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="GTMID">
+                <display-name xml:lang="x-default">GTM ID</display-name>
+                <description xml:lang="x-default">This is the ID you get from GTM</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="google_MapApiKey">
+                <display-name xml:lang="x-default">Google maps API key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="google_AccountAddress_AutoComplete">
+                <display-name xml:lang="x-default">Enable Address AutoComplete In Account Address section</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="google_Address_AutoComplete">
+                <display-name xml:lang="x-default">Enable Google Address Autocomplete</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="google_BillingAddress_AutoComplete">
+                <display-name xml:lang="x-default">Enable Address AutoComplete In Billing Address Section</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="google_ShippingAddress_AutoComplete">
+                <display-name xml:lang="x-default">Enable Address AutoComplete In Shipping Address Section</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="google_Action_Endpoints">
+                <display-name xml:lang="x-default">Action Endpoints</display-name>
+				<description xml:lang="x-default">Pages on which maps autocomplete object will be loaded.</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+				<default-value>Checkout-Begin</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="reCaptchaBotScoreThreshold">
+                <display-name xml:lang="x-default">ReCaptcha Bot Score Threshold</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0.0</min-value>
+                <max-value>1.0</max-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaEnabled">
+                <display-name xml:lang="x-default">Enable Google ReCaptcha</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaSecretKey">
+                <display-name xml:lang="x-default">ReCaptcha Secret Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaSiteKey">
+                <display-name xml:lang="x-default">ReCaptcha Site Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="captchaActions">
+                <display-name xml:lang="x-default">Captcha Actions</display-name>
+                <description xml:lang="x-default">Pages on which captcha will be loaded. For example emailSubscription, login etc</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableStorePickUp">
+                <display-name xml:lang="x-default">Enable In Store Pickup</display-name>
+                <description xml:lang="x-default">This Boolean enables the storefront ability to perform tasks related to in store orders</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>true</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="enableMultiShipping">
+                <display-name xml:lang="x-default">Enable MultiShipping</display-name>
+                <description xml:lang="x-default">The attribute is used to enable/disable Multi-Shipment Checkout for each site via BM.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="storeLookupMaxDistance">
+                <display-name xml:lang="x-default">Store Lookup Max Distance</display-name>
+                <description xml:lang="x-default">Store Lookup Max Distance</description>
+                <type>enum-of-int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">50</display>
+                        <value>50</value>
+                    </value-definition>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">75</display>
+                        <value>75</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">100</display>
+                        <value>100</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">150</display>
+                        <value>150</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">200</display>
+                        <value>200</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatEnabled">
+                <display-name xml:lang="x-default">Live Chat Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatInstanceUrl">
+                <display-name xml:lang="x-default">Instance Url</display-name>
+                <description xml:lang="x-default">Salesforce Live Chat Org Instance Url, Example
+                    endpoint URL's to test with (Sandbox only):
+                    https://la3-c1cs-chi.salesforceliveagent.com/</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatPublicUrl">
+                <display-name xml:lang="x-default">Site Url</display-name>
+                <description xml:lang="x-default">The unique Salesforce Site URL for this site.
+                    Salesforce Sites provide the first part of the URL based on the domain name that
+                    you registered. You must add a unique site name to the end. Unless you configure
+                    a custom address through a domain name registrar, this URL is the one that the
+                    public uses to access your site.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatOrgId">
+                <display-name xml:lang="x-default">Organization ID</display-name>
+                <description xml:lang="x-default">The Salesforce org ID. To get this value, from
+                    Setup, search for Company Information and copy the Salesforce Organization ID.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeveloperName">
+                <display-name xml:lang="x-default">Live Agent Dev Name</display-name>
+                <description xml:lang="x-default">ESW Live Agent Dev Name</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeploymentUrl">
+                <display-name xml:lang="x-default">Deployments Url</display-name>
+                <description xml:lang="x-default">SF Chat Deployments url which is unique to each
+                    deployment</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeploymentId">
+                <display-name xml:lang="x-default">Deployment ID</display-name>
+                <description xml:lang="x-default">The unique ID of your Chat deployment. To get this
+                    value, from Setup, select Chat | Deployments.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatButtonId">
+                <display-name xml:lang="x-default">Button ID</display-name>
+                <description xml:lang="x-default">The unique button ID for your chat configuration.
+                    To get this value, from Setup, search for Chat Buttons and select Chat Buttons
+                    and Invitations.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatApiEndPoint">
+                <display-name xml:lang="x-default">Live Agent End Point</display-name>
+                <description xml:lang="x-default">This is the endpoint you will use to create a
+                    session, request for chats, send messages, etc.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatOfflineSupportEnabled">
+                <display-name xml:lang="x-default">Is Offline Support Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="gaHeaderScript">
+                <display-name xml:lang="x-default">Google Analytics Header Script</display-name>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="isGoogleAnalyticsEnabled">
+                <display-name xml:lang="x-default">Google Analytics Enable</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="displayProductLevelDiscounts">
+                <display-name xml:lang="x-default">Display Product Level Discount Amount In
+                    Cart/Checkout</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="pageSize">
+                <display-name xml:lang="x-default">PLP Page Size</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>12</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableStoreLocatorLink">
+                <display-name xml:lang="x-default">Feature flag for Storelocator</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableCountryDropDown">
+                <display-name xml:lang="x-default">Feature flag for Country Chooser</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaBotScoreThreshold">
+                <display-name xml:lang="x-default">ReCaptcha Bot Score Threshold</display-name>
+                <type>double</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-value>0.0</min-value>
+                <max-value>1.0</max-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaEnabled">
+                <display-name xml:lang="x-default">Enable Google ReCaptcha</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaSecretKey">
+                <display-name xml:lang="x-default">ReCaptcha Secret Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="reCaptchaSiteKey">
+                <display-name xml:lang="x-default">ReCaptcha Site Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="captchaActions">
+                <display-name xml:lang="x-default">Captcha Actions</display-name>
+                <description xml:lang="x-default">Pages on which captcha will be loaded. For example
+                    emailSubscription, login etc</description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="videoProvider">
+                <display-name xml:lang="x-default">Video Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">custom</display>
+                        <value>custom</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">videoly</display>
+                        <value>videoly</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="addRefinementsInURL">
+                <display-name xml:lang="x-default">Add Selected Refinements In PLP URL</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableZoom">
+                <display-name xml:lang="x-default">Enable Zoom Functionality in PDP page</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="enableCustomQuantitySelector">
+                <display-name xml:lang="x-default">Enable Custom Quantity Selector</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="colorSwatchPdp">
+				<display-name xml:lang="x-default">color swatch pdp</display-name>
+				<type>enum-of-string</type>
+				<mandatory-flag>false</mandatory-flag>
+				<externally-managed-flag>false</externally-managed-flag>
+				<value-definitions>
+					<value-definition>
+						<display xml:lang="x-default">swatch color with name</display>
+						<value>swatchWithColor</value>
+					</value-definition>
+					<value-definition>
+						<display xml:lang="x-default">swatch Dropdown</display>
+						<value>swatchDropdown</value>
+					</value-definition>
+				</value-definitions>
+			</attribute-definition>
+			<attribute-definition attribute-id="sizeStyle">
+				<display-name xml:lang="x-default">size style display</display-name>
+				<type>boolean</type>
+				<mandatory-flag>false</mandatory-flag>
+				<externally-managed-flag>false</externally-managed-flag>
+			</attribute-definition>
+            <attribute-definition attribute-id="paymentProvider">
+                <display-name xml:lang="x-default">Payment Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition default="true">
+                        <display xml:lang="x-default">default</display>
+                        <value>default</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">adyen</display>
+                        <value>adyen</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">braintree</display>
+                        <value>braintree</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">cybersource</display>
+                        <value>cybersource</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">salesforce</display>
+                        <value>salesforce</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">stripe</display>
+                        <value>stripe</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="reviewsProvider">
+                <display-name xml:lang="x-default">Reviews Service Provider</display-name>
+                <description xml:lang="x-default">Reviews Service Provider</description>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">default</display>
+                        <value>default</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">powerReview</display>
+                        <value>powerReview</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">bvReview</display>
+                        <value>bvReview</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">yotpo</display>
+                        <value>yotpo</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="subscriptionProvider">
+                <display-name xml:lang="x-default">Subscription Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">ordergroove</display>
+                        <value>ordergroove</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="taxProvider">
+                <display-name xml:lang="x-default">Tax Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">default</display>
+                        <value>default</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">avatax</display>
+                        <value>avatax</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">vertex</display>
+                        <value>vertex</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">taxjar</display>
+                        <value>taxjar</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="videoProvider">
+                <display-name xml:lang="x-default">Video Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">custom</display>
+                        <value>custom</value>
+                    </value-definition>
+                    <value-definition>
+                        <display xml:lang="x-default">videoly</display>
+                        <value>videoly</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="bnplProvider">
+                <display-name xml:lang="x-default">BNPL(Buy Now Pay Later) Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">affirm</display>
+                        <value>affirm</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+            <attribute-definition attribute-id="omsProvider">
+                <display-name xml:lang="x-default">OMS Provider</display-name>
+                <type>enum-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <value-definitions>
+                    <value-definition>
+                        <display xml:lang="x-default">salesforce</display>
+                        <value>salesforce</value>
+                    </value-definition>
+                </value-definitions>
+            </attribute-definition>
+			<attribute-definition attribute-id="enableBuyNow">
+                <display-name xml:lang="x-default">Enable BuyNow On PDP</display-name>
+                <description xml:lang="x-default">enable/disable buynow feature on PDP.</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+			<attribute-definition attribute-id="isDisplayVideolyUnderProductName">
+                <display-name xml:lang="x-default">isDisplayVideolyUnderProductName</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+			<attribute-definition attribute-id="videolyEnabled">
+                <display-name xml:lang="x-default">videolyEnabled</display-name>
+                <description xml:lang="x-default">videolyEnabled</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="videolyScript">
+                <display-name xml:lang="x-default">videolyScript</display-name>
+                <description xml:lang="x-default">videolyScript</description>
+                <type>text</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+			<attribute-definition attribute-id="salesforceChatEnabled">
+                <display-name xml:lang="x-default">Live Chat Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatInstanceUrl">
+                <display-name xml:lang="x-default">Instance Url</display-name>
+                <description xml:lang="x-default">Salesforce Live Chat Org Instance Url, Example
+                    endpoint URL's to test with (Sandbox only):
+                    https://la3-c1cs-chi.salesforceliveagent.com/</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatPublicUrl">
+                <display-name xml:lang="x-default">Site Url</display-name>
+                <description xml:lang="x-default">The unique Salesforce Site URL for this site.
+                    Salesforce Sites provide the first part of the URL based on the domain name that
+                    you registered. You must add a unique site name to the end. Unless you configure
+                    a custom address through a domain name registrar, this URL is the one that the
+                    public uses to access your site.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatOrgId">
+                <display-name xml:lang="x-default">Organization ID</display-name>
+                <description xml:lang="x-default">The Salesforce org ID. To get this value, from
+                    Setup, search for Company Information and copy the Salesforce Organization ID.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeveloperName">
+                <display-name xml:lang="x-default">Live Agent Dev Name</display-name>
+                <description xml:lang="x-default">ESW Live Agent Dev Name</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeploymentUrl">
+                <display-name xml:lang="x-default">Deployments Url</display-name>
+                <description xml:lang="x-default">SF Chat Deployments url which is unique to each
+                    deployment</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatDeploymentId">
+                <display-name xml:lang="x-default">Deployment ID</display-name>
+                <description xml:lang="x-default">The unique ID of your Chat deployment. To get this
+                    value, from Setup, select Chat | Deployments.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatButtonId">
+                <display-name xml:lang="x-default">Button ID</display-name>
+                <description xml:lang="x-default">The unique button ID for your chat configuration.
+                    To get this value, from Setup, search for Chat Buttons and select Chat Buttons
+                    and Invitations.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatApiEndPoint">
+                <display-name xml:lang="x-default">Live Agent End Point</display-name>
+                <description xml:lang="x-default">This is the endpoint you will use to create a
+                    session, request for chats, send messages, etc.</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatOfflineSupportEnabled">
+                <display-name xml:lang="x-default">Is Offline Support Enabled</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="salesforceChatScriptSRC">
+                <display-name xml:lang="x-default">ESW Plugin</display-name>
+                <description xml:lang="x-default">This is the EWS script(.js file)</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+			<attribute-definition attribute-id="updateBillingAddressinBraintree">
+                <display-name xml:lang="x-default">Update Billing Address in Braintree</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+			<attribute-definition attribute-id="enableScorchers">
+                <display-name xml:lang="x-default">Enable Scorcher Deals</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="scorcher_categoryID">
+                <display-name xml:lang="x-default">Scorcher Category ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="scorcher_coupon">
+                <display-name xml:lang="x-default">Scorcher Coupon</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="scorcher_duration">
+                <display-name xml:lang="x-default">Duration</display-name>
+                <type>int</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="scorcher_startTime">
+                <display-name xml:lang="x-default">Start Time</display-name>
+                <type>datetime</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+			<attribute-definition attribute-id="EnableProductsCountInCatFilter">
+                <display-name xml:lang="x-default">Enable Product Count in Category Filter</display-name>
+                <description xml:lang="x-default">Enable/Disable Product Count in Category Filter</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="retainSorting">
+                <display-name xml:lang="x-default">Retain Sorting</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="gdprEnabled">
+                <display-name xml:lang="x-default">Enable GDPR</display-name>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="giftCertificate">
+                <display-name xml:lang="x-default">Gift Certificate</display-name>
+                <attribute attribute-id="isGiftCertEnabled"/>
+                <attribute attribute-id="giftcardMaxAmount"/>
+                <attribute attribute-id="giftcardMinAmount"/>
+                <attribute attribute-id="isGiftCertCheckBalanceEnabled"/>
+                <attribute attribute-id="enableOCAPIGCEmailIssued"/>
+                <attribute attribute-id="giftcertificateAmount"/>
+                <attribute attribute-id="gc_image_catalog_id"/>
+                <attribute attribute-id="gcImages"/>
+                <attribute attribute-id="enableSplitShipmentsForGC"/>
+            </attribute-group>
+            <attribute-group group-id="GTM">
+                <display-name xml:lang="x-default">GTM</display-name>
+                <attribute attribute-id="GTMEnable"/>
+                <attribute attribute-id="GTMEnableGA4"/>
+                <attribute attribute-id="GTMID"/>
+            </attribute-group>
+            <attribute-group group-id="Google Services">
+                <display-name xml:lang="x-default">Google Services</display-name>
+                <attribute attribute-id="google_Address_AutoComplete"/>
+				<attribute attribute-id="google_MapApiKey"/>
+                <attribute attribute-id="google_ShippingAddress_AutoComplete"/>
+                <attribute attribute-id="google_BillingAddress_AutoComplete"/>
+                <attribute attribute-id="google_AccountAddress_AutoComplete"/>
+				<attribute attribute-id="google_Action_Endpoints"/>
+				<attribute attribute-id="reCaptchaEnabled"/>
+                <attribute attribute-id="reCaptchaBotScoreThreshold"/>
+                <attribute attribute-id="reCaptchaSiteKey"/>
+                <attribute attribute-id="reCaptchaSecretKey"/>
+				<attribute attribute-id="captchaActions"/>
+            </attribute-group>
+            <attribute-group group-id="BOPIS">
+				<display-name xml:lang="x-default">BOPIS</display-name>
+                <attribute attribute-id="enableStorePickUp"/>
+				<attribute attribute-id="enableMultiShipping"/>
+				<attribute attribute-id="storeLookupMaxDistance"/>
+			</attribute-group>
+            <attribute-group group-id="Google Analytics">
+                <display-name xml:lang="x-default">Google Analytics</display-name>
+                <attribute attribute-id="isGoogleAnalyticsEnabled" />
+                <attribute attribute-id="gaHeaderScript" />
+            </attribute-group>
+            <attribute-group group-id="SalesforceLiveChat">
+                <display-name xml:lang="x-default">Salesforce Live Chat</display-name>
+                <attribute attribute-id="salesforceChatEnabled" />
+                <attribute attribute-id="salesforceChatInstanceUrl" />
+                <attribute attribute-id="salesforceChatPublicUrl" />
+                <attribute attribute-id="salesforceChatOrgId" />
+                <attribute attribute-id="salesforceChatDeveloperName" />
+                <attribute attribute-id="salesforceChatDeploymentUrl" />
+                <attribute attribute-id="salesforceChatDeploymentId" />
+                <attribute attribute-id="salesforceChatButtonId" />
+                <attribute attribute-id="salesforceChatApiEndPoint" />
+                <attribute attribute-id="salesforceChatOfflineSupportEnabled" />
+            </attribute-group>
+            <attribute-group group-id="Providio">
+                <display-name xml:lang="x-default">Providio Configurations</display-name>
+                <attribute attribute-id="enableInfiniteScroll" />
+                <attribute attribute-id="pageSize" />
+                <attribute attribute-id="enableQuickView" />
+                <attribute attribute-id="ffTileAddtocartFeature" />
+                <attribute attribute-id="enableZoom" />
+                <attribute attribute-id="enableCustomQuantitySelector" />
+                <attribute attribute-id="displayProductLevelDiscounts" />
+                <attribute attribute-id="reviewsProvider" />
+                <attribute attribute-id="taxProvider" />
+                <attribute attribute-id="paymentProvider" />
+                <attribute attribute-id="bnplProvider" />
+                <attribute attribute-id="subscriptionProvider" />
+                <attribute attribute-id="imageProvider" />
+                <attribute attribute-id="videoProvider" />
+                <attribute attribute-id="omsProvider" />
+                <attribute attribute-id="addRefinementsInURL" />
+                <attribute attribute-id="enableStoreLocatorLink" />
+                <attribute attribute-id="enableCountryDropDown" />
+				<attribute attribute-id="colorSwatchPdp"/>
+				<attribute attribute-id="sizeStyle"/>
+				<attribute attribute-id="EnableProductsCountInCatFilter"/>
+				<attribute attribute-id="enableBuyNow"/>
+				<attribute attribute-id="retainSorting"/>
+            </attribute-group>
+            <attribute-group group-id="Google Services">
+                <display-name xml:lang="x-default">Google Services</display-name>
+                <attribute attribute-id="google_Address_AutoComplete" />
+                <attribute attribute-id="google_MapApiKey" />
+                <attribute attribute-id="google_ShippingAddress_AutoComplete" />
+                <attribute attribute-id="google_BillingAddress_AutoComplete" />
+                <attribute attribute-id="google_AccountAddress_AutoComplete" />
+                <attribute attribute-id="google_Action_Endpoints" />
+                <attribute attribute-id="reCaptchaEnabled" />
+                <attribute attribute-id="reCaptchaBotScoreThreshold" />
+                <attribute attribute-id="reCaptchaSiteKey" />
+                <attribute attribute-id="reCaptchaSecretKey" />
+                <attribute attribute-id="captchaActions" />
+            </attribute-group>
+			<attribute-group group-id="Videoly">
+                <display-name xml:lang="x-default">Videoly</display-name>
+                <attribute attribute-id="videolyScript"/>
+                <attribute attribute-id="videolyEnabled"/>
+                <attribute attribute-id="isDisplayVideolyUnderProductName"/>
+            </attribute-group>
+			<attribute-group group-id="BRAINTREE_CREDIT">
+                <display-name xml:lang="x-default">Braintree Credit</display-name>
+                <attribute attribute-id="BRAINTREE_3DSecure_Enabled"/>
+                <attribute attribute-id="BRAINTREE_3DSecure_Skip_Client_Validation_Result"/>
+                <attribute attribute-id="updateBillingAddressinBraintree"/>
+            </attribute-group>
+			<attribute-group group-id="scorchers">
+				<display-name xml:lang="x-default">Scorchers</display-name>
+				<attribute attribute-id="enableScorchers"/>
+				<attribute attribute-id="scorcher_categoryID"/>
+				<attribute attribute-id="scorcher_duration"/>
+				<attribute attribute-id="scorcher_startTime"/>
+				<attribute attribute-id="scorcher_coupon"/>
+			</attribute-group>
+            <attribute-group group-id="gdpr_selfservice">
+                <display-name xml:lang="x-default">GDPR Selfservice</display-name>
+				<attribute attribute-id="gdprEnabled"/>
+			</attribute-group>
+        </group-definitions>
+    </type-extension>
+
+</metadata>

@@ -1,0 +1,448 @@
+@import "../../variables";
+@import "../pd_assets/image-hover-effects/mixin";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+
+.blog-container {
+    padding: rem(32px, 32px, 64px, 32px);
+    background: $grey-3;
+
+    .title-section {
+        margin-bottom: 15px;
+    }
+
+    .left-container {
+        background: transparent;
+	    width: 100%;
+
+        a {
+            border-bottom: 2px solid;
+            text-decoration: none;
+            @include fontSizeColor(18px, $white, 22px);
+        }
+    }
+
+    .blog-heading {
+        font-size: rem(14px);
+        color: $primary;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    #accordion {
+        width: 52%;
+        background: $white;
+        z-index: 1;
+        border-radius: 0 0 75px 0;
+        padding: rem(64px);
+		.accordion-inner-content{
+			max-height: 500px;
+			overflow: auto;
+			padding-right: 15px;
+			
+			@include media-breakpoint-down(sm) {
+				height: inherit !important;
+				padding: 0;
+			}
+			 &::-webkit-scrollbar-track {
+				border-radius: none;
+				background-color: none;
+			}
+			&::-webkit-scrollbar {
+				width: 5px;
+				background-color: none;
+			}
+			&::-webkit-scrollbar-thumb {
+				border-radius: 10px;
+				background-color: #f1f2f2;
+			}
+		}
+        .card {
+            margin-bottom: 0;
+	        border: none;
+            border-bottom: 1px solid $grey-1;
+            background-color: unset;
+            border-radius: 0;
+            margin-right: rem(10px);
+
+            @include media-breakpoint-up(md) {
+                margin-right: unset;
+            }
+
+            .accordion-heading {
+                cursor: pointer;
+                padding: rem(32px, 0);
+                @include fontSizeColor(24px, $white, 29px);
+                border-bottom: none;
+	            font-weight: bold;
+                margin-bottom: 0;
+                text-align: left;
+
+                @include media-breakpoint-up(md) {
+                    @include fontSizeColor(32px, $white, 32px);
+                }
+
+                &.collapsed {
+                    color: $white;
+
+                    &::after {
+                        content: "+";
+                    }
+                }
+
+                &::after {
+                    content: "-";
+                    font-size: rem(30px);
+                    font-weight: bold;
+                    float: right;
+                }
+            }
+
+            .card-body {
+
+                p {
+                    overflow: hidden;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -moz-box-orient: vertical;      /* Mozilla */
+                    -webkit-box-orient: vertical;
+                    box-orient: vertical;           /* As specified */
+				    text-overflow: ellipsis;
+                }
+
+                @include media-breakpoint-up(md) {
+                	p {
+                    	padding-right: rem(80px);
+                    }
+                }
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .card-body {
+            padding: 0;
+	        padding-bottom: rem(32px);
+
+            a {
+                font-size: rem(18px);
+                color: $primary;
+            }
+
+            .mobile-img {
+                margin-bottom: rem(30px);
+                display: inline-block;
+                border-radius: rem(15px);
+            }
+
+            ul {
+                list-style-type: none;
+                max-height: rem(134px);
+                overflow-y: auto;
+                padding-left: 0;
+
+                @include media-breakpoint-up(md) {
+                    direction: rtl;
+                    padding-left: rem(20px);
+                    padding-right: 3%;
+                }
+
+                li {
+                    @include fontSizeColor(16px, $white, 23px);
+
+                    @include media-breakpoint-up(md) {
+                        float: left;
+                        width: 50%;
+                        padding-right: rem(16px);
+                    }
+
+                }
+            }
+        }
+    }
+
+    .image-container {
+        width: 54%;
+        margin-left: -6%;
+
+        .img-responsive {
+            display: none;
+			height: 100%;
+            &.show {
+                display: block;
+                height: 100%;
+            }
+        }
+    }
+
+    .outer-block {
+        display: flex;
+    }
+
+    &.pdpBlog {
+        .image-container {
+            .img-responsive {
+                display: block;
+            }
+        }
+
+        .left-container {
+            .card {
+                .card-body {
+                    ul {
+
+                        overflow-y: unset !important;
+                        list-style: disc !important;
+                        max-height: unset !important;
+                        padding-left: rem(16px) !important;
+
+                        @include media-breakpoint-up(md) {
+                            max-height: rem(134px) !important;
+                            overflow: auto;
+                            padding-left: rem(26px) !important;
+                        }
+
+                        .container-right {
+                            @include media-breakpoint-up(md) {
+                                display: grid;
+                                grid-template-columns: 50% 50%;
+                                justify-content: start;
+                                direction: ltr;
+                            }
+                        }
+
+                        li {
+                            direction: ltr !important;
+                            line-height: rem(19px) !important;
+                            margin-bottom: rem(8px);
+
+                            @include media-breakpoint-up(md) {
+                                padding-right: rem(32px) !important;
+                                float: unset !important;
+                                width: unset !important;
+                            }
+
+                            .blog-content {
+                                position: relative;
+
+                                .info-icon {
+                                    content: '';
+                                    background: url('../../../images/info-icon-white.svg') no-repeat;
+                                    width: rem(16px);
+                                    height: rem(16px);
+                                    cursor: pointer;
+                                    position: absolute;
+                                    display: inline-block;
+                                    margin-top: 1px;
+                                    margin-left: 6px;
+                                }
+                            }
+
+                            .blog-tool-tip {
+                                display: none;
+                                padding: rem(15px);
+                                border-radius: rem(10px);
+                                box-shadow: 0px 0px 2px #000;
+                                background: $white;
+                                @include fontSizeColor(12px, $black, 16px);
+                                position: absolute;
+                                width: 100%;
+                                margin-top: rem(6px);
+                                z-index: 1;
+
+                                @include media-breakpoint-up(md) {
+                                    width: 44%;
+                                }
+
+                                &.active {
+                                    display: block;
+                                }
+
+                                a {
+                                    color: $black !important;
+                                    font-size: 12px !important;
+                                }
+
+                                .close-info-icon {
+                                    position: absolute;
+                                    right: 6px;
+                                    top: 4px;
+                                    cursor: pointer;
+                                }
+                            }
+
+                            // .i-icon {
+                            //     background: url('../../../images/info-icon-white.svg') no-repeat;
+                            //     width: rem(16px);
+                            //     height: rem(16px);
+                            //     display: inline-block;
+                            //     cursor: pointer;
+                            //     position: relative;
+
+                            //     .tool-tip {
+                            //         display: none;
+                            //         position: absolute;
+                            //         padding: rem(15px);
+                            //         border-radius: rem(10px);
+                            //         box-shadow: 0px 0px 2px #000;
+
+                            //         &.active {
+                            //             display: block;
+                            //         }
+
+                            //     }
+                            // }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.blog-container #accordion .card-body ul::-webkit-scrollbar {
+    height: 4px;
+	width: 2px;
+}
+
+.blog-container #accordion .card-body ul::-webkit-scrollbar-track {
+    background-color: $grey-2;
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    opacity: 0.5;
+}
+
+.blog-container #accordion .card-body ul::-webkit-scrollbar-thumb {
+    -webkit-border-radius: 2px;
+    border-radius: 2px;
+    background: $white;
+}
+
+@include media-breakpoint-down(md) {
+    .white_theme {
+        .blog-container {
+            .left-container {
+                border-radius: 50px 0 0 0;
+            }
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .white_theme {
+        .blog-container {
+            padding: rem(32px, 30px, 64px, 30px);
+
+            .title-section {
+                .blog-heading {
+                    @include fontSizeColor(16px, $primary, 24px);
+                    font-weight: bold;
+                }
+
+                .float-right {
+                    @include fontSizeColor(18px, $tertiary, 22px);
+                }
+            }
+
+            .card {
+                .card-body {
+                    @include fontSizeColor(16px, $black, 19px);
+                }
+            }
+
+            #accordion {
+                padding: rem(64px, 28px, 0, 64px);
+            }
+        }
+    }
+}
+
+@include media-breakpoint-down(md) {
+    .blog-container {
+		padding: rem(24px, 12px);
+
+        .outer-block {
+            display: block;
+        }
+
+        #accordion,
+        .image-container {
+            width: 100%;
+		    padding: 0;
+		    border-radius: 50px 0 0 0;
+		    padding: rem(15px, 20px);
+		    margin-left: 0;
+        }
+
+        .left-container {
+            padding: 0;
+        }
+
+        .title-section {
+            margin-top: rem(20px);
+        }
+
+        .accordion-heading {
+            font-size: rem(24px);
+        }
+	}
+}
+
+.red_theme {
+    .blog-container #accordion {
+        background: linear-gradient($primary-red 0%, $secondary-red 100%);
+        color: $white;
+    }
+}
+
+.red_theme #accordion .card-body a,
+.red_theme .left-container a {
+    color: $white;
+}
+
+.white_theme .blog-container .blog-heading,
+.red_theme .blog-container .blog-heading {
+    font-weight: bold;
+	letter-spacing: 0.165em;
+	text-transform: uppercase;
+}
+
+.white_theme .blog-container .blog-heading {
+    color: $primary;
+}
+
+.white_theme .blog-container .left-container .title-section a.float-right {
+    color: $primary;
+}
+
+.white_theme .blog-container  #accordion .card .accordion-heading {
+    color: $primary;
+}
+
+.white_theme .blog-container  #accordion .card .accordion-heading.collapsed {
+    color: $black;
+    opacity: 0.5;
+}
+
+.red_theme .blog-container .blog-heading {
+    color: $white;
+}
+
+.red_theme .accordion-heading.collapsed {
+    opacity: 0.5;
+    color: $white;
+}
+
+.white_theme .blog-container #accordion .card-body ul li {
+    color: $tertiary;
+}
+
+.default_app_theme {
+    .blog-container #accordion {
+        background: linear-gradient(var(--skin-background-color-2) 0%, var(--skin-background-color-3) 100%);
+        color: $white;
+    }
+}

@@ -1,0 +1,23 @@
+<isset name="braintreeCreditPaymentMehtodId" value="${paymentOption.ID}" scope="page" />
+
+<div data-method-id="${braintreeCreditPaymentMehtodId}" class="tab-pane creditcard-content js-creditcard-content" id="creditcard-content">
+    <div class="js_braintree_creditCardFields payment-method-braintree">
+        <fieldset class="payment-form-fields">
+            <input type="hidden" class="form-control" name="braintreeCreditCardList" value="${Resource.msg('braintree.dropin.creditcardlist.value', 'locale', null)}" />
+            <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+            <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="${braintreeCreditPaymentMehtodId}" />
+            <input type="hidden" class="form-control" id="braintreeCardPaymentMethod" name="braintreeCardPaymentMethod" value="CREDIT" />
+            <input type="hidden" class="js_braintree_getOrderInfoUrl" value="${URLUtils.url('Braintree-GetOrderInfo').toString()}" />
+            <input id="braintreeCardType" type="hidden" name="${pdict.braintree.hostedFieldsConfig.fieldsConfig.typeHtmlName}" value="Visa" />
+            <input id="cardNumber" type="text" class="cardNumber" name="${pdict.braintree.hostedFieldsConfig.fieldsConfig.numberHtmlName}" value="" />
+            <input id="braintreeCardMaskNumber" type="hidden" name="braintreeCardMaskNumber" value="" />
+            <input id="braintreeCardExpirationYear" type="hidden" name="${pdict.braintree.hostedFieldsConfig.fieldsConfig.expirationYear}" value="" />
+            <input id="braintreeCardExpirationMonth" type="hidden" name="${pdict.braintree.hostedFieldsConfig.fieldsConfig.expirationMonth}" value="" />
+            <input id="braintreeCardHolder" type="hidden" name="${pdict.braintree.hostedFieldsConfig.fieldsConfig.ownerHtmlName}" value="" />
+
+            <input id="braintreeCreditCardNonce" type="hidden" name="braintreePaymentMethodNonce" />
+            <input id="braintreeIs3dSecureRequired" type="hidden" name="braintreeIs3dSecureRequired" value="false" />
+            <input id="braintreeDeviceData" type="hidden" name="braintreeDeviceData" value="" />
+        </fieldset>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/stripe.js');
+</isscript>
+
+<isinclude url="${URLUtils.url('StripePayments-LoadPRBElements', 'action', pdict.action)}"/>

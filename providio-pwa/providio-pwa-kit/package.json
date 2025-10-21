@@ -1,0 +1,86 @@
+{
+    "name": "pwa-providio-home",
+    "version": "3.10.0",
+    "license": "See license in LICENSE",
+    "engines": {
+        "node": "^20.0.0 || ^22.0.0",
+        "npm": "^10.0.0 || ^11.0.0"
+    },
+    "ccExtensibility": {
+        "extends": "@salesforce/retail-react-app",
+        "overridesDir": "overrides"
+    },
+    "devDependencies": {
+        "@salesforce/retail-react-app": "6.1.0",
+        "css-loader": "^6.11.0",
+        "dotenv-webpack": "^8.1.0",
+        "eslint-plugin-jsx-a11y": "^6.9.0",
+        "style-loader": "^3.3.4"
+    },
+    "scripts": {
+        "analyze-build": "cross-env MOBIFY_ANALYZE=true npm run build",
+        "build": "npm run build-translations && pwa-kit-dev build",
+        "build-translations": "npm run extract-default-translations && npm run compile-translations && npm run compile-translations:pseudo",
+        "compile-translations": "node ./node_modules/@salesforce/retail-react-app/scripts/translations/compile-folder.js translations",
+        "compile-translations:pseudo": "node ./node_modules/@salesforce/retail-react-app/scripts/translations/compile-pseudo.js translations/en-US.json",
+        "extract-default-translations": "node ./node_modules/@salesforce/retail-react-app/scripts/translations/extract-default-messages.js en-US en-GB",
+        "format": "pwa-kit-dev format \"**/*.{js,jsx}\"",
+        "lint": "pwa-kit-dev lint \"**/*.{js,jsx}\"",
+        "lint:fix": "npm run lint -- --fix",
+        "postinstall": "npm run compile-translations && npm run compile-translations:pseudo",
+        "push": "npm run build && pwa-kit-dev push",
+        "save-credentials": "pwa-kit-dev save-credentials",
+        "start": "cross-env SERVER_TIMING=1 NODE_ICU_DATA=node_modules/full-icu pwa-kit-dev start",
+        "start:inspect": "npm run start -- --inspect",
+        "start:pseudolocale": "npm run extract-default-translations && npm run compile-translations:pseudo && cross-env USE_PSEUDOLOCALE=true npm run start",
+        "tail-logs": "pwa-kit-dev tail-logs",
+        "test": "pwa-kit-dev test",
+        "test:lighthouse": "cross-env NODE_ENV=production lhci autorun --config=tests/lighthouserc.js",
+        "test:max-file-size": "npm run build && bundlesize",
+        "upload-env": "upload-env",
+        "get-env": "get-env",
+        "start:env": "include-env -p=npm run start",
+        "push:env": "include-env -p=npm run push"
+    },
+    "bundlesize": [
+        {
+            "path": "build/main.js",
+            "maxSize": "51 kB"
+        },
+        {
+            "path": "build/vendor.js",
+            "maxSize": "328 kB"
+        }
+    ],
+    "browserslist": [
+        "iOS >= 9.0",
+        "Android >= 4.4.4",
+        "last 4 ChromeAndroid versions"
+    ],
+    "dependencies": {
+        "@adyen/adyen-salesforce-pwa": "^2.0.0",
+        "@chakra-ui/layout": "^2.3.1",
+        "@fontsource/open-sans": "^5.0.26",
+        "@fontsource/raleway": "^5.0.17",
+        "@fontsource/source-sans-pro": "^5.0.8",
+        "@fortawesome/react-fontawesome": "^0.2.0",
+        "@paypal/paypal-server-sdk": "^0.5.1",
+        "@paypal/react-paypal-js": "^8.7.0",
+        "@salesforce/cc-datacloud-typescript": "1.1.2",
+        "@stripe/react-stripe-js": "^2.6.2",
+        "@stripe/stripe-js": "^3.0.10",
+        "body-parser": "^1.20.2",
+        "commerce-sdk-isomorphic": "^3.1.0",
+        "cross-env": "^7.0.3",
+        "dotenv": "^16.4.5",
+        "global": "^4.4.0",
+        "react-ga4": "^2.1.0",
+        "react-gtm-module": "^2.0.11",
+        "react-icons": "^5.1.0",
+        "react-inner-image-zoom": "^3.0.2",
+        "react-player": "^2.15.1",
+        "react-slick": "^0.30.2",
+        "slick-carousel": "^1.8.1",
+        "stripe": "^14.21.0"
+    }
+}

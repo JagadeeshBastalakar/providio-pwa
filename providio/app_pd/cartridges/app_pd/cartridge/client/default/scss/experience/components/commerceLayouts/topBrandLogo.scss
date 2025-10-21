@@ -1,0 +1,34 @@
+@import "../../variables";
+@import "../pd_assets/image-hover-effects/mixin";
+
+.topP_20 {
+    padding-top: rem(20px);
+}
+
+.topP_40 {
+    padding-top: rem(40px);
+}
+
+.bottomP_20 {
+    padding-bottom: rem(20px);
+}
+
+.bottomP_40 {
+    padding-bottom: rem(40px);
+}
+
+.brand-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.brand-logo-contain {
+    .row > div {
+        flex: 0 0 100%;
+        text-align: center;
+
+        @include media-breakpoint-up(md) {
+            flex: 0 0 25%;
+        }
+    }
+}

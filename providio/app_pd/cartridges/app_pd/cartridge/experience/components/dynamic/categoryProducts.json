@@ -1,0 +1,41 @@
+{
+    "name": "category Product tile with overlay",
+    "description": "category Product tile with overlay",
+    "group": "dynamic",
+    "attribute_definition_groups": [
+        {
+            "id": "ProductTileForCategory",
+            "name": "category Product Tile with Overlay",
+            "description": "This is the single category tile with overlay",
+            "attribute_definitions": [
+                {
+                    "id": "categoryTitle",
+                    "name": "categoryTitle",
+                    "description": "This is the title of the Badge display on the tile category.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "tileUrl",
+                    "name": "tileUrl",
+                    "description": "This is the url of the tile",
+                    "type": "category",
+                    "required": false
+                },
+                {
+                    "id": "viewType",
+                    "name": "Select View",
+                    "description": "Select the view type to display products",
+                    "type": "enum",
+                    "values": [
+                        "carousel",
+                        "clp"
+                    ],
+                    "default_value": "carousel",
+                    "required": true
+                }
+           	]
+        }
+    ],
+    "region_definitions": []
+}

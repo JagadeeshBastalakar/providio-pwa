@@ -1,0 +1,40 @@
+@import "../../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.brand-banner-container {
+	background-color: $black;
+}
+
+.title {
+	font-size:$heading-2-font-size;
+	font-weight: 500;
+	color: $white;
+
+	@include media-breakpoint-up(sm){
+		font-size: 4.5rem;
+	}
+}
+
+.description {
+	font-size: 13px;
+	font-weight: 400;
+	color: $white;
+}
+
+
+.brand-logo-section {
+	.brand-hover-img {
+		display: none;
+	}
+
+	&:hover {
+		.brand-hover-img {
+			display: block;
+		}
+
+		.brand-main-img {
+			display: none;
+		}
+	}
+}

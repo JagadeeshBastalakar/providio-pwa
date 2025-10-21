@@ -1,0 +1,76 @@
+
+<iscomment>
+Displays a section at top of the header.
+Section contains left, center banner and right user actions sections
+</iscomment>
+
+<section class="preheader">
+    <nav class="h-100 d-flex align-items-center justify-content-between">
+        <section class="d-flex align-items-center">
+            <isif condition="${'enableCountryDropDown' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom.enableCountryDropDown}">
+                <div class="pl-3">
+                    <div class="d-none mr-3">
+                        <div class="dropdown country-selector">
+                            <span class="country-selector_button country-container-selected" aria-haspopup="true">
+                                ${Resource.msg('header.text.choose.location','common',null)}
+                                <i class="fa fa-angle-down" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+
+            <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableStorePickUp')}">
+                <div class="mr-3 pl-1 pl-sm-3">
+                    <a href="${URLUtils.url('Stores-Find', 'isFindInStoreModal', true)}"  class="store-init mb-5"
+                            data-toggle="modal"
+                            data-target="#findInStoreModal">
+                        <i class="fa fa-map-marker fa-lg mr-1" aria-hidden="true"></i>
+                        <span class="header-store-name">
+                            <isinclude url="${URLUtils.url('Stores-GetStoreName')}" />
+                        </span>
+                    </a>
+                </div>
+            </isif>
+        </section>
+
+        <section class="promo-banner">
+            <isslot id="promo-banner-slot" description="Promo banner Slot" context="global" />
+
+            <iscomment>
+                <div class="close-button">
+                    <button type="button" class="close" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </iscomment>
+        </section>
+
+        <section class="d-flex align-items-center">
+            <div class="user mr-3 d-none d-lg-flex">
+                <span class="signin">
+                    <isinclude url="${URLUtils.url('Account-Header')}" />
+                </span>
+                <span class="countrylocale">
+                    <isinclude url="${URLUtils.url('Page-Locale')}" />
+                </span>
+            </div>
+
+            <div class="wishlist mr-3 d-none d-lg-block">
+                <a href="${URLUtils.https('Wishlist-Show')}">
+                    <span class="sr-only">${Resource.msg('label.wishlist','account',null)}</span>
+                    <i class="fa fa-heart fa-lg" aria-hidden="true"></i>
+                    <span class="wishlistCount">
+                        <isinclude url="${URLUtils.url('Wishlist-WishlistCount')}" />
+                    </span>
+                </a>
+            </div>
+
+            <div class="d-md-inline-block global-minicart-wrapper">
+                <div class="minicart" data-action-url="${URLUtils.url('Cart-MiniCartShow')}">
+                    <isinclude url="${URLUtils.url('Cart-MiniCart')}" />
+                </div>
+            </div>
+        </section>
+    </nav>
+</section>

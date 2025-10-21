@@ -1,0 +1,21 @@
+@import "../variables";
+
+img {
+    max-width: 100%;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.text-reset {
+    color: inherit !important;
+}
+
+// sfis overrides
+.slick-slide {
+    img {
+        height: auto !important;
+    }
+}
+

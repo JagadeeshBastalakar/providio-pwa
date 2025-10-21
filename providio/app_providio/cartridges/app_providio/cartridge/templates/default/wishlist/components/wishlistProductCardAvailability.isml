@@ -1,0 +1,29 @@
+<div class="line-item-availability availability-${item.UUID}">
+    <isif condition="${!item.readyToOrder}">
+        <isif condition="${item.availability && item.availability.messages && item.availability.messages.length > 0 && item.availability.messages[0] == Resource.msg('label.Select.a.Store', 'product', null)}">
+            <p class="line-item-attributes out-of-stock"><isprint value="${item.availability.messages[0]}" encoding="on" /></p>
+        <iselse/>
+            <div class="selectforstock">
+                <isprint value="${Resource.msg('info.selectforstock', 'product', 'Select Styles for Availability')}"
+                    encoding="on" />
+            </div>
+        </isif>
+    <iselse/>
+        <isloop items="${item.availability.messages}" var="message">
+            <isif condition="${message == 'In Stock'}">
+                <p class="line-item-attributes in-stock"><isprint value="${message}" encoding="on" /></p>
+            <iselseif condition="${message == 'Out-of-stock' || message == Resource.msg('order.from.supplier', 'product', '') || message == Resource.msg('label.out.of.stock', 'product', '') || message == Resource.msg('label.Select.a.Store', 'product', null)}">
+                <p class="line-item-attributes out-of-stock"><isprint value="${message}" encoding="on" /></p>
+            <iselse/>
+                <p class="line-item-attributes">
+		            <isprint value="${message}" encoding="on" />
+                </p>
+            </isif>
+        </isloop>
+    </isif>
+    <isif condition="${item.availability.inStockDate}">
+        <p class="line-item-attributes line-item-instock-date">
+            <isprint value="${item.availability.inStockDate}" encoding="on" />
+        </p>
+    </isif>
+</div>

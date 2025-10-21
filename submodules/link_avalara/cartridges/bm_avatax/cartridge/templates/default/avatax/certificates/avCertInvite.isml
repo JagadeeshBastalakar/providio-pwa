@@ -1,0 +1,15 @@
+<div id="customer-invite-form" class="customer-invite-form">
+    <div id="invite-form" class="invite-form" data-url="${URLUtils.url('AVCertificates-SendCertExpressInvite')}"
+        data-customercode="${pdict.customerCode}">
+        <label for="email">${Resource.msg('label.email', 'avcertificates', null)}:</label>
+        <input required type="email" id="invite-email" class="invite-email" name="email" value="${pdict.email || ''}">
+        <isif condition="${pdict.from === 'certlanding'}">
+            <div class="customer-code-div">
+                <label for="customer-code">${Resource.msg('label.customercode', 'avcertificates', null)}:</label>
+                <input required type="text" id="customer-code" class="invite-customer-code" name="customer-code"
+                    value="" title="${Resource.msg('tooltip.customercode', 'avcertificates', null)}">
+            </div>
+        </isif>
+        <p class="invite-note">${Resource.msg('note.invite', 'avcertificates', null)}</p>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+<isif condition="${pdict.isGAEnabled && pdict.gtmLoadEvents}">
+    <div class="gaCartData hide" data-gtmdata="${JSON.stringify(pdict.gtmLoadEvents)}"></div>
+    <script defer type="text/javascript" src="${pdict.JSUrl}"></script>
+</isif>

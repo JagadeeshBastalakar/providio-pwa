@@ -1,0 +1,27 @@
+.category-tile {
+    .category-name {
+        font-size: 1.125rem;
+        margin-top: 1rem;
+    }
+
+    &::before {
+        display: none;
+    }
+
+    img {
+        transition: all 0.2s ease-out;
+    }
+
+    &:hover {
+        img {
+            transform: scale(1.05);
+        }
+    }
+}
+
+.popular-cat-heading {
+    h3 {
+        text-align: center;
+        margin: 1em 0;
+    }
+}

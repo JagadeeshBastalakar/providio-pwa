@@ -1,0 +1,151 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/pd_layouts/fourTileContainer.css');
+</isscript>
+<div class="our-department ${pdict.boxShadow} ${pdict.textHeadingColor} ${pdict.tileImagePosition} <isif condition="${pdict.topMargin != null}"> ${pdict.topMargin}</isif> <isif condition="${pdict.bottomMargin != null}"> ${pdict.bottomMargin}</isif> <isif condition="${pdict.topPadding != null}"> ${pdict.topPadding}</isif> <isif condition="${pdict.bottomPadding != null}"> ${pdict.bottomPadding}</isif>" style="background-color:${pdict.backgroundColor}" id="${pdict.correspondenceId}">
+    <div class="container">
+        <isif condition="${pdict.subtitle != null}"> 
+            <h2 class="subtitle"><isprint value="${pdict.subtitle}"/></h2>
+        </isif>
+
+        <isif condition="${pdict.secondaryHeading != null}">
+            <h3 class="secondary-heading"><isprint value="${pdict.secondaryHeading}"/></h3>
+        </isif>
+
+        <isif condition="${pdict.description != null}">
+            <div class="description"><isprint value="${pdict.description}"/></div>
+        </isif>
+
+        <isif condition="${pdict.button1link != null && pdict.button1text != null}">
+            <a class="btn btn-department ${pdict.button1type}" href="${pdict.button1link}"><isprint value="${pdict.button1text}"/></a>
+        </isif>
+
+        <div class="row department-tile-container department-carousel-${pdict.NoTilesToShowAsCarousel} ${pdict.mobileOnlyCarouel != null ? 'mobileOnly' : ''}">
+            <isif condition="${pdict.NoTilesToShowAsCarousel == 4 || pdict.NoTilesToShowAsCarousel == 3}">
+                <isif condition="${pdict.totalNumberOfTilesInCarousel == 4}">
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile4.render()}" encoding="off"/>
+                    </article>
+                <iselseif condition="${pdict.totalNumberOfTilesInCarousel == 6}">
+                    <article class="">
+                   		<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                   	</article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile4.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile5.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile6.render()}" encoding="off"/>
+                    </article>
+                <iselseif condition="${pdict.totalNumberOfTilesInCarousel == 8}">
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile4.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile5.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile6.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile7.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile8.render()}" encoding="off"/>
+                    </article>
+                <iselseif condition="${pdict.totalNumberOfTilesInCarousel == 10}">
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile4.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile5.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile6.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile7.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile8.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile9.render()}" encoding="off"/>
+                    </article>
+                    <article class="">
+                    	<isprint value="${pdict.regions.tile10.render()}" encoding="off"/>
+                    </article>
+                </isif>
+            <iselseif condition="${pdict.noOfTiles == 2}">
+                <article class="col-md-6 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                </article>
+                <article class="col-md-6 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                </article>
+            <iselseif condition="${pdict.noOfTiles == 3}">
+                <article class="col-sm-4 col-12">
+                	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                </article>
+                <article class="col-sm-4 col-12">
+                	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                </article>
+                <article class="col-sm-4 col-12">
+                	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                </article>
+            <iselseif condition="${pdict.noOfTiles == 4}">
+                <article class="col-md-3 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile1.render()}" encoding="off"/>
+                </article>
+                <article class="col-md-3 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile2.render()}" encoding="off"/>
+                </article>
+                <article class="col-md-3 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile3.render()}" encoding="off"/>
+                </article>
+                <article class="col-md-3 col-sm-6 col-12">
+                	<isprint value="${pdict.regions.tile4.render()}" encoding="off"/>
+                </article>
+            </isif>
+        </div>
+
+        <isif condition="${pdict.button1link != null && pdict.button1text != null}">
+            <a class="btn btn-department-bottom ${pdict.button1type}" href="${pdict.button1link}"><isprint value="${pdict.button1text}"/></a>
+        </isif>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<isset name="changePMButtonEnabled" value="${(pdict.braintree.payPalButtonConfig && pdict.braintree.payPalButtonConfig.changePMButtonEnabled) || false}" scope="page" />
+
+<isif condition="${pdict.braintree && pdict.braintree.payPalButtonConfig}">
+    <div class="braintree-cart-paypal-buttons-wrap"
+        data-paypal-checkout-form-fields="${JSON.stringify(pdict.braintree.sfraCheckoutFormFields)}"
+        data-checkout-customer-form-fields="${JSON.stringify(pdict.braintree.sfraCustomerFormFields)}"
+        data-bt-client-token="${pdict.braintree.clientToken}"
+        data-submit-customer-url="${pdict.braintree.submitCustomerUrl}"
+        data-is-customer-email-empty="${pdict.braintree.isCustomerEmailEmpty}">
+        <div class="js_braintree_paypal_cart_button braitnree-cart-paypal-button ${changePMButtonEnabled ? 'braintree-changePM-button' : ''}"
+            data-braintree-config="${JSON.stringify(pdict.braintree.payPalButtonConfig)}"
+            data-is-basket-empty="${pdict.braintree.isBasketEmpty}"
+            <isif condition="${changePMButtonEnabled}">data-dafault-paypal-address="${JSON.stringify(pdict.braintree.dafaultPaypalShippingAddress)}"</isif>>
+        </div>
+        <div class="braintreePayPalLoader braintree-loader-container">
+            <i class="braintree-loader"></i>
+        </div>
+        <input type="hidden" name="braintreePaypalRiskData" />
+        <input type="hidden" name="braintreePaypalShippingAddress" />
+        <input type="hidden" name="braintreePaypalEmail" />
+        <input type="hidden" id="braintreePaypalFundingSource" name="braintreePaypalFundingSource" value=""/>
+        <input type="hidden" id="csrf_token" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}" />
+    </div>
+</isif>

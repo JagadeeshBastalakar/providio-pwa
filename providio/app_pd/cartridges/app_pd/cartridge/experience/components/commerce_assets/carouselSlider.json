@@ -1,0 +1,142 @@
+{
+    "name": "Carousel -Slides",
+    "description": "Carousel -slider with text overlays without sliding transition",
+    "group": "fraserwy_commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "carouselImage",
+            "name": "carousel Image",
+            "description": "This is a simple carousel Image",
+            "attribute_definitions": [
+                {
+                    "id": "carouselImageD",
+                    "name": "carousel Banner Image",
+                    "description": "This is the carousel Main Image. This is mandatory. Select a photo to be uploaded.",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageAltText",
+                    "name": "Image Alt Text",
+                    "description": "Alt text to add to the image",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "pinLocation",
+                    "name": "Enter the Location",
+                    "description": "Optional. Location",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "textOverlaySpecs",
+            "name": "Text Overlay Specs",
+            "description": "text to display on text overlay.",
+            "attribute_definitions": [
+                {
+                    "id": "colorTheme",
+                    "name": "Select color theme for text overlay",
+                    "description": "Selectd color theme apply as background for text overlay Ex: Red, white",
+                    "type": "enum",
+                    "values": ["white_theme", "red_theme","default_app_theme"],
+                    "default_value": "default_app_theme",
+                    "required": false
+                },
+                {
+                    "id": "optionalText",
+                    "name": "Text box to enter text",
+                    "description": "Optinal text show above the main heading. (Max limit 20 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "headingText",
+                    "name": "Text box to enter heading",
+                    "description": "Main text heading for carousel image. Mandatory. (Max limit 20 characters)",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id":"subHeadingText",
+                    "name": "Text box to enter heading",
+                    "description": "Sub heading for carousel image. (Max limit 200 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "overlayPosition",
+                    "name": "Position to display overlay",
+                    "description": "Position to display overlay (default is right)",
+                    "type": "enum",
+                    "values": ["left", "right"],
+                    "required": false,
+                    "default_value": "right"
+                }
+            ]
+        },
+        {
+            "id": "buttonOverlaySpec",
+            "name": "Button Specification",
+            "description": "Button to show on overlay",
+            "attribute_definitions": [
+                {
+                    "id": "showButton",
+                    "name": "Do you want show Buttons ?",
+                    "description": "Needs to check mark, If you want show buttons.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "button1link",
+                    "name": "ButtonLink1",
+                    "description": "Link to category. On click, will take the user to respective category.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "button1text",
+                    "name": "Button 1 text",
+                    "description": "Text on Button. Button size is fixed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "button1type",
+                    "name": "Button 1 type",
+                    "description": "Type of Button - Primary - Bright Red, Black, White",
+                    "type": "enum",
+                    "values": ["btn_Red", "btn_Black", "btn_White"],
+                    "required": false,
+                    "default_value": "btn_Red"
+                },
+                {
+                    "id": "button2link",
+                    "name": "ButtonLink2",
+                    "description": "Link to category. On click, will take the user to respective category.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "button2text",
+                    "name": "Button 2 text",
+                    "description": "Text on Button. Button size is fixed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "button2type",
+                    "name": "Button 2 type",
+                    "description": "Type of Button - Primary - Bright Red, Black, White",
+                    "type": "enum",
+                    "values": ["btn_Red", "btn_Black", "btn_White"],
+                    "required": false,
+                    "default_value": "btn_Red"
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

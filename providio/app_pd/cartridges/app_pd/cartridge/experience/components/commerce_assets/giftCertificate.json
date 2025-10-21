@@ -1,0 +1,8 @@
+{
+    "name": "Gift Certificate",
+    "description": "Gift Certificate Component ",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+    ],
+    "region_definitions": []
+}

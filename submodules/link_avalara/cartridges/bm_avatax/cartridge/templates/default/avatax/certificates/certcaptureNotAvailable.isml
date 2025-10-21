@@ -1,0 +1,15 @@
+<div class="error-message" style="margin-top: 10px; border: 1px solid #c5c5c5; padding: 10px; border-radius: 4px;">
+
+    <p>It seems like your AvaTax account is missing the following subscription(s): <i>CertCapture</i></p>
+
+    <p>This can also occur if your have configured incorrect AvaTax credentials.</p>
+    <ol>
+        <li>Go to - <i>Merchant Tools > AvaTax > AvaTax Settings</i>.</li>
+        <li>Enter your AvaTax crendentials, and click <b>Save</b>.</li>
+        <li>Click <b>Test connection</b> to verify if the AvaTax is connected.</li>
+        <li>Please make sure the credentials are correct, and also please verify AvaTax subscriptions.</li>
+    </ol>
+
+    <p>If you think this error is unwarranted, and you have all the necessary AvaTax subscriptions, please contact <a
+            href="https://help.avalara.com/Contact_Avalara" target="blank">Avalara Support</a> for help. </p>
+</div>

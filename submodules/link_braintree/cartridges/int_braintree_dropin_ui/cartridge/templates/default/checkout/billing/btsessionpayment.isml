@@ -1,0 +1,21 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+
+    assets.addCss('/css/braintreeDropin.css');
+</isscript>
+
+<iscomment>
+    TODO same conditions as for usual PM should be applyed
+    also, apply corresponding styles
+
+    add d-none style in case if no session payment. remove othervise
+</iscomment>
+<div class='js-dropin-session-payment d-none'>
+    <div class='payment-image'>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="" class="src">
+    </div>
+    <iscomment>
+        insteam of having a lot of data attrs, you may have only 3. tyep (paypal, googlepay, etc.), nonce and details (which will contain the rest of PM detauls)
+    </iscomment>
+    <div class='payment-details' data-session-payment-exist="" data-type="" data-nonce=""="">some description</div>
+</div>

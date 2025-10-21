@@ -1,0 +1,37 @@
+@import "~base/components/hero";
+
+.carousel.slide .carousel-inner {
+    height: 565px;
+
+    .container & {
+        height: 450px;
+    }
+
+    @include media-breakpoint-down(sm) {
+        height: auto;
+    }
+}
+
+.hero {
+    height: 160px;
+
+    @include media-breakpoint-up(md) {
+        height: 580px;
+    }
+}
+
+h1.page-title {
+    left: 0;
+
+    @include media-breakpoint-up(sm) {
+        font-size: 2rem;
+    }
+
+    @include media-breakpoint-up(md) {
+        font-size: 3rem;
+    }
+
+    &::before {
+        display: none;
+    }
+}

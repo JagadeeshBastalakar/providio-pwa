@@ -1,0 +1,488 @@
+@import "~base/checkout/checkout";
+
+@mixin checkout-input-styles($size, $pl) {
+    font-size: $size;
+    padding-left: $pl;
+    border: 0;
+    border-bottom: 1px solid var(--color-gray);
+    border-radius: 0;
+
+    &:focus {
+        box-shadow: 0 0;
+        border-color: var(--color-darker-gray);
+        font-size: $size;
+    }
+
+    &.is-invalid {
+        border-bottom: 0;
+
+        &:focus {
+            box-shadow: inset 0 -2px 0 #df5b5b;
+            ;
+        }
+    }
+}
+
+.checkout-header-navigation {
+    .back-to-cart {
+        i {
+            font-size: 2.5rem;
+            padding-right: 1.563rem;
+            opacity: 0.8;
+        }
+    }
+}
+
+.checkout-login {
+
+    .card,
+    .card-header {
+        border: 0;
+        border-radius: 0;
+    }
+
+    .card-header-custom {
+        font-size: 2rem;
+    }
+
+    .card-create-account-text {
+        ul {
+            list-style: none;
+        }
+    }
+
+    .login {
+        .form-control {
+
+            @include checkout-input-styles(0.938rem, 0.625rem);
+        }
+    }
+}
+
+.shipping-input-form,
+.credit-card-input {
+    .form-control {
+
+        @include checkout-input-styles(0.938rem, 0.625rem);
+
+    }
+
+    .remember {
+        font-size: 1rem;
+
+        input {
+            transform: scale(1.2);
+            margin: 0 0.625rem;
+        }
+    }
+}
+
+.credit-card-input {
+    margin-bottom: 1.875rem;
+}
+
+
+.shipping-input-form {
+    margin-bottom: 1rem;
+}
+
+.gift-message-block {
+    margin-left: 0.5rem;
+    .form-group {
+        margin-bottom: 0;
+    }
+}
+
+.billing-input,
+.contact-input,
+.contact-info-block {
+    .form-control {
+        @include checkout-input-styles(0.938rem, 0.625rem);
+    }
+}
+
+.contact-info-block {
+    .phone-block {
+        display: inline-flex;
+        width: 100%;
+    }
+}
+
+.data-checkout-stage {
+    &[data-checkout-stage=payment] {
+        .address-selector-block {
+            .btn-show-details {
+                padding: 0.375rem 0.75rem;
+                border: 1px solid var(--color-primary-button);
+            }
+
+            .btn-add-new {
+                border: 1px solid var(--color-primary-button);
+            }
+        }
+    }
+
+    &[data-checkout-stage=shipping] {
+        .shipment-selector-block {
+            .form-group {
+                margin-bottom: 1.875rem;
+            }
+
+            .btn-show-details {
+                padding: 0.375rem 0.75rem;
+                border: 1px solid var(--color-primary-button);
+            }
+
+            .btn-add-new {
+                border: 1px solid var(--color-primary-button);
+            }
+        }
+
+    }
+}
+
+.leading-lines .start-lines::before {
+    content: "";
+}
+
+.start-lines,
+.end-lines {
+    p {
+        margin-bottom: 0;
+    }
+}
+
+.card-header-custom {
+    font-size: 1rem;
+}
+
+.item-image {
+    border: 1px solid var(--color-slightly-darker-gray);
+}
+
+.line-item-name {
+    white-space: normal;
+}
+
+.guest-form,
+.registered-form {
+    .form-control {
+        @include checkout-input-styles(0.938rem, 0.625rem);
+    }
+}
+
+.receipt {
+    padding: 3.75rem 1rem;
+}
+
+h1.page-title {
+    display: none;
+}
+
+.back-to-cart {
+    font-size: 0.8125rem;
+    color: var(--skin-link-color-1);
+    text-transform: uppercase;
+    font-weight: 600;
+
+    &::after {
+        content: "\f104";
+        font-family: "FontAwesome";
+        float: left;
+        font-size: 1rem;
+        margin-right: 5px;
+    }
+}
+
+#maincontent {
+    padding-top: 0;
+
+    span {
+        a {
+            text-decoration: underline;
+        }
+    }
+}
+$arrow-height: 1.25em;
+$grey6: #444; // Define $grey6 since it's used in the border-top property
+
+.info-icon {
+    &:hover .tooltip {
+        display: block;
+    }
+
+    .tooltip {
+        display: none;
+        animation: fade-in 0.5s linear forwards;
+        background-color: #444;
+        border-radius: 0.1875rem;
+        color: #fff;
+        font-size: 0.928rem;
+        left: 110px;
+        margin-left: 0;
+        max-width: 15rem;
+        min-width: 20rem;
+        padding: 0.312rem;
+        position: absolute;
+        bottom: 25px;
+        transform: translate(-50%, calc(-1 * #{$arrow-height} / 2));
+
+        &::before {
+            top: 0;
+            content: " ";
+            display: block;
+            height: $arrow-height;
+            left: 0;
+            position: absolute;
+            width: 100%;
+        }
+
+        &::after {
+            border-left: solid transparent calc(#{$arrow-height} / 2);
+            border-right: solid transparent calc(#{$arrow-height} / 2);
+            border-top: solid $grey6 calc($arrow-height / 2);
+            bottom: -8px;
+            content: " ";
+            height: 0;
+            left: 54px;
+            margin-left: 0;
+            position: absolute;
+        }
+    }
+}
+
+.summary-details .address-summary {
+    margin-bottom: 0;
+}
+
+.product-summary-block {
+    h3 {
+        text-align: start;
+        font-size: 1em;
+        font-weight: 600;
+    }
+
+    p {
+        font-size: 0.938em;
+    }
+}
+
+.payment-method-braintree .form-group {
+    margin-bottom: 1rem;
+}
+
+.payment-method-braintree .error {
+    min-height: 0.5em !important;
+}
+
+.label-block {
+    margin: 0;
+    display: block;
+}
+
+.pickup-in-store {
+    font-size: 13px;
+
+    .store-details {
+        padding-left: 25px;
+
+        .store-hours {
+            table {
+                width: 100%;
+                margin: 5px 0px 7px;
+
+                @include media-breakpoint-up(lg) {
+                    width: 50%;
+                }
+            }
+        }
+
+        p {
+            display: inline-block;
+            width: 100%;
+        }
+    }
+}
+
+// commerce payment
+.commercepayments.data-checkout-stage {
+    .card.ghost {
+        display: none;
+    }
+
+    .salesforce-paymentrequest-element {
+        display: none;
+    }
+
+    // Customer ------------------------------
+    &[data-checkout-stage=customer] {
+        .payment-form {
+            display: none;
+        }
+
+        .salesforce-paymentrequest-element:not([disabled]) {
+            display: block;
+        }
+    }
+
+    // Shipping ------------------------------
+    &[data-checkout-stage=shipping] {
+        .payment-form {
+            display: none;
+        }
+    }
+
+    // Payment -------------------------------
+    &[data-checkout-stage=payment] {
+        .customer-section {
+            display: none;
+        }
+
+        .shipping-section {
+            display: none;
+        }
+
+        button.place-order {
+            display: block;
+        }
+    }
+}
+
+.express-checkout-buttons {
+    min-height: 2.75rem;
+}
+
+.salesforce-paymentrequest-element {
+    line-height: 0;
+    min-height: 40px;
+    border: $card-border-width solid transparent;
+    padding: 0 $card-spacer-x;
+
+    &:not(.salesforce-paymentrequest-element-loading) {
+
+        // 2 buttons horizontal 50%
+        div:first-child:nth-last-child(2),
+        div:first-child:nth-last-child(2)~div {
+            display: inline-block;
+            width: 50%;
+            padding: 0 0.25rem;
+            margin-top: 0;
+        }
+
+        div:first-child:nth-last-child(2) {
+            padding: 0 0.25rem 0 0;
+        }
+
+        div:first-child:nth-last-child(2)~div {
+            padding: 0 0 0 0.25rem;
+        }
+    }
+}
+
+.salesforce-paymentrequest-element-loading {
+    div {
+        display: none;
+    }
+
+    >div.salesforce-paymentrequest-element-skeletons {
+        display: block;
+
+        .salesforce-paymentrequest-element-skeleton {
+            display: block;
+        }
+
+        // 2 buttons horizontal 50%
+        div:first-child:nth-last-child(2),
+        div:first-child:nth-last-child(2)~div {
+            display: inline-block;
+            width: 50%;
+            margin-top: 0;
+        }
+
+        div:first-child:nth-last-child(2) {
+            padding: 0 0.25rem 0 0;
+        }
+
+        div:first-child:nth-last-child(2)~div {
+            padding: 0 0 0 0.25rem;
+        }
+    }
+}
+
+@keyframes express-checkout-buttons-background {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 200% 0;
+    }
+}
+
+.salesforce-paymentrequest-element-skeleton button {
+    background: $grey1;
+    /* For browsers that do not support gradients */
+    background: linear-gradient(45deg, $grey3, $grey2, $grey3, $grey2, $grey3, $grey2, $grey3, $grey2, $grey3, $grey2);
+    /* Standard syntax */
+    background-size: 200% 200%;
+    animation: express-checkout-buttons-background 10s linear infinite;
+    width: 100%;
+    height: 40px;
+}
+
+// commerce payment components
+.commercepayments .card.payment-method {
+    .card-header {
+        border-bottom: 0;
+    }
+
+    .card-body {
+        padding: 0;
+    }
+}
+
+.salesforce-payments-element-errors {
+    margin-bottom: 0.75rem;
+}
+
+.salesforce-payments-errors:empty {
+    display: none;
+}
+
+.salesforce-payments-element .sfpp-payment-method-choice,
+.salesforce-payments-element .sfpp-payment-method-choice .sfpp-payment-method-body,
+.sfpp-payment-method-ideal-bank-element,
+.sfpp-payment-method-eps-bank-element,
+.sfpp-payment-method-iban-element {
+    border-color: rgba(0, 0, 0, 0.125);
+}
+
+.sfpp-payment-method-card-number-label::before,
+.sfpp-payment-method-card-expiry-label::before,
+.sfpp-payment-method-card-cvc-label::before,
+.sfpp-payment-method-iban-label::before {
+    content: "*";
+    color: $danger;
+}
+
+.sfpp-payment-method-body-card .sfpp-payment-method-card-number-element,
+.sfpp-payment-method-body-card .sfpp-payment-method-card-expiry-element,
+.sfpp-payment-method-body-card .sfpp-payment-method-card-cvc-element,
+.sfpp-payment-method-body-eps .sfpp-payment-method-eps-bank-element,
+.sfpp-payment-method-body-ideal .sfpp-payment-method-ideal-bank-element,
+.sfpp-payment-method-body-sepa_debit .sfpp-payment-method-iban-element {
+    border-color: rgba(0, 0, 0, 0.125);
+    border-radius: $border-radius;
+}
+
+.sfpp-payment-method-body .sfpp-payment-method-element--invalid {
+    border-color: $danger;
+}
+
+.salesforce-payments-element .sfpp-payment-instrument {
+    border-color: rgba(0, 0, 0, 0.125);
+}
+
+.salesforce-payments-element .sfpp-payment-instrument .sfpp-payment-instrument-description {
+    font-size: 0.938em;
+}

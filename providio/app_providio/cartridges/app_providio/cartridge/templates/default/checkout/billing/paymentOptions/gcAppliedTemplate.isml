@@ -1,0 +1,13 @@
+<isset name="gcPIs" value="${pdict.basketModel.gcPaymentInstrument.gcPIs}" scope="page" />
+
+<isloop items="${gcPIs}" var="gcPi">
+    <div class="success giftcert-pi" id="gc-${gcPi.giftCertCode}">
+        <span class="message">
+            <isprint value="${Resource.msgf('billing.giftcertredeemed', 'giftcert', null, gcPi.amount, gcPi.maskedGiftCertifiacte)}" />
+        </span>
+        <a id="rgc-${gcPi.giftCertCode}" class="remove"
+            href="${URLUtils.https('CheckoutServices-RemoveGiftCertificate', 'giftCertificateID', gcPi.giftCertCode, 'format', 'old')}">
+            <span>Remove</span>
+        </a>
+    </div>
+</isloop>

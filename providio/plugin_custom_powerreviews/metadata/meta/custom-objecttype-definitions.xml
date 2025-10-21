@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+
+    <custom-type type-id="PowerreviewsExportProducts">
+        <display-name xml:lang="x-default">Commission PowerReviews Feed Data Export</display-name>
+        <description xml:lang="x-default">Commission PowerReviews Feed Data Export</description>
+        <staging-mode>no-staging</staging-mode>
+        <storage-scope>site</storage-scope>
+        <key-definition attribute-id="ExportPowerreviewsdataID">
+            <type>string</type>
+            <min-length>0</min-length>
+        </key-definition>
+        <attribute-definitions>
+            <attribute-definition attribute-id="description">
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="exportAttributes">
+                <display-name xml:lang="x-default">exportAttributes</display-name>
+                <type>text</type>
+                <localizable-flag>false</localizable-flag>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+        </attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PowerreviewsExportProducts">
+                <display-name xml:lang="x-default">Power Reviews Export Products</display-name>
+                <attribute attribute-id="description"/>
+                <attribute attribute-id="ExportPowerreviewsdataID"/>
+                <attribute attribute-id="creationDate" system="true"/>
+                <attribute attribute-id="lastModified" system="true"/>
+                <attribute attribute-id="exportAttributes"/>
+            </attribute-group>
+        </group-definitions>
+    </custom-type>
+    
+</metadata>

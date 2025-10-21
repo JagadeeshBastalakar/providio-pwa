@@ -1,0 +1,40 @@
+<isset name="promotionCalloutMsgArray" value="${new dw.util.ArrayList()}" scope="page" />
+
+<isloop items="${pdict.totals.discounts}" var="discount">
+    <isif condition="${discount.type === 'coupon'}">
+        <div class="coupon-price-adjustment coupon-uuid-${discount.UUID}" data-uuid="${discount.UUID}">
+            <div class="coupon-code">${discount.couponCode} -
+                <isif condition="${discount.applied}">
+                    <span class="coupon-applied">${Resource.msg('msg.coupon.applied', 'cart', null)}</span>
+                <iselse/>
+                    <span class="coupon-not-applied">${Resource.msg('msg.coupon.not.applied', 'cart', null)}</span>
+                </isif>
+                <button type="button" class="float-right remove-coupon" data-code="${discount.couponCode}"
+                    aria-label="${Resource.msgf('text.remove.coupon', 'cart', null, discount.couponCode)}"
+                    data-toggle="modal" data-target="#removeCouponModal" data-uuid="${discount.UUID}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <ul class="coupon-promotion-relationship">
+                <isloop items="${discount.relationship}" var="relatedPromotion">
+                    <isset name="promotionCalloutMsg"
+                        value="${relatedPromotion.callOutMsg && String(relatedPromotion.callOutMsg).toLowerCase().replace(/ /g, '-') || ''}"
+                        scope="page" />
+                    <isif
+                        condition="${relatedPromotion.callOutMsg && !promotionCalloutMsgArray.contains(promotionCalloutMsg)}">
+                        <li>
+                            <isprint value="${relatedPromotion.callOutMsg}" encoding="off" />
+                        </li>
+                        <isset name="calloutMsg" value="${promotionCalloutMsgArray.add(promotionCalloutMsg)}"
+                            scope="page" />
+                    </isif>
+                </isloop>
+            </ul>
+        </div>
+    <iselse/>
+        <div class="promotion-information">
+            <span class="promotion-name">${discount.lineItemText}</span>
+            <span class="applied-promotion-discount">${discount.price}</span>
+        </div>
+    </isif>
+</isloop>

@@ -1,0 +1,29 @@
+@charset 'utf-8';
+
+@import "../../../utilities/functions";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.noscorcher-deals {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: rem-calc(505);
+    background-color: #000;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: $white;
+
+    @include media-breakpoint-up(sm) {
+        height: rem-calc(600);
+    }
+
+    .scorchers-off-message {
+        font-family: $rubik-bold;
+        font-size: rem-calc(36);
+        text-align: center;
+        color: white;
+    }
+}

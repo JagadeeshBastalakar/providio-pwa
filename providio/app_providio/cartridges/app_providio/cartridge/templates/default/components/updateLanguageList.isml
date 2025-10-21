@@ -1,0 +1,17 @@
+<div class="select-menu form-group language-select ${pdict.allLanguagesList.length == 1 ? 'defaultLanguage' : ''}">
+    <div class="select-btn form-control language-btn">
+        <div class="language">
+            <button class="sBtn-text selected"
+                data-languagecode="${pdict.defaultLanguageSelectedCO.custom.languageCode}" type="button"
+                role="button">${pdict.defaultLanguageSelectedCO.custom.languageName}</button>
+        </div>
+    </div>
+
+    <ul class="options">
+        <isloop items="${pdict.allLanguagesList}" var="Language">
+            <li class="option" role="presentation" data-languagecode="${Language.custom.languageCode}">
+                <button type="button" role="button" class="option-text">${Language.custom.languageName}</button>
+            </li>
+        </isloop>
+    </ul>
+</div>

@@ -1,0 +1,42 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Resource.msg('title.page', 'avcertificates', null)}</title>
+    <isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+    <isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+    <link rel="stylesheet"
+        href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/buttons.datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/avcustomerdetail.css')}" />
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+</head>
+
+<div class="card">
+    <div id="main-pane" class="main-pane">
+    <div id="main-area" class="main-area">
+        <div class="card-header clearfix gencert-area" id="gencert-area">
+            <h2 class="pull-left profile-header">${Resource.msg('heading.page', 'avcertificates', null)}</h2>
+        </div>
+        <div class="card-body">
+            <dl>
+                <dt>${Resource.msg('label.customernumber', 'avcertificates', null)}</dt>
+                <dd>${customer.profile.customerNo}</dd>
+            </dl>
+        </div>
+    <div class="card-footer card-footer-border text-center">
+        <a href="${URLUtils.https('SFCert-showStorefrontCustomer', 'uuid', customer.profile.UUID)}" class="customer-id card-link" id="customer-id">${Resource.msg('label.viewexistingcert', 'avcertificates', null)}</a>
+    </div>
+    </div>
+    </div>
+</div> 
+                
+<iscomment> Scripts </iscomment>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"
+    integrity="sha512-hktawXAt9BdIaDoaO9DlLp6LYhbHMi5A36LcXQeHgVKUH6kJMOQsAtIw2kmQ9RERDpnSTlafajo6USh9JUXckw=="
+    crossorigin="anonymous"></script>
+<script src="${URLUtils.staticURL('/js/jquery-ui.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/notify.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.buttons.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/avcustomerdetail.js')}"></script>

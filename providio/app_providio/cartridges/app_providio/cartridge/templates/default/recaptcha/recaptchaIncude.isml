@@ -1,0 +1,5 @@
+<!-- Google Recaptcha -->
+<div class="recaptcha-container">
+    <isinclude template="recaptcha/module" />
+    <isrecaptcha recaptchaaction="emailSubscription" />
+</div>

@@ -1,0 +1,224 @@
+{
+    "name": "four tile container",
+    "description": "four tile container",
+    "group": "commerce_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "departmentSpacing",
+            "name": "Our Department Spacing Settings",
+            "attribute_definitions":[
+                {
+                    "id": "topMargin",
+                    "name": "Top Margin",
+                    "description": "Top Margin for the department container.",
+                    "type": "enum",
+                    "values": ["topM_20", "topM_40", "topM_60", "topM_80"],
+                    "required": false
+                },
+                {
+                    "id": "bottomMargin",
+                    "name": "Bottom Margin",
+                    "description": "Bottom Margin for the department container.",
+                    "type": "enum",
+                    "values": ["bottomM_20", "bottomM_40", "bottomM_60", "bottomM_80"],
+                    "required": false
+                },
+                {
+                    "id": "topPadding",
+                    "name": "Top Padding",
+                    "description": "Top Padding for the department container.",
+                    "type": "enum",
+                    "values": ["topP_20", "topP_40", "topP_60", "topP_80"],
+                    "required": false
+                },
+                {
+                    "id": "bottomPadding",
+                    "name": "Bottom Padding",
+                    "description": "Bottom padding for the department container.",
+                    "type": "enum",
+                    "values": ["bottomP_20", "bottomP_40", "bottomP_60", "bottomP_80"],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "ourDepartmentContainer",
+            "name": "Our Department Container",
+            "description": "This is the outer container of the tiles",
+            "attribute_definitions": [
+                {
+                    "id": "correspondenceId",
+                    "name": "Correspondence Id",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mobileOnlyCarouel",
+                    "name": "Display as a carousel (mobile/tablet only)?",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "isDiscoverRV",
+                    "name": "Reposition Browse All CTA to bottom for mobile/tablet (Discover RV)",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "NoTilesToShowAsCarousel",
+                    "name": "Select tiles to show in Carousel",
+                    "type": "enum",
+                    "values": ["3", "4"],
+                    "required": false
+                },
+                {
+                    "id": "totalNumberOfTilesInCarousel",
+                    "name": "Total Number of tiles to show in the carousel.",
+                    "description": "Select any one value from the dropdown and same number of tiles will display in carousel.",
+                    "type": "enum",
+                    "values": ["4", "6", "8", "10"],
+                    "required": false
+                },
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "description": "This background color will display behind the category tiles",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "boxShadow",
+                    "name": "Box shadow for tiles",
+                    "description": "Box shadow for category tiles",
+                    "type": "boolean",
+                    "required": false,
+                    "default_value": false
+                },
+                {
+                    "id": "subtitle",
+                    "name": "Subtitle heading",
+                    "description": "This title display on the top of the tiles (Max limit 25 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "secondaryHeading",
+                    "name": "Secondary heading",
+                    "description": "This heading shows below the subtitle (Max limit 35 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "description",
+                    "name": "Department Description",
+                    "description": "This description display above the tiles",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "textHeadingColor",
+                    "name": "Tile Heading Color",
+                    "description": "Tile heading color disaply based on dropdown values",
+                    "type": "enum",
+                    "values": ["black_text", "red_text"],
+                    "required": false,
+                    "default_value": "red_text"
+                },
+                {
+                    "id": "tileImagePosition",
+                    "name": "Tile Image Position",
+                    "description": "Tile image position disaply based on dropdown values",
+                    "type": "enum",
+                    "values": ["image_top", "image_bottom"],
+                    "required": false,
+                    "default_value": "image_top"
+                },
+                {
+                    "id": "noOfTiles",
+                    "name": "No of Tiles",
+                    "description": "No of Tiles (Default value is 4)",
+                    "type": "enum",
+                    "values": ["2", "3", "4"],
+                    "required": false,
+                    "default_value": "4"
+                },
+                {
+                    "id": "button1link",
+                    "name": "ButtonLink1",
+                    "description": "Link to category. On click, will take the user to respective category.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id":"button1text",
+                    "name": "Button 1 text",
+                    "description": "Text on Button. Button size is fixed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "button1type",
+                    "name": "Button 1 type",
+                    "description": "Type of Button - Primary - Bright Red, Black, White",
+                    "type": "enum",
+                    "values": ["btn_Red", "btn_Black", "btn_White"],
+                    "required": false,
+                    "default_value": "btn_Red"
+                }
+            ]
+        }
+    ],
+
+    "region_definitions": [
+        {
+            "id":"tile1",
+            "name":"Tile 1",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile2",
+            "name":"Tile 2",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile3",
+            "name":"Tile 3",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile4",
+            "name":"Tile 4",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile5",
+            "name":"Tile 5",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile6",
+            "name":"Tile 6",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile7",
+            "name":"Tile 7",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile8",
+            "name":"Tile 8",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile9",
+            "name":"Tile 9",
+            "component_type_exclusions": []
+        },
+        {
+            "id":"tile10",
+            "name":"Tile 10",
+            "component_type_exclusions": []
+        }
+    ]
+}

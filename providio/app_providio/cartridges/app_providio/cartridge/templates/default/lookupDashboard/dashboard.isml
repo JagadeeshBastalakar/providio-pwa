@@ -1,0 +1,25 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addJs('/js/lookupDashboard.js');
+</isscript>
+<isdecorate template="common/layout/headLessPage">
+    <isinclude sf-toolkit="off" template="/common/jsresources" />
+    <meta name="robots" content="noindex, nofollow" />
+    <div align="center">
+        <h1><b>${Resource.msg('label.dashboard.header', 'common', null)}</b></h1></br>
+
+        <div class="lookpdata">
+            <label for="lookupsearch">${Resource.msg('label.enterproduct', 'common', null)}</label>
+            <input id="lookupsearch" class="lookupsearch" type="text" placeholder="enter a value"
+                data-url="${URLUtils.url("Lookup-Show")}" />
+            <button type="submit" class="btn-primary lookupSubmit">${Resource.msg('button.submit', 'common', null)}</button>
+        </div>
+
+        <input type="checkbox" id="lookupsearchBox" name="checkbox" value="true" />
+
+        <label for="lookupsearchBox">${Resource.msg('label.include.variant', 'common', null)}</label>
+        <div class='searchTemplate'>
+
+        </div>
+    </div>
+</isdecorate>

@@ -1,0 +1,223 @@
+<div class="suggestions container">
+    <div class="container" role="listbox" id="search-results">
+
+        <isif condition="${!pdict.suggestions.product && !pdict.suggestions.category && !pdict.suggestions.brand}">
+            <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available}">
+                <div class="row  header">
+                    <div class="col-xs-12 col-sm-10 text-uppercase font-weight-bold">
+                        ${Resource.msg('label.suggest.popular', 'search', null)}
+                        <div class="row items">
+                            <isloop items="${pdict.suggestions.popular.phrases}" var="phrase" status="listindex">
+                                <div class="col-12 item text-lowercase" id="phrase-3-${listindex.index}" role="option">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-10 name all-results-link">
+                                            <a href="${phrase.url}">
+                                                <isprint value="${phrase.value}" encoding="off" /></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </isloop>
+                        </div>
+                    </div>
+                </div>
+            </isif>
+            ${pdict.suggestions.noProductMessage}
+            ${pdict.suggestions.searchTerms}
+        </isif>
+
+        <isif condition="${pdict.suggestions.product && pdict.suggestions.product.phrases.length > 0}">
+            <isloop items="${pdict.suggestions.product.phrases}" var="phrase" status="listindex">
+                <div class="row w-100 do-you-mean-container">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between p-2">
+                            <div class="phrases d-flex">
+                                <isif condition="${!phrase.exactMatch}">
+                                    <span class="mr-1">${Resource.msg('label.suggest.didyoumean', 'search', null)}</span>
+                                    <div class="d-flex">
+                                        <span class="term d-flex mr-1">
+                                            <a href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
+                                                <isprint value="${phrase.value}" encoding="off" /> <isprint value="${Resource.msg('label.suggest.questionmark', 'search', null)}" encoding="off" />
+                                            </a>
+                                        </span>
+                                    </div>
+                                </isif>
+                            </div>
+
+                            <a href="${URLUtils.url('Search-Show', 'q', phrase.value)}">
+                                ${Resource.msg('label.seeallresults','search', null)}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </isloop>
+        </isif>
+        <div class="cat-product-container row">
+            <div class="col-12 col-md-6 order-1 order-md-2 pl-lg-3 py-3 category-container">
+                <isif condition="${pdict.suggestions.category && pdict.suggestions.category.available}">
+                <div class="row  header">
+                    <div class="col-xs-12 col-sm-10 text-uppercase font-weight-bolder">
+                        ${Resource.msg('label.suggest.categories', 'search', null)}
+                    </div>
+                </div>
+                <div class="row items">
+                    <isloop items="${pdict.suggestions.category.categories}" var="category" status="listindex">
+                        <div class="col-12 item" id="category-${listindex.index}" role="option">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-10 prd-main">
+                                    <isif condition="${category.imageURL != ''}">
+                                        <div class="col-8 col-sm-6 col-md-12 col-lg-12 d-flex single-product-container">
+                                            <div class="prod-image col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                                                <a href="${category.url}">
+                                                    <img class="" alt="${category.name}" src="${category.imageURL}" />
+                                                </a>
+                                                </div>
+                                                <div class="proddetails col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                                                <div class="name">
+                                                    <a href="${category.url}">
+                                                        <span class="name">
+                                                            <isprint value="${category.name}" encoding="off" />
+                                                            <isif condition="${category.parentID !== 'root'}">
+                                                                <span class="category-parent d-block"> ${Resource.msg('label.suggest.in', 'search', null)} ${category.parentName}</span>
+                                                            </isif>
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <iselse/>
+                                        <div class="col-8 col-sm-6 col-md-12 col-lg-12 d-flex single-product-container">
+                                            <div class="proddetails col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                                                <div class="name">
+                                                    <a href="${category.url}">
+                                                        <span class="name">
+                                                            <isprint value="${category.name}" encoding="off" />
+                                                            <isif condition="${category.parentID !== 'root'}">
+                                                                <span class="category-parent d-block"> ${Resource.msg('label.suggest.in', 'search', null)} ${category.parentName}</span>
+                                                            </isif>
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </isif>
+                                </div>
+                            </div>
+                        </div>
+                    </isloop>
+                </div>
+                </isif>
+                <isif condition="${pdict.suggestions.recent && pdict.suggestions.recent.available}">
+                    <div class="row header">
+                        <div class="col-xs-12 col-sm-10 text-uppercase font-weight-bolder">
+                            ${Resource.msg('label.suggest.recent', 'search', null)}
+                        </div>
+                    </div>
+                    <div class="row items">
+                        <isloop items="${pdict.suggestions.recent.phrases}" var="phrase" status="listindex">
+                            <div class="col-12 item" id="phrase-2-${listindex.index}" role="option">
+                                <div class="row">
+                                    <div class="col-xs-12  col-sm-10 name all-results-link">
+                                        <a href="${phrase.url}"><isprint value="${phrase.value}" encoding="off" /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </isif>
+                <isif condition="${pdict.suggestions.popular && pdict.suggestions.popular.available}">
+                    <div class="row  header">
+                        <div class="col-xs-12 col-sm-10 text-uppercase font-weight-bolder">
+                            ${Resource.msg('label.suggest.popular', 'search', null)}
+                        </div>
+                    </div>
+                    <div class="row items">
+                        <isloop items="${pdict.suggestions.popular.phrases}" var="phrase" status="listindex">
+                            <div class="col-12 item" id="phrase-3-${listindex.index}" role="option">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-10 name all-results-link">
+                                        <a href="${phrase.url}"><isprint value="${phrase.value}" encoding="off" /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </isif>
+                <isif condition="${pdict.suggestions.brand && pdict.suggestions.brand.available}">
+                    <div class="row header">
+                        <div class="col-xs-12 col-sm-10">
+                            ${Resource.msg('label.suggest.brand', 'search', null)}
+                        </div>
+                    </div>
+                    <div class="row items">
+                        <isloop items="${pdict.suggestions.brand.phrases}" var="phrase" status="listindex">
+                            <div class="col-12 item" id="phrase-4-${listindex.index}" role="option">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-10 name">
+                                        <a href="${phrase.url}"><isprint value="${phrase.value}" encoding="off" /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </isif>
+                <isif condition="${pdict.suggestions.content && pdict.suggestions.content.available}">
+                    <div class="row header">
+                        <div class="col-xs-12 col-sm-10 text-uppercase font-weight-bolder">
+                            ${Resource.msg('label.suggest.content', 'search', null)}
+                        </div>
+                    </div>
+                    <div class="row items">
+                        <isloop items="${pdict.suggestions.content.contents}" var="content" status="listindex">
+                            <div class="col-12 item" id="content-${listindex.index}" role="option">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-10 name all-results-link text-left">
+                                        <a href="${content.url}"><isprint value="${content.name}" encoding="off" /></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </isloop>
+                    </div>
+                </isif>
+            </div>
+            <isif condition="${pdict.suggestions.product && pdict.suggestions.product.available}">
+                <div class="col-12 col-md-6 order-2 order-md-1 px-2 pt-3 product-container">
+                    <div class="row header text-uppercase font-weight-bolder">
+                        <div class="col-xs-12 col-sm-10">${Resource.msg('label.suggest.products', 'search', null)}</div>
+                    </div>
+                    <div class="row  items">
+                        <isloop items="${pdict.suggestions.product.products}" var="product" status="listindex">
+                            <span class="col-12 item" id="product-${listindex.index}" role="option">
+                                <div class="row">
+                                    <div class="col-8 col-sm-6 col-md-12 col-lg-12 d-flex single-product-container">
+                                       <div class="prod-image col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                                            <a href="${product.url}" aria-label="${product.name}">
+                                                <img class="" alt="${product.name}" src="${product.imageUrl}" />
+                                            </a>
+                                       </div>
+                                       <div class="proddetails col-xs-8 col-sm-8 col-md-8 col-lg-8">
+                                            <div class="name">
+                                                <a href="${product.url}" aria-label="${product.name}">
+                                                    <span class="name"><isprint value="${product.name}" encoding="off" /></span>
+                                                </a>
+                                            </div>
+                                       </div>
+                                    </div>
+                                </div>
+                            </span>
+                        </isloop>
+                    </div>
+                </div>
+            </isif>
+        </div>
+
+        <div class="d-sm-none more-below">
+            <i class="fa fa-long-arrow-down" aria-hidden="true"></i>
+        </div>
+    </div>
+    <span id="search-result-count" class="sr-only">
+        ${pdict.suggestions.message}
+    </span>
+    <span id="search-assistive-text" class="sr-only">
+        ${Resource.msg('label.header.search.assistive_msg', 'common', null)}
+    </span>
+</div>

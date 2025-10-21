@@ -1,0 +1,236 @@
+@import "../../variables";
+@import "../pd_assets/image-hover-effects/mixin";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.carousel-item {
+	padding: 0;
+}
+
+.carousel-slider {
+    .carousel-image {
+        width: 100%;
+        height: rem(592px);
+        object-fit: cover;
+
+        @include media-breakpoint-up(md) {
+            height: unset;
+            object-fit: unset;
+        }
+    }
+
+    .carousel-slider-text-overlay {
+        background: linear-gradient(var(--skin-background-color-2) 0%, var(--skin-background-color-3) 100%);
+        padding: rem(22px);
+        position: relative;
+        margin-top: rem(-64px);
+        border-radius: 45px 0 0;
+        min-height: rem(370px);
+
+        &.red_theme {
+            background: linear-gradient($primary-red 0%, $secondary-red 100%);
+            color: $white;
+        }
+
+        &.white_theme {
+            background: $white;
+            color: $black;
+        }
+
+        @include media-breakpoint-up(sm) {
+            border-radius: 75px 0 0;
+            padding: rem(40px, 60px, 22px, 60px);
+        }
+
+        @include media-breakpoint-up(md) {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: rem(40px);
+            border-radius: 0 0 0 75px;
+            max-width: rem(449px);
+            width: 100%;
+            padding: rem(54px);
+            min-height: rem(485px);
+            margin-top: unset;
+            &.left {
+	        	left: rem(40px);
+	        	right: unset;
+	        	border-radius: 0 0 75px 0;
+	        }
+        }
+
+        @include media-breakpoint-down(sm) {
+         	position: absolute;
+         	bottom:0px;
+         	min-height: unset;
+         	margin-top: unset;
+            width: 100%;
+        }
+
+        .optinal-text {
+            letter-spacing: 0.165em;
+            font-weight: bold;
+            @include fontSizeColor(14px, $white, 24px);
+
+            @include media-breakpoint-up(md) {
+                @include fontSizeColor(16px, $white, 24px);
+            }
+        }
+
+        .carousel-slider-heading {
+            @include fontSizeColor(36px, $white, 43px);
+
+            font-weight: $font-weight-bold;
+            margin-bottom: rem(20px);
+
+            @include media-breakpoint-up(md) {
+                @include fontSizeColor(64px, $white, 70px);
+
+            }
+        }
+
+        .carousel-slider-subheading {
+            @include fontSizeColor(16px, $white, 19px);
+            margin-bottom: rem(20px);
+
+            @include media-breakpoint-up(sm) {
+                margin-bottom: rem(40px);
+            }
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: rem(20px);
+            }
+
+            &.Need-margin {
+                margin-bottom: rem(30px);
+            }
+        }
+
+        .text-overlay-button {			
+			 display: flex;			    
+			.btn {
+				margin-bottom: rem(40px);
+				padding: rem(16px);
+                width: 100%;
+                float: left;
+
+                @include media-breakpoint-up(md) {
+                    margin-bottom: rem(8px);
+                }
+			}
+
+			.btn:nth-child(2) {
+                float: right;
+                margin-left: 15px;
+            }
+        }
+
+        .slider-count {
+            display: inline-block;
+            margin-top: rem(10px);
+            letter-spacing: 0.165em;
+            font-weight: bold;
+            @include fontSizeColor(16px, $white, 24px);
+
+            @include media-breakpoint-up(md) {
+                display: unset;
+                margin-top: unset;
+            }
+        }
+
+        &.white_theme {
+            background: $white;
+
+           .slider-count,
+           .optinal-text {
+               color: $primary;
+           }
+
+           .carousel-slider-heading,
+           .carousel-slider-subheading {
+               color: $tertiary;
+           }
+
+           .top-block {
+            .text-overlay-arrows {
+                .prev-arrow  {
+                    background: url('../../../images/left-arrow-red.svg') no-repeat;
+                }
+                .next-arrow {
+                    background: url('../../../images/right-arrow-red.svg') no-repeat;
+                }
+            }
+           }
+        }
+    }
+
+    .pin-location {
+        position: absolute;
+
+        @include media-breakpoint-up(sm) {
+            top: rem(40px);
+            left: rem(30px);
+        }
+
+        @include media-breakpoint-down(sm) {
+            top: rem(30px);
+            left: rem(21px);
+        }
+
+        .text-s1 {
+            position: relative;
+            margin-left: rem(35px);
+            font-weight: bold; 
+
+            &::before {
+                content: '';
+                background: url('../../../images/location-white.svg') no-repeat;
+                width: rem(18px);
+                height: rem(23px);
+                position: absolute;
+                left: rem(-30px);
+            }
+        }
+    }
+}
+
+.top-block {
+    margin-bottom: 40px;
+
+    .text-overlay-arrows {
+		float: right;
+        margin-top: rem(10px);
+
+        @include media-breakpoint-up(md) {
+            margin-top: unset;
+        }
+
+        .prev-arrow {
+            background: url('../../../images/left-arrow-white.svg') no-repeat;
+            width: rem(24px);
+            height: rem(15px);
+            margin-right: 20px;
+
+            &.slick-disabled {
+                opacity: 0.5;
+                pointer-events: none;
+            }
+        }
+
+        .next-arrow {
+            background: url('../../../images/right-arrow-white.svg') no-repeat;
+            width: rem(24px);
+            height: rem(16px);
+
+            &.slick-disabled {
+                opacity: 0.5;
+                pointer-events: none;
+            }
+        }
+
+        .carousel-item {
+            padding-bottom: 0;
+        }
+    }
+}

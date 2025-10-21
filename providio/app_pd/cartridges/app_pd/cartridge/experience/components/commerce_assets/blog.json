@@ -1,0 +1,292 @@
+{
+    "name": "Blog",
+    "description": "Blog ",
+    "group": "fraserwy_commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "blogSpacing",
+            "name": "Blog Spacing Settings",
+            "attribute_definitions":[
+                {
+                    "id": "topMargin",
+                    "name": "Top Margin",
+                    "description": "Top Margin for the Blog.",
+                    "type": "enum",
+                    "values": ["topM_20", "topM_40", "topM_60", "topM_80"],
+                    "required": false
+                },
+                {
+                    "id": "bottomMargin",
+                    "name": "Bottom Margin",
+                    "description": "Bottom Margin for the Blog.",
+                    "type": "enum",
+                    "values": ["bottomM_20", "bottomM_40", "bottomM_60", "bottomM_80"],
+                    "required": false
+                },
+                {
+                    "id": "topPadding",
+                    "name": "Top Padding",
+                    "description": "Top Padding for the Blog.",
+                    "type": "enum",
+                    "values": ["topP_20", "topP_40", "topP_60", "topP_80"],
+                    "required": false
+                },
+                {
+                    "id": "bottomPadding",
+                    "name": "Bottom Padding",
+                    "description": "Bottom padding for the Blog.",
+                    "type": "enum",
+                    "values": ["bottomP_20", "bottomP_40", "bottomP_60", "bottomP_80"],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "blog",
+            "name": "blog",
+            "description": "This is a simple blog",
+            "attribute_definitions": [
+                {
+                    "id": "correspondenceId",
+                    "name": "Correspondence Id",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blogTheme",
+                    "name": "Blog Theme",
+                    "description": "This is blog theme.",
+                    "type": "enum",
+                    "values": ["white_theme", "red_theme","default_app_theme"],
+                    "default_value": "default_app_theme",
+                    "required": false
+                },
+                {
+                    "id": "isContnetAssest",
+                    "name": "Do you want to use content assets ids?",
+                    "description": "If you check mark above data will load from contnet assest.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "contentAssetIds",
+                    "name": "Content Asset ID's",
+                    "description": "Provide multiple content asset ID's using | seperator",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "blogContent",
+            "name": "Blog content",
+            "description": "Blog content settings",
+            "attribute_definitions": [
+                {
+                    "id": "mainBlogHeading",
+                    "name": "Main Blog Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "mainLink",
+                    "name": "main Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "mainText",
+                    "name": "main Link text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog1Heading",
+                    "name": "Blog1 Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog1Description",
+                    "name": "Blog1 Description",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "blog1Image",
+                    "name": "Blog1 Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blog1ImageAltTag",
+                    "name": "Blog1 Image Alt Tag",
+                    "description": "blog1 Image alt tag text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog1Link",
+                    "name": "Blog1 Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "blog1Text",
+                    "name": "Blog1 Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog2Heading",
+                    "name": "Blog2 Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog2Description",
+                    "name": "Blog2 Description",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "blog2Image",
+                    "name": "Blog2 Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blog2ImageAltTag",
+                    "name": "Blog2 Image Alt Tag",
+                    "description": "blog2 Image alt tag text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog2Link",
+                    "name": "Blog2 Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "blog2Text",
+                    "name": "Blog2 Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog3Heading",
+                    "name": "Blog3 Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog3Description",
+                    "name": "Blog3 Description",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "blog3Image",
+                    "name": "Blog3 Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blog3ImageAltTag",
+                    "name": "Blog3 Image Alt Tag",
+                    "description": "blog3 Image alt tag text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog3Link",
+                    "name": "Blog3 Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "blog3Text",
+                    "name": "Blog3 Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog4Heading",
+                    "name": "Blog4 Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog4Description",
+                    "name": "Blog4 Description",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "blog4Image",
+                    "name": "Blog4 Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blog4ImageAltTag",
+                    "name": "Blog4 Image Alt Tag",
+                    "description": "blog4 Image alt tag text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog4Link",
+                    "name": "Blog4 Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "blog4Text",
+                    "name": "Blog4 Link Text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog5Heading",
+                    "name": "Blog5 Heading",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog5Description",
+                    "name": "Blog5 Description",
+                    "type": "markup",
+                    "required": false
+                },
+                {
+                    "id": "blog5Image",
+                    "name": "Blog5 Image",
+                    "type": "image",
+                    "required": false
+                },
+                {
+                    "id": "blog5ImageAltTag",
+                    "name": "Blog5 Image Alt Tag",
+                    "description": "blog5 Image alt tag text",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "blog5Link",
+                    "name": "Blog5 Link",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id": "blog5Text",
+                    "name": "Blog5 Link Text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

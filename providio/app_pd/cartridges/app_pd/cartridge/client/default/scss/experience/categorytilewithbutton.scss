@@ -1,0 +1,49 @@
+@import "variables";
+@import "../utilities/globalmixins";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.hero-banner {
+    overflow: hidden;
+    position: relative
+}
+
+.hero-banner .hero-banner-image-wrapper {
+    height: 100%;
+    width: 100%
+}
+
+.hero-banner .banner-image {
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 600px;
+    width: 100%
+}
+
+.hero-banner .hero-banner-overlay-wrapper {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.hero-banner .hero-banner-overlay {
+    height: 100%
+}
+
+.hero-banner .hero-banner-overlay-inner {
+    color: #fff;
+    padding: 1rem
+}
+
+.hero-banner .banner-subheading {
+    margin-bottom: 1rem
+}
+
+.hero-banner .btn,.hero-banner .main-content #og-msi .og-upsell .og-upsell-button,.main-content #og-msi .og-upsell .hero-banner .og-upsell-button,.hero-banner .main-content #og-msi .og-upsell button,.main-content #og-msi .og-upsell .hero-banner button,.hero-banner .main-content #og-msi .og-inactive-subscription-actions .og-upsell-button,.main-content #og-msi .og-inactive-subscription-actions .hero-banner .og-upsell-button,.hero-banner .main-content #og-msi .og-inactive-subscription-actions button,.main-content #og-msi .og-inactive-subscription-actions .hero-banner button,.hero-banner .main-content #og-msi .og-shipment-actions .og-upsell-button,.main-content #og-msi .og-shipment-actions .hero-banner .og-upsell-button,.hero-banner .main-content #og-msi .og-shipment-actions button,.main-content #og-msi .og-shipment-actions .hero-banner button {
+    @include border-radius(3rem);
+    font-size: .875rem;
+    padding: .5rem 2rem
+}

@@ -1,0 +1,13 @@
+<isif condition="${pdict.prEnabled && pdict.orderFeed}">
+    
+    <script type="text/javascript">
+        (function(){try{
+
+        var tracker = POWERREVIEWS.tracker.createTracker({
+            merchantGroupId: '${pdict.prMerchantGroupID}'
+        });
+        tracker.trackCheckout(<isprint value="${pdict.orderFeed}" encoding="off"/>);
+
+    }catch(e){window.console && window.console.log(e)}}());
+    </script>
+</isif>

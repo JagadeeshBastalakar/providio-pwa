@@ -1,0 +1,19 @@
+<div class="card-body">
+    <isif condition="${pdict.showMap === 'true'}">
+        <p><isprint value="${Resource.msg('msg.find.store','storeLocator',null)}" encoding="off" /></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg detect-location" data-action="${pdict.stores.actionUrl}">
+            <isprint value="${Resource.msg('button.use.my.location','storeLocator',null)}" encoding="off" />
+        </button>
+    </isif>
+    <${pdict.isForm === 'true' ? 'form' : 'div'} action="${pdict.stores.actionUrl}" class="store-locator" method="get" name="storelocator">
+        <div class="form-group required">
+            <label class="form-control-label" for="store-postal-code"><isprint value="${Resource.msg('field.zip.postal.code','storeLocator',null)}" encoding="off" /></label>
+            <isinclude template="storeLocator/storeLocatorInputField" />
+            <div class="invalid-feedback" id="store-postal-code-error"></div>
+        </div>
+        <isinclude template="storeLocator/storeLocatorRadius" />
+        <button class="btn btn-block btn-primary storelocator-search mt-3" type="${pdict.isForm === 'true' ? 'submit' : 'button'}">
+            <isprint value="${Resource.msg('button.find.stores','storeLocator',null)}" encoding="off" />
+        </button>
+    </${pdict.isForm === 'true' ? 'form' : 'div'}>
+</div>

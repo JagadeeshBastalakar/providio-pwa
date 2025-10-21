@@ -1,0 +1,26 @@
+<isif condition = ${pdict.videoSelect === "youtube"}>
+    <div class="embed-responsive embed-responsive-16by9 ">
+        <iframe class="embed-responsive-item " src="https://www.youtube.com/embed/${pdict.videoID}?enablejsapi=1&autoplay=${pdict.videoAutoPlay}&mute=${pdict.videoMute}&loop=${pdict.videoLoop}" 
+                title="YouTube video player" id = ${pdict.popupID}>
+        </iframe>
+    </div>
+<iselseif condition = ${pdict.videoSelect === "vimeo"}>
+    <div class="embed-responsive embed-responsive-16by9 ">
+        <iframe class = "embed-responsive-item " id = ${pdict.popupID}
+                src="https://player.vimeo.com/video/${pdict.videoID}?api=1&autoplay=${pdict.videoAutoPlay}&mute=${pdict.videoMute}&loop=${pdict.videoLoop}"> 
+        </iframe>
+    </div>
+<iselseif condition = ${pdict.videoSelect === "dailymotion"}>
+    <div class="embed-responsive embed-responsive-16by9 ">
+        <iframe class = "embed-responsive-item " id = ${pdict.popupID}
+                src="https://www.dailymotion.com/embed/video/${pdict.videoID}?autoplay=${pdict.videoAutoPlay}&mute=${pdict.videoMute}&loop=${pdict.videoLoop}" >
+        </iframe>
+    </div>
+<iselseif condition = ${pdict.videoSelect === "custom-url"}>
+    <div class="embed-responsive embed-responsive-16by9">
+        <iframe class = "embed-responsive-item" id = ${pdict.popupID}
+                src="${pdict.videoID}?autoplay=${pdict.videoAutoPlay}&mute=${pdict.videoMute}&loop=${pdict.videoLoop}" >
+        </iframe>
+    </div>
+</isif>
+

@@ -1,0 +1,8 @@
+mutation AuthorizeCreditCard ($input: AuthorizeCreditCardInput!) {
+    authorizeCreditCard (input: $input) {
+        clientMutationId
+        transaction {
+            ...transactionFields
+        }
+    }
+}

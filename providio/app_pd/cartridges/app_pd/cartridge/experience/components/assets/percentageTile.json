@@ -1,0 +1,27 @@
+{
+  "name": "Percentage Tile",
+  "description": "Percentage off tile, used on Bundles",
+  "group": "assets",
+  "attribute_definition_groups": [
+    {
+      "id": "text",
+      "name": "Text container",
+      "description": "The overlay text on top of the category.",
+      "attribute_definitions": [
+        {
+          "id": "percentage",
+          "name": "Mention Percentage",
+          "type": "string",
+          "required": true
+        },
+        {
+          "id": "description",
+          "name": "Mention number of Products available with above percentage",
+          "type": "string",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "region_definitions": []
+}

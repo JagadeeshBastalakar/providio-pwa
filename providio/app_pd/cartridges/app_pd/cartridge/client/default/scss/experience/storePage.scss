@@ -1,0 +1,22 @@
+@import "~base/experience/storePage";
+
+h1, .h1 {
+    font-size: 2rem;
+    font-weight: inherit;
+}
+
+.storepage {
+    &[id$="-cat-landing-clp"] {
+        .breadcrumb {
+            border: none;
+            padding: 0;
+        }
+
+        .banner-description {
+            h4 {
+                font-weight: normal;
+                font-size: 1.25rem;
+            }
+        }
+    }
+}

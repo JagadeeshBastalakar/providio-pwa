@@ -1,0 +1,145 @@
+<iscomment>
+
+Template Notes:
+
+- This template is intended to be referenced from an <isinclude> tag within an <isloop> in another
+  source template.  The <isloop> is expected to have a "status" attribute, named "attributeStatus".
+- ${attributeStatus.last} is checked to see whether a particular attribute row should include the
+  Quantity drop-down menu
+
+</iscomment>
+<isset name="Site" value="${require('dw/system/Site')}" scope="page" />
+<isset name="colorSwatchPdpValue" value="${Site.getCurrent().getCustomPreferenceValue('colorSwatchPdp')}" scope="page" />
+<isset name="loopState" value="${{count: 1}}" scope="page" />
+<div class="attribute">
+    <isif condition="${attr.swatchable}">
+        <!-- Select <Attribute> Label -->
+        <span class="${attr.id} non-input-label">
+            ${attr.displayName}
+        </span>
+        <!-- Circular Swatch Image Attribute Values -->
+        <isif condition="${colorSwatchPdpValue.value === 'swatchWithColor'}">
+            <isloop items="${attr.values}" var="attrValue" status="loopState">
+                <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">
+                    <button class="color-attribute swatch-attr-style ${attrValue.selected ? 'selected-swatch' : ''}
+                            ${attrValue.selectable ? 'selectable' : 'unselectable'}"
+                            aria-label="${Resource.msg('label.select', 'common', null)} ${attr.displayName} ${attrValue.displayValue}"
+                            aria-describedby="${attrValue.id}"
+                            data-thumb-main="${product.variationAttributes && product.variationAttributes[0].values && product.variationAttributes[0].values.length > 0 ? product.variationAttributes[0].values[loopState.count-1].images.large[0].url : ''}"
+                            data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
+                    >
+                        <span data-attr-value="${attrValue.value}"
+                            class="d-none
+                                ${attr.id}-value
+                                swatch-circle
+                                swatch-value
+                                ${attrValue.selected ? 'selected' : ''}
+                                ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                            "
+                            style="background-image: url(${attrValue.images['swatch'].length > 0 ? attrValue.images['swatch'][0].url : ''})"
+                        >
+                        </span>
+                        <span>${attrValue.displayValue}</span>
+                        <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                            ${attrValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                        </span>
+                    </button>
+                </isif>
+            </isloop>    
+        <iselseif condition="${colorSwatchPdpValue.value === 'swatchDropdown'}" />
+            <select class="custom-select form-control select-${attr.id} select-color-swatch" id="${attr.id}">
+                <option value="${attr.resetUrl}">
+                    ${attr.displayName}
+                </option>
+                <isloop items="${attr.values}" var="attrValue" status="loopState">
+                    <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">            
+                        <option value="${attrValue.url}" data-attr-value="${attrValue.value}" data-thumb-main="${product.variantImages && product.variantImages[0].values && product.variantImages[0].values.length > 0 ? product.variantImages[0].values[loopState.count-1].images.large[0].url : ''}" ${attrValue.selected ? 'selected' : ''} class="${attrValue.selected ? 'selected' : ''}"
+                        ${attrValue.selectable ? '' : 'disabled'}>
+                            ${attrValue.displayValue}
+                        </option>
+                    </isif>
+                </isloop>
+            </select>
+        <iselse/>
+            <isloop items="${attr.values}" var="attrValue" status="loopState">
+                <isif condition="${!(isBundle && product.productType === 'variant' && !attrValue.selected) }">
+                    <button class="color-attribute"
+                            aria-label="${Resource.msg('label.select', 'common', null)} ${attr.displayName} ${attrValue.displayValue}"
+                            aria-describedby="${attrValue.id}"
+                            data-thumb-main="${product.variantImages && product.variantImages[0].values && product.variantImages[0].values.length > 0 ? product.variantImages[0].values[loopState.count-1].images.large[0].url : ''}"
+                            data-url="${attrValue.url}" ${ product.productType === "variant" && isBundle ? "disabled" : "" }
+                    >
+                        <span data-attr-value="${attrValue.value}"
+                            class="
+                                ${attr.id}-value
+                                swatch-circle
+                                swatch-value
+                                ${attrValue.selected ? 'selected' : ''}
+                                ${attrValue.selectable ? 'selectable' : 'unselectable'}
+                            "
+                            style="background-image: url(${attrValue.images['swatch'].length > 0 ? attrValue.images['swatch'][0].url : ''})"
+                        >
+                        </span>
+                        <span id="${attrValue.id}" class="sr-only selected-assistive-text">
+                            ${attrValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                        </span>
+                    </button>
+                </isif>
+            </isloop>
+        </isif>
+
+    <iselse/>
+        <!-- Select <Attribute> Label -->
+        <label class="${attr.id}" for="${attr.id}-${loopState && loopState.count ? loopState.count : '1' }">
+            ${attr.displayName}
+        </label>
+        <isif condition="${'sizeStyle' in Site.current.preferences.custom && Site.current.preferences.custom.sizeStyle}">
+            <div class="box-type-attribute select-${attr.id} ${attr.id}-change select-attributes d-flex flex-wrap" id="${attr.id}-${loopState && loopState.count ? loopState.count : '1' }" ${ product.productType === "variant" && isBundle ? "disabled" : "" }>
+                <span class="d-none size-value" value="${attr.resetUrl}">${attr.displayName}</span>
+                <isloop items="${attr.values}" var="attrValue">
+                    <span class="text-center ${!attrValue.selectable ? 'disabled' : ''} ${attrValue.selected ? 'selected' : ''}" 
+                    data-value="${attrValue.url}"  data-attr-value="${attrValue.value.replace(/"/g, "'")}"     
+                    >
+                        ${attrValue.displayValue}
+                    </span>
+                </isloop>
+            </div>
+        <iselse/>
+            <!-- Attribute Values Drop Down Menu -->
+            <select class="custom-select form-control select-${attr.id}" id="${attr.id}-${loopState && loopState.count ? loopState.count : '1' }" ${ product.productType === "variant" && isBundle ? "disabled" : "" }>
+                <option value="${attr.resetUrl}">
+                    ${attr.displayName}
+                </option>
+                <isloop items="${attr.values}" var="attrValue">
+                    <option value="${attrValue.url}" data-attr-value="${attrValue.value.replace(/"/g, "'")}"
+                        ${!attrValue.selectable ? 'disabled' : ''}
+                        ${attrValue.selected ? 'selected' : ''}
+                    >
+                        ${attrValue.displayValue}
+                    </option>
+                </isloop>
+            </select>
+        </isif>
+        <!-- Size Chart -->
+        <isif condition="${product.variationAttributes && product.sizeChartId}">
+            <div class="row">
+                <div class="size-chart col-12">
+                    <isinclude template="product/components/sizeChart" />
+                    <iscomment>size chart modal</iscomment>
+                    <div class="modal fade size-chart-modal" id="" tabindex="-1" role="dialog" aria-labelledby="size-chart-modal">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button class="close pull-right">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </isif>
+    </isif>
+</div>

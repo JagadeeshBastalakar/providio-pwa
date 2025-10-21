@@ -1,0 +1,48 @@
+<iscontent type="text/html" charset="UTF-8" compact="true" />
+
+<isdecorate template="common/layout/page">
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addCss('/css/experience/storePage.css');
+        assets.addJs('/js/storePage.js');
+        assets.addJs('/js/search.js');
+    </isscript>
+    <div class="storepage" id="${pdict.page.ID}">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+                </div>
+            </div>
+            <div class="category-overview">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <h1 class="category-name">
+                            <isprint value="${pdict.categoryName}" />
+                        </h1>
+                        <div class="sub-heading">
+                            <isprint value="${pdict.subHeading}" />
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="description">
+                            <div class="content">
+                                <isprint value="${pdict.description}" />
+                            </div>
+                            <div class="more-less-button d-none">Read more...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <isprint value="${pdict.regions.top.setClassName(" col-12").render()}" encoding="off" />
+            </div>
+            <div class="row">
+                <isprint value="${pdict.regions.main.setClassName(" col-12").render()}" encoding="off" />
+            </div>
+            <div class="row">
+                <isprint value="${pdict.regions.bottom.setClassName(" col-12").render()}" encoding="off" />
+            </div>
+        </div>
+    </div>
+</isdecorate>

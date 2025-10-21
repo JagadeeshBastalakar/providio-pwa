@@ -1,0 +1,18 @@
+<isdecorate template="common/layout/page">
+    <iscomment> Content slots to display the data from marketing cloud</iscomment>
+    <div class="marketingcloud-personalization-mainbanner">
+        <isslot id="marketingcloud-personalization-mainbanner-recommendation" context="global" description="Personalization Recommendation" />
+    </div>
+    <div class="marketingcloud-personalization-sidebyside">
+        <isslot id="marketingcloud-personalization-sidebyside-recommendation" context="global" description="Personalization Recommendation" />
+    </div>
+    <div class="marketingcloud-personalization-product">
+        <isslot id="marketingcloud-personalization-product-recommendation" context="global" description="Personalization Recommendation" />
+    </div>
+    <div class="marketingcloud-personalization-content">
+        <isslot id="marketingcloud-personalization-content-recommendation" context="global" description="Personalization Recommendation" />
+    </div>
+    <div class="marketingcloud-personalization-next-best-offer">
+        <isslot id="marketingcloud-personalization-next-best-offer-recommendation" context="global" description="Personalization Recommendation" />
+    </div>
+</isdecorate>

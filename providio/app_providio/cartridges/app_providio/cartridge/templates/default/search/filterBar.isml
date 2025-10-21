@@ -1,0 +1,21 @@
+<ul class="mb-0">
+    <isloop items="${pdict.productSearch.selectedFilters}" var="refinement">
+        <isif condition="${refinement.type === 'color'}">
+            <li class="swatch-filter swatch-filter-${refinement.presentationId}">
+                <button data-href="${refinement.url}" class="btn remove-color-filter">
+                    &#x2715;
+                </button>
+            </li>
+        <iselse>
+        	<isif condition="${refinement.type !== 'category'}">
+	            <li class="filter-value">
+	                <span aria-hidden="true" class="filter-value-element">${refinement.displayValue}</span>
+	                <button data-href="${refinement.url}" class="btn remove-value-filter">
+	                    &#x2715; 
+	                </button>
+	            </li>
+            </isif>
+        </isif>
+    </isloop>
+</ul>
+

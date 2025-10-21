@@ -1,0 +1,6 @@
+node_modules/
+documentation/
+metadata/
+/cartridges/int_shipstation/cartridge/scripts/ordersExtract.js
+/cartridges/int_shipstation/cartridge/scripts/shipmentUpdate.js
+/cartridges/int_shipstation/cartridge/scripts/xmlError.js

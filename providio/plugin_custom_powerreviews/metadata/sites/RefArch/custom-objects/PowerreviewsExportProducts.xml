@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<custom-objects xmlns="http://www.demandware.com/xml/impex/customobject/2006-10-31">
+    <custom-object type-id="PowerreviewsExportProducts" object-id="powerreviewsFeedData">
+        <object-attribute attribute-id="description">Commission PowerReviews Feed Data Export</object-attribute>
+        <object-attribute attribute-id="exportAttributes">{&#13;
+"product_URL": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "ID",&#13;
+        "headerName": "product_URL"&#13;
+    },&#13;
+ "name": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "name",&#13;
+        "headerName": "name"&#13;
+    },&#13;
+	"description": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "longDescription",&#13;
+        "headerName": "description"&#13;
+    },&#13;
+	 "price": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "price",&#13;
+        "headerName": "price"&#13;
+    },&#13;
+	"image_link": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "image_link",&#13;
+        "headerName": "image_link"&#13;
+    },&#13;
+ "category": {&#13;
+        "attributeType": "custom",&#13;
+        "attributeId": "category1",&#13;
+        "headerName": "category"&#13;
+    },&#13;
+	"manufacturer_id": {&#13;
+        "attributeType": "system",&#13;
+        "attributeId": "manufacturerSKU",&#13;
+        "headerName": "manufacturer_id"&#13;
+    },&#13;
+	"brand": {&#13;
+        "attributeType": "system",&#13;
+        "attributeId": "brand",&#13;
+        "headerName": "brand"&#13;
+    },&#13;
+	 "page_id": {&#13;
+        "attributeType": "system",&#13;
+        "attributeId": "ID",&#13;
+        "headerName": "page_id"&#13;
+    },&#13;
+	"UPC":{&#13;
+       "attributeType": "system",&#13;
+        "attributeId": "UPC",&#13;
+        "headerName": "UPC"&#13;
+    },&#13;
+ "in_stock": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "availability",&#13;
+        "headerName": "in_stock"&#13;
+    },&#13;
+	 "page_id_variant": {&#13;
+        "attributeType": "dynamic",&#13;
+        "attributeId": "variant",&#13;
+        "headerName": "page_id_variant"&#13;
+    }&#13;
+}</object-attribute>
+    </custom-object>
+
+</custom-objects>

@@ -1,0 +1,121 @@
+<isinclude template="/components/modules" />
+<isset name="product" value="${pdict.product}" scope="page" />
+
+<div class="scorcher-deals">
+    <div class="scorcher-deals__inner container">
+        <div class="row">
+            <div class="scorcher-deals__cell col-lg-4 col-12">
+                <div class="scorcher-deals__badge">${Resource.msg('scorcher.badge.text', 'scorcher', '')}</div>
+                <div class="scorcher-deals__product-name">
+                    ${product.productName}
+                    <div class="scorcher-deals__header-attribute d-inline-block">
+                        <isinclude template="product/components/headerAttributes" />
+                    </div>
+                </div>
+                <div class="scorcher-deals__price">
+                    <span class="scorcher-deals__standard-msrp"> <span
+                            class="scorcher-deals__standard-price">${Resource.msgf('pd.dollars', 'pageDesigner', null, product.price.sales.value)}</span></span>
+                    <span class="scorcher-deals__sales-price">${Resource.msg('pd.now', 'pageDesigner', null)} <span
+                            class="scorcher-deals__sale-price">${Resource.msgf('pd.dollars', 'pageDesigner', null, pdict.product.scorcherPrice)}</span></span>
+                </div>
+                <div class="row scorcher-deals__cta">
+                    <div class="col-6 col-lg-12 col-xl-6 scorcher-deals__quantity-container">
+                        <label class="scorcher-deals__quantity-label"
+                            for="scorcher-deals-quantity">${Resource.msg('pd.quantity', 'pageDesigner', null)}</label>
+                        <!--<select id="scorcher-deals-quantity" class="scorcher-deals__quantity custom-select form-control custom-select">
+                            <isloop items="${product.quantities}" var="quantity">
+                                <option value="${quantity.value}"
+                                        <isif condition="${product.productType !== 'bundle'}">data-url="${quantity.url}"</isif>
+                                        ${quantity.selected ? 'selected' : ''}
+                                >
+                                    ${quantity.value}
+                                </option>
+                            </isloop>
+                        </select>-->
+                        <isif
+                            condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableCustomQuantitySelector')}">
+                            <div class="customQty">
+                                <div class="customqty-stepper">
+                                    <span class="qty-minus"><i class="fa fa-minus" aria-hidden="true"></i></span>
+                                    <input name="quantity" type="number" class="quantity-select" value="1" min="1"
+                                        data-qty="1" data-preqty="1" data-end="${product.customMaxOrderQuantity}"
+                                        data-url="${URLUtils.url('Product-Variation', 'pid', product.id)}"
+                                        pattern="[0-9]" id="scorcher-deals-quantity" />
+                                    <span class="qty-plus"><i class="fa fa-plus" aria-hidden="true"></i></span>
+                                </div>
+                            </div>
+                            <label
+                                class="customQtyMessage text-danger d-none">${product.availability.customQtyMessage}</label>
+                            <iselse>
+                                <select id="scorcher-deals-quantity"
+                                    class="scorcher-deals__quantity custom-select form-control custom-select">
+                                    <isloop items="${product.quantities}" var="quantity">
+                                        <option value="${quantity.value}" <isif
+                                            condition="${product.productType !== 'bundle'}">
+                                            data-url="${quantity.url}"
+                        </isif>
+                        ${quantity.selected ? 'selected' : ''}
+                        >
+                        ${quantity.value}
+                        </option>
+                        </isloop>
+                        </select></isif>
+                    </div>
+                    <div class="col-6 col-lg-12 col-xl-6 scorcher-deals__button-container">
+                        <div class="scorcher-deals__tooltip-container text-lg-left text-xl-right mt-lg-3 mt-xl-0">
+                            <a href="#" class="scorcher-deals__tooltip info-icon" data-toggle="tooltip"
+                                title="${pdict.toolTip ? pdict.toolTip : ''}">
+                                <span class="alert-circle"></span> ${Resource.msg('pd.scorchertip', 'pageDesigner', null)}
+                                <span class="tooltip d-none">
+                                    <iscontentasset aid="scorcher-deals-tooltip" /></span>
+                            </a>
+                        </div>
+                        <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+                        <button class=" btn btn-primary scorcher scorcher-deals__button" data-pid="${product.id}"
+                            ${!product.readyToOrder || !product.available ? "disabled" : ""}>${Resource.msg('pd.addtobag', 'pageDesigner', null)}</button>
+                    </div>
+                </div>
+                <div class="scorcher-deals__timer-container">
+                    <div class="scorcher-deals__timer-inner">
+
+                        <div class="scorcher-deals__next-deal-in">${Resource.msg('pd.nextdealin', 'pageDesigner', null)}
+                        </div>
+                        <div class="scorcher-deals__timer" data-endtime="${pdict.scorcher.endTime}">
+                            <span class='minutesNumber'></span>
+                            <span class='minutesLabel'>${Resource.msg('pd.minuteslabel', 'pageDesigner', null)}</span>
+                            <span class='secondsNumber'></span>
+                            <span class='secondsLabel'>${Resource.msg('pd.secondsLabel', 'pageDesigner', null)}</span>
+                        </div>
+                    </div>
+                    <div class="scorcher-deals__progress-bar-container">
+                        <div class="progress">
+                            <div id="scorcher-timer" class="progress-bar scorcher-deals__progress-bar"
+                                role="progressbar" style="width: 100%" aria-valuenow="0" aria-valuemin="0"
+                                aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scorcher-deals__cell col-lg-4 col-12">
+                <div class="scorcher-deals__product-image-container">
+                    <img class="scorcher-deals__product-image" src="${product.images.large[0].url}"
+                        alt="${product.productName}" title="${product.productName}" />
+                </div>
+                <div class="scorcher-deals__details-product-name">${product.productName}
+                </div>
+                <isinclude template="scorchers/components/scorcherMainAttributes" />
+            </div>
+            <div class="scorcher-deals__cell col-lg-4 col-12">
+                <div class="scorcher-deals__description">
+                    <div class="scorcher-deals__description-title">${Resource.msg('pd.description', 'pageDesigner', null)}</div>
+                    <div class="scorcher-deals__description-content">
+                        <isprint value="${product.shortDescription}" encoding="off" />
+                    </div>
+                </div>
+                <div class="scorcher-deals__ad-image-container">
+                    <iscontentasset aid="scorcher-deals-badge" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

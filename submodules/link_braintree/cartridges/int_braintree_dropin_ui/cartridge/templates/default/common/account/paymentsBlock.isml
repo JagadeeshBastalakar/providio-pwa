@@ -1,0 +1,8 @@
+<isif condition="${pdict.braintree && pdict.braintree.dropinConfigs &&
+    (pdict.braintree.dropinConfigs.vaultModeEnabled ||
+    !pdict.braintree.dropinConfigs.vaultModeEnabled && 
+    pdict.braintree.dropinConfigs.isSavedVisibleDropinPaymentMethods)}">
+    <div class="js-dropin-account-step">
+        <isinclude template="common/dropinui"/>
+    </div>
+</isif>

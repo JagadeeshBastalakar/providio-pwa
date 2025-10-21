@@ -1,0 +1,46 @@
+<isdecorate template="common/layout/page">
+    <isset name="paymentProvider" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('paymentProvider')}" scope="page" />
+    <isscript>
+        var assets = require('*/cartridge/scripts/assets.js');
+        assets.addJs('/js/paymentInstruments.js');
+        assets.addCss('/css/account/payment.css');
+        assets.addJs('/js/myAccount.js');
+        /* //disabling Adyen
+        if (paymentProvider && paymentProvider == 'adyen') {
+            assets.addCss('/css/adyenCss.css');
+            assets.addJs('/js/adyenAccount.js');
+        }
+        */
+    </isscript>
+    <div class="hero slant-down account-image">
+        <h1 class="page-title">${Resource.msg('page.heading.payments','payment',null)}</h1>
+    </div>
+    <div class="container">
+        <!---Breadcrumbs--->
+        <isinclude template="components/breadcrumbs/pageBreadcrumbs"/>
+        <div class="row justify-content-center">
+            <div class="col-sm-8 col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <isif condition="${pdict.UUID}">
+                            <h2>${Resource.msg('label.payment.editpayment','payment',null)}</h2>
+                        <iselse>
+                            <h2>${Resource.msg('label.payment.addnewpayment','payment',null)}</h2>
+                        </isif>
+                    </div>
+                    <div class="card-body">
+                        <isif condition="${paymentProvider && paymentProvider == 'adyen'}">
+                            <isinclude template="account/payment/adyenPaymentForm"/>
+                        <iselseif condition="${paymentProvider == 'stripe'}" />
+                            <isinclude template="account/payment/stripePaymentForm"/>
+                        <iselseif condition="${paymentProvider == 'cybersource'}" />
+                            <isinclude template="account/payment/cybersourcePaymentForm"/>
+                        <iselse>
+                            <isinclude template="account/payment/paymentForm"/>
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</isdecorate>

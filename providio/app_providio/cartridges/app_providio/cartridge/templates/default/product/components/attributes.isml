@@ -1,0 +1,43 @@
+<isscript>
+    var features = pdict.product.customProps && pdict.product.customProps.features;
+    var productFeatures;
+    if(features){
+        productFeatures = features.split('|');
+    }
+</isscript>
+<isif condition="${productFeatures && productFeatures.length > 0}">
+    <div class="col-sm-12 col-md-8 col-lg-9 value content">
+        <h3 class="attribute-name">
+            ${Resource.msg('label.features', 'product', null)}
+        </h3>
+        <isloop items="${productFeatures}" var="features">
+            <ul>
+                <li class="attribute-values">
+                    ${features}
+                </li>
+            </ul>
+        </isloop>
+    </div>
+</isif>
+<isif condition="${product.attributes && product.attributes.length}">
+    <div class="col-sm-12 col-md-8 col-lg-9 value content"
+        id="collapsible-attributes-${loopState && loopState.count ? loopState.count : '1'}">
+        <h3 class="attribute-name">
+            ${Resource.msg('label.specifications', 'product', null)}
+        </h3>
+        <isloop items="${product.attributes}" var="attrGroup">
+            <isif condition="${attrGroup.ID !== 'mainAttributes'}">
+                <ul>
+                    <isloop items="${attrGroup.attributes}" var="attr">
+                        <li class="attribute-values">
+                            ${attr.label}:
+                            <isloop items="${attr.value}" var="value">
+                                ${value}
+                            </isloop>
+                        </li>
+                    </isloop>
+                </ul>
+            </isif>
+        </isloop>
+    </div>
+</isif>

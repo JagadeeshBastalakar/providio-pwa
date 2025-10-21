@@ -1,0 +1,12 @@
+{
+    "name": "Scorcher Deal",
+    "description": "This is the first component shown on the Scorcher Deals Page",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "desktopLayout",
+            "attribute_definitions": []
+        }
+    ],
+    "region_definitions": []
+}

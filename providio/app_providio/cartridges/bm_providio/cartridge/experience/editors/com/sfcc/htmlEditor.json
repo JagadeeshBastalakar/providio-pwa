@@ -1,0 +1,15 @@
+{
+    "name": "Accelerator HTML Editor",
+    "description": "Displays an HTML Editor",
+    "resources": {
+        "scripts": [
+            "https://code.jquery.com/jquery-3.3.1.min.js",
+            "https://cdnjs.cloudflare.com/ajax/libs/Trumbowyg/2.27.3/trumbowyg.min.js",
+            "/experience/editors/com/sfcc/htmlEditor.js"
+        ],
+        "styles": [
+            "https://cdnjs.cloudflare.com/ajax/libs/Trumbowyg/2.27.3/ui/trumbowyg.min.css",
+            "/experience/css/customHtmlEditor.css"
+        ]
+    }
+}

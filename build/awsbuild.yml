@@ -1,0 +1,18 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+
+  build:
+    commands:
+      # Environment Variables
+      - BUILD_NAME=pv_${CODEBUILD_BUILD_NUMBER}_$(date +"%d%m%Y")
+      - cd $CODEBUILD_SRC_DIR/build
+      - npm install
+      - npm run deploy -- --buildName=$BUILD_NAME --instance=$INSTANCE --certInstance=$CERT_INSTANCE  --clientId=$API_KEY --clientSecret=$API_SECRET --p12Password=$P12_Password --environment=$ENVIRONMENT
+
+  post_build:
+    commands:
+      - echo Build completed

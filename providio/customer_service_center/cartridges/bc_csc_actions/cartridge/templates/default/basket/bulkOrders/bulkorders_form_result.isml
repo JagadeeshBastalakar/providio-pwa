@@ -1,0 +1,12 @@
+<!--- TEMPLATENAME: bulkOrders/bulkorders_form_result.isml --->
+
+<isif condition="${address != null}">
+    </br>
+    <b>
+        <isprint value="${address.getFullName()}" /></b><br />
+    <isprint value="${address.getAddress1()}" /><br />
+    <isprint value="${address.getPostalCode()}" /> <b>
+        <isprint value="${address.getCity()}" /></b></b><br /><br />
+    Gift Message : <isprint value="${shipment && shipment.getGiftMessage()}">
+</isif>
+<hr />

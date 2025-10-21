@@ -1,0 +1,109 @@
+<div class="modal fade country-selector-modal" id="countrySelector" tabindex="-1" role="dialog"
+    aria-labelledby="Country Selector">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content form">
+            <div class="modal-header">
+                <iscomment>
+                    <h2 class="modal-title">${Resource.msg('page.title.editname', 'account', null)}</h2>
+                </iscomment>
+                <button type="button" class="close pull-right" data-dismiss="modal">
+                    <span aria-hidden="true">&times;</span>
+                    <span class="sr-only"> </span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <h3 class="heading-text">${Resource.msg('label.choose.your.country', 'common', null)}</h3>
+                <div class="heading-subtext">${Resource.msg('label.choose.your.delivery', 'common', null)}</div>
+                <hr class="border" />
+                <form class="chooseYourCountryRegion">
+                    <div class="countryRegion-block">
+                        <span class="countryLanguageField">${Resource.msg('label.region', 'common', null)}</span>
+                        <div class="select-menu form-group region-select"
+                            data-href="${URLUtils.url('Home-UpdateCountriesList')}">
+                            <div class="select-btn form-control region-btn">
+                                <div class="Regional">
+                                    <isif
+                                        condition="${!empty(pdict.defaultRegionSelectedCO) && pdict.defaultRegionSelectedCO && pdict.defaultRegionSelectedCO.region}">
+                                        <button class="sBtn-text selected"
+                                            data-regioncode="${pdict.defaultRegionSelectedCO.region}" type="button"
+                                            role="button">${!empty(pdict.defaultRegionSelectedCO) && pdict.defaultRegionSelectedCO && pdict.defaultRegionSelectedCO.displayName}</button>
+                                    </isif>
+                                </div>
+                            </div>
+
+                            <ul class="options">
+                                <isloop items="${pdict.RegionalList}" var="RegionalList">
+                                    <li class="option" role="presentation" data-regioncode="${RegionalList.region}">
+                                        <button type="button" role="button"
+                                            class="option-text">${RegionalList.displayName}</button>
+                                    </li>
+                                </isloop>
+                            </ul>
+                        </div>
+                        <span class="countryLanguageField">${Resource.msg('label.country', 'common', null)}</span>
+                        <div class="countrylanguage">
+                            <div class="select-menu form-group country-select ${!empty(pdict.allCountriesList) && pdict.allCountriesList.length == 1 ? 'defaultLanguage' : ''}"
+                                data-href="${URLUtils.url('Home-UpdateLanguageList')}">
+                                <div class="select-btn form-control country-btn">
+                                    <div class="country">
+                                        <button class="sBtn-text selected" data-flagurl="${!empty(pdict.flagUrl)}"
+                                            data-countrycode="${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultCountrySelectedCO.custom
+                                                              .countryCode}" type="button"
+                                            role="button">${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultCountrySelectedCO.custom
+                                                          .countryName}</button>
+                                    </div>
+                                </div>
+
+                                <ul class="options">
+                                    <isloop items="${pdict.allCountriesList}" var="Country">
+                                        <li class="option" role="presentation"
+                                            data-flagurl="${'flagUrl' in Country.custom && Country.custom.flagUrl ? Country.custom.flagUrl.absURL : ''}"
+                                            data-countrycode="${Country.custom.countryCode}">
+                                            <button type="button" role="button"
+                                                class="option-text">${Country.custom.countryName}</button>
+                                        </li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                            <span class="countryLanguageField">${Resource.msg('label.language', 'common', null)}</span>
+                            <div
+                                class="select-menu form-group language-select ${!empty(pdict.allCountriesList) && pdict.allLanguagesList.length == 1 ? 'defaultLanguage' : ''}">
+                                <div class="select-btn form-control language-btn">
+                                    <div class="language">
+                                        <button class="sBtn-text selected" data-languagecode="${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultLanguageSelectedCO
+                                                                                              .custom.languageCode}"
+                                            type="button" role="button">${!empty(pdict.defaultCountrySelectedCO) && pdict.defaultCountrySelectedCO.custom && pdict.defaultLanguageSelectedCO
+                                                                        .custom.languageName}</button>
+                                    </div>
+                                </div>
+
+                                <ul class="options">
+                                    <isloop items="${pdict.allLanguagesList}" var="Language">
+                                        <li class="option" role="presentation"
+                                            data-languagecode="${Language.custom.languageCode}">
+                                            <button type="button" role="button"
+                                                class="option-text">${Language.custom.languageName}</button>
+                                        </li>
+                                    </isloop>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-error-message text-danger d-none">
+                            ${Resource.msg('error.message.invalid', 'forms', null)}</div>
+                        <div class="countryRegion-btn-block">
+                            <button id="countryRegion-submit" data-href="${URLUtils.url('Home-SetLocale')}"
+                                data-url="${URLUtils.url('Home-UpdateSite')}" type="button"
+                                class="btn btn-primary btn-block">
+                                ${Resource.msg('button.save', 'account', null)}
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-block cancel">
+                                ${Resource.msg('button.cancel', 'account', null)}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

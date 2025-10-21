@@ -1,0 +1,21 @@
+{
+	"clients": [
+		{
+			"client_id": "5d5667fb-1401-43f0-8277-9df51aaf6ea8",
+			"permissions": [
+				{
+					"path": "/cartridges",
+					"operations": [
+						"read_write"
+					]
+				},
+				{
+					"path": "/impex",
+					"operations": [
+						"read_write"
+					]
+				}
+			]
+		}
+	]
+}

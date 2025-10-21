@@ -1,0 +1,25 @@
+<p class="line-item-price-info qty-label"><label for="quantity-${lineItem.UUID}">${Resource.msg('field.selectquantity', 'cart', null)}</label></p>
+<div class="quantity-form customqty-stepper">
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableCustomQuantitySelector')}">
+        <span class="qty-minus"><i class="fa fa-minus" aria-hidden="true"></i></span>
+        <input name="quantity" type="number" data-uuid="${lineItem.UUID}" class="quantity cartCustomQty"
+            value="${StringUtils.formatInteger(lineItem.quantity)}" data-pid="${lineItem.id}"
+            name="quantity-${lineItem.UUID}" min="1" data-qty="1" data-action="${pdict.actionUrls.updateQuantityUrl}"
+            data-pre-select-qty="${lineItem.quantity}" pattern="[0-9]" id="quantity-${lineItem.UUID}"/>
+        <span class="qty-plus"><i class="fa fa-plus" aria-hidden="true"></i></span>
+        <iselse>
+            <select class="form-control quantity custom-select" data-uuid="${lineItem.UUID}" data-pid="${lineItem.id}"
+                data-action="${pdict.actionUrls.updateQuantityUrl}" data-pre-select-qty="${lineItem.quantity}"
+                id="quantity-${lineItem.UUID}" name="quantity-${lineItem.UUID}"
+                aria-label="quantity: ${StringUtils.formatInteger(lineItem.quantity)}">
+                <isloop begin="${lineItem.quantityOptions.minOrderQuantity}"
+                    end="${lineItem.quantityOptions.maxOrderQuantity}" status="status">
+                    <isif condition="${lineItem.quantity === status.index}">
+                        <option selected>${status.index}</option>
+                    <iselse/>
+                        <option>${status.index}</option>
+                    </isif>
+                </isloop>
+            </select>
+    </isif>
+</div>

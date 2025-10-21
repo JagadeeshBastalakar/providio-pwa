@@ -1,0 +1,48 @@
+
+.plp-pd-product-tile {
+    .product {
+        margin: auto;
+    }
+
+    .image-container {
+        .wishlistTile,
+        .quickview {
+            display: none;
+        }
+    }
+}
+
+.slick-slide {
+    height: auto;
+    margin: 1px;
+}
+
+.slick-arrow {
+    background: var(--color-white);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-family: "FontAwesome";
+    font-size: 1.5rem;
+    color: var(--colo-primary);
+
+    &:hover {
+        background: var(--color-white);
+    }
+
+    &.slick-prev {
+        left: 4%;
+
+        &::after {
+            content: '\f053 ';
+        }
+    }
+
+    &.slick-next {
+        right: 4%;
+
+        &::after {
+            content: '\f054 ';
+        }
+    }
+}

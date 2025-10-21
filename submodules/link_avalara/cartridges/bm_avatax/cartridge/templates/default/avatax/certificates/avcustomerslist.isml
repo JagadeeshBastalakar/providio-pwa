@@ -1,0 +1,118 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avalara | Manage Exemption Certificates</title>
+
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+    <isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+    <isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+
+    <link rel="stylesheet"
+        href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/datatables.min.css')}">
+
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/buttons.datatables.min.css')}">
+
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/avacustomers.css')}" />
+
+</head>
+
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8" />
+    <isinclude template="inc/Modules" />
+
+    <isset name="TOP_URL"
+        value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', pdict.CurrentMenuItemId)}"
+        scope="page" />
+
+    <isbreadcrumb name1="${pdict.mainmenuname}" url1="${TOP_URL}" name2="${pdict.menuname}"
+        name3="${pdict.moduleTitle || pdict.mainmenuname}" />
+
+    <div id="main-pane" class="main-pane" data-ajax="false" data-img="${URLUtils.staticURL('/icons/spinner.gif')}">
+        <!-- errors -->
+        <isif condition="${!!pdict.errormsg}">
+            <!-- or any other useful error condition -->
+            <table border="0" cellspacing="0" cellpadding="4" width="100%" class="error_box n s e w">
+                <tr valign="top">
+                    <td class="error_icon top e">
+                        <img src="${URLUtils.webRoot()}/images/error.gif" width="16" height="15" alt="" border="0" />
+                    </td>
+                    <td class="error top" width="100%">
+                        <p>
+                            Error:
+                            <isprint value="${pdict.errormsg}" />
+                            <br />
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        <iselse/>
+            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                    <td width="100%" class="w e s table_title">${pdict.moduleTitle || pdict.mainmenuname}</td>
+                </tr>
+
+                <tr>
+                    <td class="w e s">
+                        <img src="/on/demandware.static/Sites-Site/-/default/vbb6ced9dcf76be8340a5f0be590d1bfce47e377f/images/space.gif"
+                            width="1" height="2" alt="" border="0">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td valign="top" class="table_title_description w e s">
+                        <p>This table contains a list of all the existing customers on Business Manager and their profile details. 
+                        </p>
+                        <p>
+                            Select a particular customer number to view certificate and profile details.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+
+            <isscript>
+			var settings = pdict.settings;
+		</isscript>
+            <div id="main-area" class="main-area">
+                <table id="customers-table" class="customers-table display">
+                    <thead>
+                        <th>Customer No.</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Customer Since</th>
+                    </thead>
+                    <tbody>
+                        <isloop items="${pdict.customersList}" var="customer" status="loopstatus">
+                            <tr>
+                                <td>
+                                    <a href="${URLUtils.https('AVCertificates-ShowCustomer', 'uuid', customer.UUID, 'menuname', pdict.menuname, 'mainmenuname', pdict
+                                             .mainmenuname, 'currentMenuItemId', pdict.currentMenuItemId)}"
+                                        class="customer-id" id="customer-id">${customer.customerNo}
+                                    </a>
+                                </td>
+                                <td>${customer.lastName || ''}, ${customer.firstName || ''}</td>
+                                <td>${customer.email || '-'}</td>
+                                <td>${customer.creationDate || '-'}</td>
+                            </tr>
+                        </isloop>
+                    </tbody>
+                </table>
+            </div>
+    </div>
+    <iscomment> To display modals </iscomment>
+    <div id="dummy-div" class="dummy-div"></div>
+
+    </isif>
+</isdecorate>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"
+    integrity="sha512-hktawXAt9BdIaDoaO9DlLp6LYhbHMi5A36LcXQeHgVKUH6kJMOQsAtIw2kmQ9RERDpnSTlafajo6USh9JUXckw=="
+    crossorigin="anonymous"></script>
+<script src="${URLUtils.staticURL('/js/jquery-ui.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.buttons.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/notify.min.js')}"></script>
+<script src="${URLUtils.staticURL('/js/avacustomers.js')}"></script>

@@ -1,0 +1,53 @@
+<div class="card">
+	<div class="card-body">
+	    <div class="account-header">
+	        <h2 class="pull-left">${Resource.msg('label.addressbook','account',null)}</h2>
+	        
+	        <div class="profile-links">
+	        	<isif condition="${pdict.account.preferredAddress}">
+		            <a href="${URLUtils.url('Address-List')}" class="mr-2 mr-sm-3 btn btn-outline-primary" aria-label="${Resource.msg('label.addressbook.viewaddress','account',null)}">${Resource.msg('link.view','account',null)}</a>
+		        </isif>
+	        	<a href="${URLUtils.url('Address-AddAddress')}" class="pull-right btn btn-primary" aria-label="${Resource.msg('label.addressbook.addnewaddress','account',null)}">${Resource.msg('link.addnew','account',null)}</a>
+	        </div>
+	    </div>
+	    <isif condition="${pdict.account.preferredAddress}">
+		    <div>
+		
+		        <div><span class="dashboard-cards-block-title">${pdict.account.preferredAddress.address.ID}</span> (${Resource.msg('label.addressbook.defaultaddress','account',null)})</div>
+		        
+			<div>
+					<isif condition="${!empty(pdict.account.preferredAddress.address.firstName)}">
+						${pdict.account.preferredAddress.address.firstName}&nbsp;
+					</isif>
+					 <isif condition="${!empty(pdict.account.preferredAddress.address.lastName)}" />
+						${pdict.account.preferredAddress.address.lastName}
+					</isif>
+			</div>
+
+		        <div>
+				<isif condition="${!empty(pdict.account.preferredAddress.address.address1)}">
+						${pdict.account.preferredAddress.address.address1}&nbsp;
+				</isif></div>
+		        <div>
+					<isif condition="${!empty(pdict.account.preferredAddress.address.city)}">
+						${pdict.account.preferredAddress.address.city},&nbsp;
+					</isif>
+					<isif condition="${!empty(pdict.account.preferredAddress.address.stateCode) && pdict.account.preferredAddress.address.stateCode != 'N/A'}">
+						${pdict.account.preferredAddress.address.stateCode}&nbsp;
+					</isif>
+					<isif condition="${!empty(pdict.account.preferredAddress.address.postalCode) && pdict.account.preferredAddress.address.postalCode != 'N/A'}">
+						${pdict.account.preferredAddress.address.postalCode}&nbsp;
+					</isif>
+					<isif condition="${!empty(pdict.account.preferredAddress.address.countryCode)}">
+					        ${pdict.account.preferredAddress.address.countryCode.value}&nbsp;
+					</isif>
+				</div>
+		        <div>
+				<isif condition="${!empty(pdict.account.preferredAddress.address.phone)}">
+						${pdict.account.preferredAddress.address.phone}
+					</isif>
+				</div>
+		    </div>
+	    </isif>
+    </div>
+</div>

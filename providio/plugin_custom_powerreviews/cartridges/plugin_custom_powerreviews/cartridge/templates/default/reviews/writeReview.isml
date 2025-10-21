@@ -1,0 +1,12 @@
+<isdecorate template="common/layout/page">
+
+    <iscomment>
+    This template is used to get write a review form form Power reviews.
+    Based on below div ID "pr-write", write a review form will appear
+    </iscomment>
+
+    <div class="pr-custom-write-review-form">
+        <div id="pr-write"></div>
+    </div>
+
+</isdecorate>

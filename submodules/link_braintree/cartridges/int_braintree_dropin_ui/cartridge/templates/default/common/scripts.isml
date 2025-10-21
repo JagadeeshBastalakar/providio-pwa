@@ -1,0 +1,20 @@
+<script>//common/scripts.isml</script>
+<isscript>
+    var prefs = require('*/cartridge/config/braintreePreferences');
+    var assets = require('*/cartridge/scripts/assets.js');
+
+    assets.addJs(prefs.clientSdkDropinUrl);
+    assets.addJs(prefs.clientSdk3ClientUrl);
+    assets.addJs(prefs.clientSdk3ApplePayUrl);
+    assets.addJs('/js/int_braintree_dropin_ui.min.js');
+    assets.addCss('/css/braintreeDropin.css');
+</isscript>
+
+<script>//common/scripts.isml</script>
+<script defer type="text/javascript" src="${URLUtils.staticURL('/js/main.js')}"></script>
+<isloop items="${ require('*/cartridge/scripts/assets.js').scripts }" var="script">
+    <script defer type="text/javascript" src="${script.src}"
+        <isif condition="${script.integrity != null}">integrity="${script.integrity}" crossorigin="anonymous"></isif>
+        >
+    </script>
+</isloop>

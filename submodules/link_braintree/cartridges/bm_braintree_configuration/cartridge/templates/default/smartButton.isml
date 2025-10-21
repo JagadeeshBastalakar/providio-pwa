@@ -1,0 +1,74 @@
+<div class="row">
+    <form class="col-6" id="smartbutton-config-form" action="${URLUtils.url('PaypalConfig-SaveSmartButton')}"
+        data-smart-styles="${pdict.savedSmartStyles}">
+        <div class="alert alert-success ${pdict.savedSBLocation ? 'show' : 'fade'}" id="smart-button-alert-message" role="alert">
+            <isif condition="${pdict.savedSBLocation}">
+                 <h5>${Resource.msgf('smartbutton.saved.title', 'braintreebmconfiguration', null, pdict.savedSBLocation)} </h5>
+            </isif>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-6">
+                    <h3><span class="badge badge-secondary">${Resource.msgf('smartbutton.locationbutton.title', 'braintreebmconfiguration', null)}</span><h3>
+                <select class="form-control" name="location" id="location_button">
+                    <option>${Resource.msgf('smartbutton.locationbutton.option.billing', 'braintreebmconfiguration', null)}</option>
+                    <isif condition="${pdict.cartButtonEnabled}">
+                        <option>${Resource.msgf('smartbutton.locationbutton.option.cart', 'braintreebmconfiguration', null)}</option>
+                    </isif>
+                    <isif condition="${pdict.minicartButtonEnabled}">
+                        <option>${Resource.msgf('smartbutton.locationbutton.option.minicart', 'braintreebmconfiguration', null)}</option>
+                    </isif>
+                    <isif condition="${pdict.pdpButtonEnabled}">
+                        <option>${Resource.msgf('smartbutton.locationbutton.option.pdp', 'braintreebmconfiguration', null)}</option>
+                    </isif>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-6">
+                <label for="color_button">${Resource.msgf('smartbutton.color.title', 'braintreebmconfiguration', null)}</label>
+                <select class="form-control" name="color" id="color_button">
+                    <option>${Resource.msgf('smartbutton.color.option.gold', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.color.option.blue', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.color.option.black', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.color.option.white', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.color.option.silver', 'braintreebmconfiguration', null)}</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-6">
+                <label for="shape_button">${Resource.msgf('smartbutton.shape.title', 'braintreebmconfiguration', null)}</label>
+                <select class="form-control" name="shape" id="shape_button">
+                    <option>${Resource.msgf('smartbutton.shape.option.rect', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.shape.option.pill', 'braintreebmconfiguration', null)}</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-6">
+                <label for="label">${Resource.msgf('smartbutton.label.title', 'braintreebmconfiguration', null)}</label>
+                <select class="form-control" name="label" id="label">
+                    <option>${dw.web.Resource.msgf('smartbutton.label.option.checkout', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.label.option.paypal', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.label.option.pay', 'braintreebmconfiguration', null)}</option>
+                </select>
+            </div>
+        </div>
+         <div class="form-row">
+            <div class="form-group col-6">
+                <label for="size">${Resource.msgf('smartbutton.size.title', 'braintreebmconfiguration', null)}</label>
+                 <div class="alert alert-info" role="alert">
+                    ${Resource.msg('smartbutton.size.alert.message', 'braintreebmconfiguration', null)}
+                </div>
+                <select class="form-control" name="size" id="size">
+                    <option>${Resource.msgf('smartbutton.size.option.small', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.size.option.medium', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.size.option.large', 'braintreebmconfiguration', null)}</option>
+                    <option>${Resource.msgf('smartbutton.size.option.responsive', 'braintreebmconfiguration', null)}</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">${Resource.msgf('smartbutton.button.title', 'braintreebmconfiguration', null)}</button>
+    </form>
+    <div class="paypal-cart-button col-6"></div>
+</div>

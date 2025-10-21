@@ -1,0 +1,31 @@
+<div class="modal fade" id="deleteMyDataModal" tabindex="-1" role="dialog" aria-labelledby="deleteMyDataModal">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content form">
+			<div class="modal-header">
+				<h2 class="modal-title ">${Resource.msg('account.gdpr.deletedata.label','account',null)}</h2>
+				<button type="button" class="close delete-my-data-btn" data-dismiss="modal" aria-label="Close" data-href="${URLUtils.url('Account-DeleteData')}#DeleteMyData">
+						<span class="btn-close" aria-hidden="true">&times;</span>
+				</button>
+			</div>
+
+			<div class="modal-body">
+				<form class="deleteMyData" action="${URLUtils.url('Account-DeleteData')}#DeleteMyData" method="GET">
+					<input type="hidden" name="action" value="delete-submit">
+					<p class="delete-my-data">
+						<label class="form-control-label" for="delete-my-data">
+							${Resource.msg('delte.data.user.confirmation','account',null)}
+						</label>
+					</p>
+					<div class="delete-my-data-btn-block">
+						<button id="delete-submit" type="submit" value="" class="btn btn-primary">
+							${Resource.msg('account.gdpr.deletedata.label','account',null)}
+						</button>
+						<button type="button" class="btn btn-outline-primary cancel">
+							${Resource.msg('button.cancel','account',null)}
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

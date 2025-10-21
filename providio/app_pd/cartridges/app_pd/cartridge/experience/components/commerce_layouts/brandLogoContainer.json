@@ -1,0 +1,51 @@
+{
+    "name": "Brand Logo Container",
+    "description": "Brand Logo container",
+    "group": "commerce_layouts",
+    "attribute_definition_groups": [
+        {
+            "id": "brandLogoSpacing",
+            "name": "Brand Logo Spacing Settings",
+            "attribute_definitions":[
+                {
+                    "id": "topPadding",
+                    "name": "Top Padding",
+                    "description": "Top Padding for the container.",
+                    "type": "enum",
+                    "values": ["topP_20", "topP_40"],
+                    "required": false
+                },
+                {
+                    "id": "bottomPadding",
+                    "name": "Bottom Padding",
+                    "description": "Bottom padding for the container.",
+                    "type": "enum",
+                    "values": ["bottomP_20", "bottomP_40"],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "brandLogoContainer",
+            "name": "Brand Logo Container",
+            "description": "This is the outer container of the brand logo",
+            "attribute_definitions": [
+                {
+                    "id": "brandLogoMainHeading",
+                    "name": "Brand Logo Main Heading",
+                    "description": "This Main Heading",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        }
+    ],
+
+    "region_definitions": [
+        {
+            "id":"tile",
+            "name":"Tile",
+            "component_type_exclusions": []
+        }
+    ]
+}

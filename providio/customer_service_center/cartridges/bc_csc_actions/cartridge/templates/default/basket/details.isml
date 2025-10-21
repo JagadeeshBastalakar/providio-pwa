@@ -1,0 +1,50 @@
+<!--- TEMPLATENAME: details.isml --->
+<isdecorate template="pt_csc.isml">
+    <isloop items = "${pdict.basket.shipments}" var="shipment">
+        <h3>${shipment.ID}</h3>
+        <isloop items="${shipment.productLineItems}" var="lineItem">
+            <div class="title_container">
+                <div class="title_row">
+                    <span class="item_title">${Resource.msgf('csc.product.id.title', 'csc', null, lineItem.productName)}</span>
+                </div>
+                <isif condition="${lineItem.custom.customBoxItems}">
+                    <div class="custombox_list_row">
+                        <span class="item_title">${Resource.msg('csc.product.custombox.list.title', 'csc', null)}</span>
+                        <ul>
+                            <isset name="customBoxHelper" value="${require('*/cartridge/scripts/helpers/customBoxHelper')}" scope="page"/>
+                            <isloop items="${customBoxHelper.createCustomBoxProductLineItemArray(lineItem.custom.customBoxItems)}" var="customBoxItem">
+                                <li><span class="items_details">${Resource.msgf('csc.custombox.details', 'csc', null, customBoxItem.Name, customBoxItem.Quantity)}</span></li>
+                            </isloop>
+                        </ul>
+                    </div>
+                </isif>
+                <isif condition="${lineItem.custom.ribbonItem}">
+                    <div class="custombox_list_row">
+                        <span class="item_title">${Resource.msg('csc.product.ribbon', 'csc', null)}</span>
+                        <ul>
+                            <span class="items_details">${lineItem.custom.ribbonItem}</span>
+                        </ul>
+                    </div>
+                </isif>
+                <isif condition="${lineItem.custom.transferSheet1}">
+                    <div class="custombox_list_row">
+                        <span class="item_title">${Resource.msg('csc.product.transfersheet1', 'csc', null)}</span>
+                        <ul>
+                            <span class="items_details">${lineItem.custom.transferSheet1}</span>
+                        </ul>
+                    </div>
+                </isif>
+                <isif condition="${lineItem.custom.transferSheet2}">
+                    <div class="custombox_list_row">
+                        <span class="item_title">${Resource.msg('csc.product.transfersheet2', 'csc', null)}</span>
+                        <ul>
+                            <span class="items_details">${lineItem.custom.transferSheet2}</span>
+                        </ul>
+                    </div>
+                </isif>
+            </div>
+            <hr/>
+        </isloop>
+        <div class="divider"></div>
+    </isloop>
+</isdecorate>

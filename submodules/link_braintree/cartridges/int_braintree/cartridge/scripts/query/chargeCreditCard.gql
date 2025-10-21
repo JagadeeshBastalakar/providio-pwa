@@ -1,0 +1,8 @@
+mutation ChargeCreditCard ($input: ChargeCreditCardInput!) {
+    chargeCreditCard (input: $input) {
+        clientMutationId
+        transaction {
+            ...transactionFields
+        }
+    }
+}

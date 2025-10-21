@@ -1,0 +1,64 @@
+{
+    "name": "four tile container single tile",
+    "description": "Category tile",
+    "group": "commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "ourDepartmentTile",
+            "name": "Our Department Tile",
+            "description": "This is the category tile",
+            "attribute_definitions": [
+                {
+                    "id": "categoryImage",
+                    "name": "Category Image",
+                    "description": "This is the image of category",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageAltTag",
+                    "name": "Image Alt Tag",
+                    "description": "This is the title of the Badge display on the tile image.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "titleBadge",
+                    "name": "Title Badge",
+                    "description": "This is the title of the Badge display on the tile image.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "categoryTitle",
+                    "name": "Category Title",
+                    "description": "This is the title of the category (Max limit 20 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "categoryDescription",
+                    "name": "Category Description",
+                    "description": "This is the description of the category (Max limit 80 characters)",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "categoryCTAText",
+                    "name": "Category CTA Text",
+                    "description": "This is the CTA text of the category",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "categoryCTALink",
+                    "name": "Category CTA Link",
+                    "description": "This is the CTA link of the category",
+                    "type": "url",
+                    "required": false
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

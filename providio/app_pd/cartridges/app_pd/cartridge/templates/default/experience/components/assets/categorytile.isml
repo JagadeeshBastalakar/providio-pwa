@@ -1,0 +1,21 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/categorytile.css');
+    assets.addCss('/css/component.css');
+</isscript>
+
+<figure class="component-figure">
+    <div class="category-tile" <isif condition="${pdict.text_alignment === 'center'}">style="text-align: center"</isif>>
+        <a class="category-tile-link text-reset text-decoration-none" href="${pdict.url}">
+            <picture>
+                <source srcset="${pdict.image.src.desktop}" media="(min-width: 768px)"/>
+                <img class="component-image" src="${pdict.image.src.mobile}" ${pdict.isLazy} style="--focal-point-x:${pdict.image.focalPointX}; --focal-point-y:${pdict.image.focalPointY}"
+                alt="<isif condition="${pdict.image.alt}">${pdict.image.alt}</isif>" title="<isif condition="${pdict.image.alt}">${pdict.image.alt}</isif>"
+                />
+            </picture>
+            <figcaption class="category-text_container">
+                <h5 class="category-name"><isprint value="${pdict.text_headline}"/></h5>
+            </figcaption>
+        </a>
+    </div>
+</figure>

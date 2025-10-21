@@ -1,0 +1,92 @@
+<div class="card-body">
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') != 'ordergroove' || pdict.autoShip !== true}">
+        <form autocomplete="on" id="guest-customer" class="guest-form d-none" method="POST" action="${URLUtils.url('CheckoutServices-SubmitCustomer')}"
+            <isprint value=${pdict.forms.guestCustomerForm.attributes} encoding="off" /> novalidate>
+            <fieldset class="customer-information-block">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="label-block"  for="email-guest">
+                                <i class="sr-only">${Resource.msg('field.customer.email','checkout',null)}</i>
+                            </label>
+                            <input placeholder="${Resource.msg('field.customer.email','checkout',null)}" type="text" class="form-control email" id="email-guest"
+                                        value="${(pdict.customer.registeredUser && pdict.customer.profile && pdict.customer.profile.email) ? pdict.customer.profile.email : ''}" <isprint value=${pdict.forms.guestCustomerForm.email.attributes} encoding="off"/>
+                                        aria-describedby="guestEmailInvalidMessage" >
+                            <div class="invalid-feedback" id="guestEmailInvalidMessage"></div>
+                        </div>
+                    </div>
+                </div>
+                <isif condition="${!pdict.customer.registeredUser}">
+                    <button class="btn btn-primary btn-block submit-customer" type="submit" name="submit" value="submit-customer">
+                        ${Resource.msg('button.guest.customer.continue', 'checkout', null)}
+                    </button>
+
+                    <button class="btn btn-light btn-block js-login-customer" name="submit" value="customer-login">
+                        ${Resource.msg('button.guest.customer.login', 'checkout', null)}
+                    </button>
+
+                    <a class="btn btn-outline-primary btn-block" href="${URLUtils.https('Login-Show', 'action', 'register', 'rurl', 2)}">
+                        ${Resource.msg('action.customer.signup', 'checkout', null)}
+                    </a>
+                </isif>
+            </fieldset>
+            <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+        </form>
+    </isif>
+
+    <form autocomplete="on" id="registered-customer" method="POST" class="registered-form" action="${URLUtils.url('CheckoutServices-LoginCustomer')}"
+        <isprint value=${pdict.forms.registeredCustomerForm.attributes} encoding="off" /> novalidate>
+        <fieldset class="customer-information-block">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="label-block"  for="email">
+                            <i class="sr-only">${Resource.msg('field.customer.email','checkout',null)}</i>
+                        </label>
+                        <input placeholder="${Resource.msg('field.customer.email','checkout',null)}" type="text" class="form-control email" id="email"
+                                    value="${(pdict.customer.registeredUser && pdict.customer.profile && pdict.customer.profile.email) ? pdict.customer.profile.email : ''}" <isprint value=${pdict.forms.registeredCustomerForm.email.attributes} encoding="off"/>
+                                    aria-describedby="emailInvalidMessage" >
+                        <div class="invalid-feedback" id="emailInvalidMessage"></div>
+                    </div>
+                    <div class="password-form">
+                        <label class="label-block"  for="password">
+                            <i class="sr-only">${Resource.msg('field.customer.password','checkout',null)}</i>
+                        </label>
+                        <input placeholder="${Resource.msg('field.customer.password','checkout',null)}" type="password" class="form-control password" id="password" aria-describedby="passwordInvalidMessage"
+                        data-missing-error="${Resource.msg('error.message.required','forms',null)}"
+                        data-range-error="${Resource.msg('error.message.8_255characters','forms',null)}"
+                        <isprint value=${pdict.forms.registeredCustomerForm.password.attributes} encoding="off"/>>
+                        <div class="invalid-feedback" id="passwordInvalidMessage"></div>
+                    </div>
+                    <div class="clearfix">
+                        <div class="form-group pt-2 pull-right forgot-password text-right">
+                            <a id="password-reset" title="${Resource.msg('link.login.forgotpassword', 'common', null)}" data-toggle="modal"
+                                href="${URLUtils.url('Account-PasswordResetDialogForm')}" data-target="#requestPasswordResetModal">
+                                ${Resource.msg('link.login.forgotpassword', 'common', null)}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-12">
+                        <div class="mb-sm-3">
+                            <button class="btn btn-primary btn-block submit-customer-login rounded-0 text-uppercase" type="submit" name="submit" value="submit-login">
+                                ${Resource.msg('button.customer.login', 'checkout', null)}
+                            </button>
+
+                            <a class="btn btn-outline-primary btn-block" href="${URLUtils.https('Login-Show', 'action', 'register', 'rurl', 2)}">
+                                ${Resource.msg('action.customer.signup', 'checkout', null)}
+                            </a>
+                            <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') != 'ordergroove' || pdict.autoShip !== true}">
+                                <button class="btn btn-light btn-block js-cancel-login" name="submit" value="cancel-login">
+                                    ${Resource.msg('button.customer.continue', 'checkout', null)}
+                                </button>
+                            </isif>
+                        </div>
+                    </div>
+                </div>
+        </fieldset>
+        <input type="hidden" name="${pdict.csrf.tokenName}" value="${pdict.csrf.token}"/>
+    </form>
+</div>

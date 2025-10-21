@@ -1,0 +1,119 @@
+@import "../../variables";
+@import "../pd_assets/image-hover-effects/mixin";
+
+.searchbrand-container {
+	padding-top: rem(40px);
+
+	@include media-breakpoint-up(sm){
+		padding-top: rem(100px);
+	}
+}
+
+.input-field-brand {
+	width: 100%;
+	border: 1px solid $gray-3;
+	padding: 1rem 1.25rem;
+
+	&:focus-visible {
+		outline: none !important;
+	}
+}
+
+.initial-button {
+	padding: 1rem 2.25rem;
+	border: 1px solid $black;
+	font-size: .75rem;
+	letter-spacing: 2px;
+	font-weight: 700;
+}
+
+.brand-letters {
+	border-bottom: 1px solid $gray-4;
+
+	.disabled-word {
+		color: #d0cdcd;
+	}
+
+	ul {
+		padding: rem(0, 40px);
+	}
+
+	li {
+		list-style: none;
+		font-size: rem(19px);
+		padding: rem(5px, 15px);
+		border-bottom: 2px solid transparent;
+		cursor: pointer;
+		max-width: rem(35px);
+
+		@include media-breakpoint-up(lg){
+			max-width: unset;
+		}
+
+		&.hover-active {
+			border-color: var(--skin-background-color-2);
+			color: var(--skin-background-color-2);
+		}
+	}
+}
+
+.brands-list {
+	border-bottom: 1px solid $gray-4;
+
+	.brands__group {
+		display: none;
+		padding: rem(20px);
+	
+		@include media-breakpoint-up(xl){
+			padding: rem(35px, 100px);
+		}
+	
+		span {
+			flex: 0 0 100%;
+			font-weight: 600;
+			font-size: rem(16px);
+			letter-spacing: 1px;
+			padding: rem(20px, 0);
+
+			@include media-breakpoint-up(sm){
+				flex: 0 0 25%;
+				text-align: center;
+			}
+
+			@include media-breakpoint-up(xl){
+				flex: 0 0 15%;
+			}
+
+			a {
+				color: $black !important;
+			}
+		}
+	}
+}
+
+.brand-bold-text {
+	font-weight: 700;
+}
+
+.all_brands {
+	background-color: $white;
+	border: 1px solid $gray-3;
+	padding: rem(10px);
+	position: absolute;
+	z-index: 1;
+
+	.ui-menu-item {
+		padding: rem(10px, 5px);
+		border-bottom: 1px solid $gray-4;
+		list-style: none;
+
+		&:last-child {
+			border-bottom: none;
+		}
+
+		a {
+			cursor: pointer;
+			color: $black !important;
+		}
+	}
+}

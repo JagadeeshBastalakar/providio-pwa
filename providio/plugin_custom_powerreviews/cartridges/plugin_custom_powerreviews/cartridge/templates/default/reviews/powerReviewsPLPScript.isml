@@ -1,0 +1,10 @@
+<isif condition="${pdict.prEnabled}">
+    <input type="hidden" id="pr_apiKey" value="${pdict.prApiKey}">
+    <input type="hidden" id="pr_merchantid" value="${pdict.prMerchantID}">
+    <input type="hidden" id="pr_merchantgroupid" value="${pdict.prMerchantGroupID}">
+    <input type="hidden" id="pr_locale" value="${pdict.prLocale}">
+    <input type="hidden" id="pr_showonplp" value="${true}">
+
+    <script defer src="${URLUtils.staticURL('/js/powerreviewscustom.js')}"></script>
+
+</isif>

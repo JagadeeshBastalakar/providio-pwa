@@ -1,0 +1,47 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/carouselSlider.css');
+</isscript>
+<div class="carousel-slider">
+    <img class="carousel-image" src="${pdict.carouselImageD.src.mobile}" alt="${pdict.imageAltText}"/>
+    <isif condition="${pdict.pinLocation != null}">
+        <div class="pin-location">
+            <h2 class="text-s1 text-white">${pdict.pinLocation}</h2>
+        </div>
+    </isif>
+    <article class="carousel-slider-text-overlay ${pdict.overlayPosition} ${pdict.colorTheme}">
+        <div class="top-block">
+	        <span class="slider-count"></span>
+	        <span class="text-overlay-arrows">
+		        <button class="prev-arrow slick-arrow"></button>
+		    	<button class="next-arrow slick-arrow"></button>
+	        </span>
+        </div>
+        <isif condition="${pdict.optionalText != null}">
+            <span class="optinal-text">${pdict.optionalText}</span>
+        </isif>
+        <h3 class="carousel-slider-heading">
+            ${pdict.heading}
+        </h3>
+        <isif condition="${pdict.subHeadingText != null}">
+            <p class="carousel-slider-subheading ${pdict.showButton ? 'Need-margin' : ''}">
+                ${pdict.subHeadingText}
+            </p>
+        </isif>
+        <isif condition="${pdict.showButton}">
+            <div class="text-overlay-button">
+                <isif condition="${pdict.button1link != null && pdict.button1text != null}">
+                    <a class="btn ${pdict.button1type}" href="${pdict.button1link}">
+                        ${pdict.button1text}
+                    </a>
+                </isif>
+
+                <isif condition="${pdict.button2link != null && pdict.button2text != null}">
+                    <a class="btn ${pdict.button2type}" href="${pdict.button2link}">
+                        ${pdict.button2text}
+                    </a>
+                </isif>
+            </div>
+        </isif>
+    </article>
+</div>

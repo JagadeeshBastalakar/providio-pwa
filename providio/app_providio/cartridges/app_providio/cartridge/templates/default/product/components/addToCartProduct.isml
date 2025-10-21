@@ -1,0 +1,100 @@
+
+<isset name="enableStorePickUp" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}" scope="pdict"/>
+<isset name="storeinventoryATS" value="${null}" scope="page"/>
+<isif condition="${pdict.enableStorePickUp && session.custom.storeId}" >
+    <isset name="store" value="${require('dw/catalog/StoreMgr').getStore(session.custom.storeId)}" scope="page"/>
+    <isset name="inventoryList" value="${store && store.custom.inventoryListId ? require('dw/catalog/ProductInventoryMgr').getInventoryList(store.custom.inventoryListId) : null}" scope="page"/>
+    <isset name="storeinventoryATS" value="${inventoryList && inventoryList.getRecord(product.id) ? inventoryList.getRecord(product.id).stockLevel.value : null}" scope="page"/>
+</isif>
+
+<div class="cart-and-ipay <isif condition="${product.paymentRequest}">commercepayments</isif>">
+    <input type="hidden" class="add-to-cart-url" value="${pdict.addToCartUrl}">
+    <iscomment>Dont remove these input hiden fields that are used for GA events </iscomment>
+    <input type="hidden" class="gaAffiliation" value="${require('dw/system/Site').getCurrent().getID()}">
+    <input type="hidden" class="gaCurrency" value="${require('dw/system/Site').getCurrent().getDefaultCurrency()}">
+
+    <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableBuyNow') && pdict.action != 'Product-ShowQuickView'}">
+        <isset name="displayBuynow" value="${!product.customProps.enableBuyNow || ((!product.readyToOrder || !product.available) && (storeinventoryATS == null || storeinventoryATS < 1))}" scope="page" />
+        <div class="pdp-checkout-button d-flex mb-3">
+            <button class="add-to-cart btn btn-primary ${displayBuynow ? "flex-grow-1" : ""}"
+                    data-toggle="modal"
+                    data-target="#chooseBonusProductModal"
+                    data-gtmdata="${JSON.stringify(product.gtmData)}"
+                    data-gtmga4data="${JSON.stringify(product.gtmGA4Data)}"
+                    data-pid="${product.id}"
+                    ${(!product.readyToOrder || !product.available) && (storeinventoryATS == null || storeinventoryATS < 1) ? "disabled" : ""}>
+                <i class="fa fa-shopping-bag pr-1"></i>
+                    ${Resource.msg('button.addtocart', 'common', null)}
+            </button>
+            <span class="act-tooltip d-none">
+                ${Resource.msg('atc.tooltip', 'common', null)}
+            </span>
+            <button class="buy-now btn btn-primary ${displayBuynow ? "d-none" : ""}"
+                    data-toggle="modal"
+                    data-pid="${product.id}"
+                    data-product-buynow="${product.customProps.enableBuyNow}"
+                    data-preparebasket="${URLUtils.url('BuyNow-Start')}"
+                    data-productavailability="${product.available}"
+                    ${(!product.readyToOrder || !product.available) && (storeinventoryATS == null || storeinventoryATS < 1) ? "disabled" : ""}>
+                <i class="fa fa-bolt" aria-hidden="true"></i>
+                    ${Resource.msg('button.buynow', 'common', null)}
+            </button>
+        </div>
+    <iselse>
+        <div class="pdp-checkout-button d-flex mb-3">
+            <button class="add-to-cart btn btn-primary flex-grow-1"
+                    data-toggle="modal"
+                    data-target="#chooseBonusProductModal"
+                    data-gtmdata="${JSON.stringify(product.gtmData)}"
+                    data-gtmga4data="${JSON.stringify(product.gtmGA4Data)}"
+                    data-pid="${product.id}"
+                    ${(!product.readyToOrder || !product.available) && (storeinventoryATS == null || storeinventoryATS < 1) ? "disabled" : ""}>
+                <i class="fa fa-shopping-bag pr-1"></i>
+                    ${Resource.msg('button.addtocart', 'common', null)}
+            </button>
+        </div>
+    </isif>
+
+    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'adyen' && dw.system.Site.getCurrent().getCustomPreferenceValue('enableGooglePayButton')}">
+        <isinclude template="product/googlepaybutton"/>
+    </isif>
+
+    <isinclude template="product/components/addToCartButtonExtension"/>
+</div>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'braintree' && pdict.braintree}">
+    <isif condition="${pdict.braintree.dropinConfigs && pdict.braintree.dropinConfigs.isPayPalEnabledInDropIn && pdict.braintree.payPalButtonConfig.vaultModeEnabled}">
+        <isscript>
+            var assets = require('*/cartridge/scripts/assets.js');
+
+            assets.addJs(pdict.braintree.prefs.clientSdkDropinUrl);
+            assets.addCss('/css/braintreeDropin.css');
+        </isscript>
+        <div class="js-dropin-pdp-page-billing-step dropin-pdp" data-is-basket-empty="${pdict.braintree.isBasketEmpty}">
+            <isinclude template="common/dropinui" />
+        </div>
+        <isinclude template="common/expressCheckoutPayPalFields"/>
+    <iselse/>
+        <isscript>
+            var assets = require('*/cartridge/scripts/assets.js');
+            assets.addJs(pdict.braintree.prefs.clientSdk3ClientUrl);
+            assets.addJs(pdict.braintree.prefs.clientSdk3DataCollectorUrl);
+
+            assets.addJs(pdict.braintree.prefs.clientSdk3PayPalUrl);
+            assets.addJs(pdict.braintree.prefs.clientSdk3PayPalCheckoutUrl);
+
+            assets.addCss('/css/braintree.css');
+        </isscript>
+        <div class="row braintree_pdp_button" data-braintree-cart-quantity="${pdict.braintree.cartQuantity}">
+            <div class="col-sm-12">
+                <isinclude template="braintree/cart/paypalButton"/>
+            </div>
+        </div>
+    </isif>
+</isif>
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('paymentProvider') == 'stripe'}">
+    <isif condition="${'stripePRBEnabledOnPDP' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom.stripePRBEnabledOnPDP}">
+        <isinclude template="product/components/stripePRBElement" />
+    </isif>
+</isif>

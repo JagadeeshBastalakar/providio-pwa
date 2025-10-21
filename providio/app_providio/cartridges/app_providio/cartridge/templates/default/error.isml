@@ -1,0 +1,30 @@
+<isdecorate template="common/layout/page">
+    <isset name="notFoundCallout" value="${require('dw/content/ContentMgr').getContent('500-callout')}" scope="page" />
+
+    <isif condition="${notFoundCallout && notFoundCallout.online}">
+        <isprint value="${notFoundCallout.custom.body}" encoding="off"/>
+    <iselse/>
+        <div class="hero slant-down error-hero">
+            <h1 class="page-title">${Resource.msg('heading.error.general','error',null)}</h1>
+        </div>
+
+        <div class="container">
+            <h2 class='text-center error-message'>${pdict.message}</h2>
+            <isif condition="${pdict.showError}">
+                <pre><code>
+                <isprint value=${pdict.error.errorText} encoding="htmlcontent" />
+                <isif condition="${pdict.error.controllerName}">
+                    in controller ${pdict.error.controllerName}
+                </isif>
+                </code></pre>
+            </isif>
+            <div class="row">
+                <div class="col-sm-6 offset-sm-3">
+                    <a href="${URLUtils.url('Home-Show')}" class="btn btn-primary btn-block error continue-shopping" role="button" aria-pressed="true">
+                        ${Resource.msg('button.continue.shopping','confirmation',null)}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </isif>
+</isdecorate>

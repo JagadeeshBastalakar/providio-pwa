@@ -1,0 +1,27 @@
+<isif condition="${pdict.name === null}">
+    <div class="user hidden-md-down">
+        <a href="${URLUtils.https('Login-Show')}" role="button" aria-label="${Resource.msg('label.header.loginbutton', 'account', null)}">
+            <span class="user-message">${Resource.msg('link.header.login.signin', 'common', null)}</span>
+            <i class="fa fa-user-o fa-lg ml-2" aria-hidden="true"></i>
+        </a>
+    </div>
+<iselse/>
+<div class = "dropdown">
+ <div class="user hidden-md-down nav-item d-flex align-items-center">
+        <a href="${'#'}" id="myaccount"  data-toggle="dropdown" aria-haspopup="true" aria-label="${Resource.msg('link.header.myaccount', 'account', null)}" role="button">
+            <span class="registered-user-message dropdown-toggle">${pdict.name}</span>
+            <i class="pl-2 fa fa-caret-down fa-lg" aria-hidden="true"></i>
+        </a>
+        <div class="dropdown-menu" aria-labelledby="myaccount">
+            <ul class="nav ml-3" role="menu" aria-label="${Resource.msg('label.profile.myaccountlink', 'account', null)}" aria-hidden="true">
+                <li class="nav-item" role="presentation"><a href="${URLUtils.https('Account-Show')}" role="menuitem" tabindex="-1">${Resource.msg('link.header.myaccount', 'account', null)}</a></li>
+                <li class="nav-item" role="presentation"><a href="${URLUtils.url('Order-History')}" role="menuitem" tabindex="-1">${Resource.msg('label.myorders', 'account', null)}</a></li>
+                <li class="nav-item" role="presentation"><a href="${URLUtils.url('Login-Logout')}" role="menuitem" tabindex="-1">${Resource.msg('link.header.logout', 'account', null)}</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+</isif>
+
+
+

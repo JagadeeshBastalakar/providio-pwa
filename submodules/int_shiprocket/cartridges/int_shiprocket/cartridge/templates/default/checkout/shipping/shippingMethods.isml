@@ -1,0 +1,10 @@
+<div id="shiprocket-shipping-options">
+    <isloop items="${pdict.shiprocketRates}" var="rate" status="rateStatus">
+        <div>
+            <input type="radio" name="shippingMethod" value="${rate.courier_name}" data-cost="${rate.rate}" <isif condition="${pdict.shipRocketCourierName == rate.courier_name}"> checked </isif> />
+            <label>${rate.courier_name} - <isprint value="${dw.util.Currency.getCurrency(session.currency.currencyCode).getSymbol()}" />${rate.rate}
+            <br />
+            Estimated Delivery Date - ${rate.etd}</label>
+        </div>
+    </isloop>
+</div>

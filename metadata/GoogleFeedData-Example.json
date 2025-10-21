@@ -1,0 +1,57 @@
+{
+	"id": {
+		"attributeType": "system",
+		"attributeId": "ID",
+		"headerName": "id"
+	},
+	"title": {
+		"attributeType": "system",
+		"attributeId": "name",
+		"headerName": "title"
+	},
+	"description": {
+		"attributeType": "dynamic",
+		"attributeId": "description",
+		"headerName": "description"
+	},
+	"link": {
+		"attributeType": "dynamic",
+		"attributeId": "link",
+		"headerName": "link"
+	},
+	"image_link": {
+		"attributeType": "dynamic",
+		"attributeId": "image_link",
+		"headerName": "image_link"
+	},
+	"price": {
+		"attributeType": "dynamic",
+		"attributeId": "price",
+		"headerName": "price"
+	},
+	"shipping": {
+		"attributeType": "static",
+		"attributeId": "US",
+		"headerName": "shipping"
+	},
+	"availability": {
+		"attributeType": "dynamic",
+		"attributeId": "availability",
+		"headerName": "availability"
+	},
+	"product_type": {
+		"attributeType": "dynamic",
+		"attributeId": "categories",
+		"headerName": "product_type"
+	},
+	"sale_price": {
+		"attributeType": "dynamic",
+		"attributeId": "sales",
+		"headerName": "sale_price"
+	},
+	"brand": {
+		"attributeType": "system",
+		"attributeId": "brand",
+		"headerName": "brand"
+	}
+}

@@ -1,0 +1,161 @@
+{
+    "name": "Loyalty Program",
+    "description": "Loyalty Program component",
+    "group": "fraserwy_commerce_assets",
+    "attribute_definition_groups": [
+        {
+            "id": "loyaltySpacing",
+            "name": "Loyalty program Spacing Settings",
+            "attribute_definitions":[
+                {
+                    "id": "topMargin",
+                    "name": "Top Margin",
+                    "description": "Top Margin for the loayalty program.",
+                    "type": "enum",
+                    "values": ["20px", "40px", "60px", "80px"],
+                    "required": false
+                },
+                {
+                    "id": "bottomMargin",
+                    "name": "Bottom Margin",
+                    "description": "Bottom Margin for the loayalty program.",
+                    "type": "enum",
+                    "values": ["20px", "40px", "60px", "80px"],
+                    "required": false
+                },
+                {
+                    "id": "topPadding",
+                    "name": "Top Padding",
+                    "description": "Top Padding for the loayalty program.",
+                    "type": "enum",
+                    "values": ["20px", "40px", "60px", "80px"],
+                    "required": false
+                },
+                {
+                    "id": "bottomPadding",
+                    "name": "Bottom Padding",
+                    "description": "Bottom padding for the loayalty program.",
+                    "type": "enum",
+                    "values": ["20px", "40px", "60px", "80px"],
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "loyaltyProgramConfiguration",
+            "name": "Loyalty program configuration",
+            "description": "Loyalty program configuration for image on top and image on below the text.",
+            "attribute_definitions": [
+                {
+                    "id": "corrspondanceId",
+                    "name": "Corrspondance id",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "imageConfiguration",
+                    "name": "How do you want show image",
+                    "description": "Do you want show image first then text ?",
+                    "type": "enum",
+                    "values": ["top", "bottom"],
+                    "required": false,
+                    "default_value": "top"
+                },
+                {
+                    "id": "backgroundColor",
+                    "name": "Background Color",
+                    "description": "This background color will display behind the category tiles",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "showFullWidthArtical",
+                    "name": "Do you want full width artical ?",
+                    "description": "Needs to check mark, If you want show full width artical.",
+                    "type": "boolean",
+                    "required": false
+                },
+                {
+                    "id": "specialMessage",
+                    "name": "Special message show on top of image",
+                    "description": "Needs to check mark full width artical, If you want appear special message.",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "imageSpecs",
+            "name": "Image Specs",
+            "description": "image description",
+            "attribute_definitions": [
+                {
+                    "id": "imageDesktop",
+                    "name": "Image - Desktop",
+                    "description": "This is the Hero Banner Main Image. This is mandatory. Select a photo to be uploaded.",
+                    "type": "image",
+                    "required": true
+                },
+                {
+                    "id": "imageAltTag",
+                    "name": "Image Alt Tag",
+                    "description": "Image alt tag text",
+                    "type": "string",
+                    "required": false
+                }
+            ]
+        },
+        {
+            "id": "textSpecs",
+            "name": "Text Paragraph",
+            "attribute_definitions":
+            [
+                {
+                    "id": "textHeading",
+                    "name": "Text you want to Add.",
+                    "description": "Text description to add. (Max limit 20 characters)",
+                    "type": "string",
+                    "required": true
+                },
+                {
+                    "id": "textParagraph",
+                    "name": "Text you want to Add.",
+                    "description": "Text description to add. (Max limit 250 characters)",
+                    "type": "string",
+                    "required": true
+                }
+            ]
+        },
+        {
+            "id": "buttonSpecs",
+            "name": "Button Specs",
+            "description": "Button to display on storefront",
+            "attribute_definitions": [
+                {
+                    "id": "buttonlink",
+                    "name": "ButtonLink",
+                    "description": "Link to category. On click, will take the user to respective category.",
+                    "type": "url",
+                    "required": false
+                },
+                {
+                    "id":"buttontext",
+                    "name": "Button text",
+                    "description": "Text on Button. Button size is fixed.",
+                    "type": "string",
+                    "required": false
+                },
+                {
+                    "id": "buttontype",
+                    "name": "Button type",
+                    "description": "Type of Button - Primary - Bright Red, Black, White",
+                    "type": "enum",
+                    "values": ["btn_Red", "btn_Black", "btn_White"],
+                    "required": false,
+                    "default_value": "btn_Red"
+                }
+            ]
+        }
+    ],
+    "region_definitions": []
+}

@@ -1,0 +1,18 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/brandBanner.css');
+</isscript>
+
+<div class="container brand-banner-container py-5" style="${pdict.backgroundColor ? 'background-color:' + pdict.backgroundColor + ';': ''}
+    ${pdict.bannerImage && pdict.bannerImage.src && pdict.bannerImage.src.mobile ? 'background-image:url(' + pdict.bannerImage.src.mobile + ');' : ''}">
+    <div class="col-12 mt-3 mb-3 text-${pdict.align}" style="${pdict.textColor ? 'color:' + pdict.textColor + ';': ''}">
+        <h2 class="title">
+            <isprint value="${pdict.heading}" />
+        </h2>
+        <isif condition="${pdict.description != null}">
+            <p class="description">
+                <isprint value="${pdict.description}" />
+            </p>
+        </isif>
+    </div>
+</div>

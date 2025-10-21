@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xmlns="http://www.demandware.com/xml/impex/metadata/2006-10-31">
+
+    <type-extension type-id="SitePreferences">
+        <custom-attribute-definitions>
+
+            <attribute-definition attribute-id="PRApiKey">
+                <display-name xml:lang="x-default">API Key</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRDefaultLocale">
+                <display-name xml:lang="x-default">PowerReviews Default Locale</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+                <field-length>0</field-length>
+                <default-value>en_US</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRGID">
+                <display-name xml:lang="x-default">PowerReviews Merchant GroupID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRID">
+                <display-name xml:lang="x-default">PowerReviews Merchant ID</display-name>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="PR_Action_Endpoints">
+                <display-name xml:lang="x-default">Power Reviews Loading pages</display-name>
+                <description xml:lang="x-default">For PDP: &#13;
+                    Product-Show (if you want to disable for PDP, remove this value)&#13;
+                    PowerReviews-WriteReview : Review Form, &#13;
+                    &#13;
+                    For PLP: Search-Show (if you want to disable for PDP, remove this value)&#13;
+                    &#13;
+                    For beacon: Order confirmation page&#13;
+                    Order-Confirm, Sezzle-Success
+                </description>
+                <type>set-of-string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="PRShowOnRecommendations">
+                <display-name xml:lang="x-default">Power Reviews Show on recommendations</display-name>
+                <description xml:lang="x-default">Enable/Disable Reviews on recommendations/carousel</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="PR_Online_Status">
+                <display-name xml:lang="x-default">PowerReviews Online Status</display-name>
+                <description xml:lang="x-default">Turn on/off integration</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+            <attribute-definition attribute-id="powerReviewsQAFeatureEnabled">
+                <display-name xml:lang="x-default">Enable Power Reviews Question And Answer feature</display-name>
+                <description xml:lang="x-default">Turn on/off Question And Answer feature</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="powerReviewsVariantsDatainFeedlessEnabled">
+                <display-name xml:lang="x-default">Enable Variants Data in Feedless</display-name>
+                <description xml:lang="x-default">Turn on/off Variants Data in Feedless</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="powerReviewsFeedlessEnabled">
+                <display-name xml:lang="x-default">Enable PowerReviews Feedless</display-name>
+                <description xml:lang="x-default">Turn on/off PowerReviews Feedless feature</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <default-value>false</default-value>
+            </attribute-definition>
+            <attribute-definition attribute-id="secondaryCategory">
+                <display-name xml:lang="x-default">Secondary Category</display-name>
+                <description xml:lang="x-default">If the classification category and primary category are not there, then we are printing secondaryCategory</description>
+                <type>string</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+                <min-length>0</min-length>
+            </attribute-definition>
+            <attribute-definition attribute-id="powerReviewsEinsteinEnabled">
+                <display-name xml:lang="x-default">Power Reviews for Einstein</display-name>
+                <description xml:lang="x-default">This is used to display the power reviews for Einstein carousel</description>
+                <type>boolean</type>
+                <mandatory-flag>false</mandatory-flag>
+                <externally-managed-flag>false</externally-managed-flag>
+            </attribute-definition>
+
+        </custom-attribute-definitions>
+        <group-definitions>
+            <attribute-group group-id="PowerReviews">
+                <display-name xml:lang="x-default">Power Reviews</display-name>
+                <attribute attribute-id="PR_Online_Status"/>
+                <attribute attribute-id="PRApiKey"/>
+                <attribute attribute-id="PRID"/>
+                <attribute attribute-id="PRDefaultLocale"/>
+                <attribute attribute-id="PRGID"/>
+                <attribute attribute-id="PR_Action_Endpoints"/>
+                <attribute attribute-id="PRShowOnRecommendations"/>
+                <attribute attribute-id="powerReviewsQAFeatureEnabled"/>
+                <attribute attribute-id="powerReviewsVariantsDatainFeedlessEnabled"/>
+                <attribute attribute-id="powerReviewsFeedlessEnabled"/>
+                <attribute attribute-id="secondaryCategory"/>
+                <attribute attribute-id="powerReviewsEinsteinEnabled"/>
+            </attribute-group>
+        </group-definitions>
+    </type-extension>
+
+</metadata>

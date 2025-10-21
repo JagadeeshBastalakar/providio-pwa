@@ -1,0 +1,203 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/components/commerceAssets/blog.css');
+    assets.addJs('/js/blog.js');
+</isscript>
+
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="${pdict.blogTheme} <isif condition=" ${pdict.topMargin != null}"> ${pdict.topMargin}</isif>
+    <isif condition="${pdict.bottomMargin != null}"> ${pdict.bottomMargin}</isif>
+    <isif condition="${pdict.topPadding != null}"> ${pdict.topPadding}</isif>
+    <isif condition="${pdict.bottomPadding != null}"> ${pdict.bottomPadding}</isif>" id="${pdict.correspondenceId}">
+    <isif condition="${pdict.isContnetAssest}">
+        <div class="blog-container">
+            <div class="left-container">
+                <div class="outer-block">
+                    <div id="accordion">
+                        <div class="title-section">
+                            <isif condition="${pdict.mainBlogHeading != null}">
+                                <h2 class="blog-heading d-inline-block">${pdict.mainBlogHeading}</h2>
+                            </isif>
+                            <isif condition="${pdict.mainLink != null && pdict.mainText != null}">
+                                <a class="float-right" href="${pdict.mainLink}">${pdict.mainText}</a>
+                            </isif>
+                        </div>
+                        <div class="accordion-inner-content">
+	                        <isloop items="${pdict.blogs}" var="blog" status="loopstatus">                             
+	                                <article class="card">
+	                                    <h3 class="accordion-heading ${loopstatus.index === 0 ? '' : 'collapsed'}" id="heading${loopstatus.index}" data-toggle="collapse"
+	                                        data-target="${'#collapse'+loopstatus.index}" aria-expanded="true" aria-controls="collapseOne">
+	                                        <isprint value="${blog.name}" encoding="on" />
+	                                    </h3>
+	
+	                                    <div id="${'collapse'+loopstatus.index}" class="collapse ${loopstatus.index === 0 ? 'show' : ''}" aria-labelledby="headingOne"
+	                                        data-parent="#accordion">
+	                                        <div class="card-body">
+	                                            <img class="mobile-img img-responsive d-lg-none ${loopstatus.index === 0 ? 'show' : ''}" src="${blog.thumbnailImage.absURL}" alt="${blog.ID}" />
+	                                            <p><isprint value="${blog.description}" encoding="off" /></p>
+	
+	                                            <a class="red" href="${URLUtils.url('Page-Show', 'cid', 'blog-' + blog.ID.toLowerCase())}">${Resource.msg('label.reda.full.story', 'search', null)}</a>
+	                                        </div>
+	                                    </div>
+	                                </article>                            
+	                        </isloop>
+                        </div>
+                    </div>
+                    <div class="image-container d-none d-lg-block">
+                        <isloop items="${pdict.blogs}" var="blog" status="loopstatus">                             
+                                <img id="heading${loopstatus.index}-img" class="img-responsive ${loopstatus.index === 0 ? 'show' : ''}" src="${blog.thumbnailImage.absURL}" alt="${blog.ID}" />                           
+                        </isloop>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <iselse/>
+        <div class="blog-container">
+            <div class="left-container">
+                <div class="outer-block">
+                    <div id="accordion">
+                        <div class="title-section">
+                            <isif condition="${pdict.mainBlogHeading != null}">
+                                <h2 class="blog-heading d-inline-block">${pdict.mainBlogHeading}</h2>
+                            </isif>
+                            <isif condition="${pdict.mainLink != null && pdict.mainText != null}">
+                                <a class="float-right" href="${pdict.mainLink}">${pdict.mainText}</a>
+                            </isif>
+                        </div>
+                        <div class="accordion-inner-content">
+	                        <isif condition="${pdict.blog1Heading != null}">
+	                            <article class="card">
+	                                <h3 class="accordion-heading" id="headingOne" data-toggle="collapse"
+	                                    data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+	                                    ${pdict.blog1Heading}
+	                                </h3>
+	                                <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
+	                                    data-parent="#accordion">
+	                                    <div class="card-body">
+	                                        <isif condition="${pdict.blog1Image != null}">
+	                                            <img id="headingOne-img" class="mobile-img img-responsive d-lg-none show"
+	                                                src="${pdict.blog1Image.src.desktop}" alt="${pdict.blog1ImageAltTag}" />
+	                                        </isif>
+	                                        <isprint value="${pdict.blog1Description}" encoding="off" />
+	                                        <isif condition="${pdict.blog1Link != null && pdict.blog1Text != null}">
+	                                            <a class="red" href="${pdict.blog1Link}">${pdict.blog1Text}</a>
+	                                        </isif>
+	                                    </div>
+	                                </div>
+	                            </article>
+	                        </isif>
+	                        <isif condition="${pdict.blog2Heading != null}">
+	                            <article class="card">
+	                                <h3 class="accordion-heading collapsed" id="headingTwo" data-toggle="collapse"
+	                                    data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+	                                    ${pdict.blog2Heading}
+	                                </h3>
+	                                <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo"
+	                                    data-parent="#accordion">
+	                                    <div class="card-body">
+	                                        <isif condition="${pdict.blog2Image != null}">
+	                                            <img id="headingTwo-img" class="mobile-img img-responsive d-lg-none"
+	                                                src="${pdict.blog2Image.src.desktop}" alt="${pdict.blog2ImageAltTag}" />
+	                                        </isif>
+	                                        <isprint value="${pdict.blog2Description}" encoding="off" />
+	                                        <isif condition="${pdict.blog2Link != null && pdict.blog2Text != null}">
+	                                            <a class="red" href="${pdict.blog2Link}">${pdict.blog2Text}</a>
+	                                        </isif>
+	                                    </div>
+	                                </div>
+	                            </article>
+	                        </isif>
+	                        <isif condition="${pdict.blog3Heading != null}">
+	                            <article class="card">
+	                                <h3 class="accordion-heading collapsed" id="headingThree" data-toggle="collapse"
+	                                    data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+	                                    ${pdict.blog3Heading}
+	                                </h3>
+	                                <div id="collapseThree" class="collapse" aria-labelledby="headingThree"
+	                                    data-parent="#accordion">
+	                                    <div class="card-body">
+	                                        <isif condition="${pdict.blog3Image != null}">
+	                                            <img id="headingThree-img" class="mobile-img img-responsive d-lg-none"
+	                                                src="${pdict.blog3Image.src.desktop}" alt="${pdict.blog3ImageAltTag}" />
+	                                        </isif>
+	                                        <isprint value="${pdict.blog3Description}" encoding="off" />
+	                                        <isif condition="${pdict.blog3Link != null && pdict.blog3Text != null}">
+	                                            <a class="red" href="${pdict.blog3Link}">${pdict.blog3Text}</a>
+	                                        </isif>
+	                                    </div>
+	                                </div>
+	                            </article>
+	                        </isif>
+	                        <isif condition="${pdict.blog4Heading != null}">
+	                            <article class="card">
+	                                <h3 class="accordion-heading collapsed" id="headingFour" data-toggle="collapse"
+	                                    data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+	                                    ${pdict.blog4Heading}
+	                                </h3>
+	                                <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
+	                                    data-parent="#accordion">
+	                                    <div class="card-body">
+	                                        <isif condition="${pdict.blog4Image != null}">
+	                                            <img id="headingFour-img" class="mobile-img img-responsive d-lg-none"
+	                                                src="${pdict.blog4Image.src.desktop}" alt="${pdict.blog4ImageAltTag}" />
+	                                        </isif>
+	                                        <isprint value="${pdict.blog4Description}" encoding="off" />
+	                                        <isif condition="${pdict.blog4Link != null && pdict.blog4Text != null}">
+	                                            <a class="red" href="${pdict.blog4Link}">${pdict.blog4Text}</a>
+	                                        </isif>
+	                                    </div>
+	                                </div>
+	                            </article>
+	                        </isif>
+	                        <isif condition="${pdict.blog5Heading != null}">
+	                            <article class="card">
+	                                <h3 class="accordion-heading collapsed" id="headingFive" data-toggle="collapse"
+	                                    data-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+	                                    ${pdict.blog5Heading}
+	                                </h3>
+	                                <div id="collapseFive" class="collapse" aria-labelledby="headingFive"
+	                                    data-parent="#accordion">
+	                                    <div class="card-body">
+	                                        <isif condition="${pdict.blog5Image != null}">
+	                                            <img id="headingFive-img" class="mobile-img img-responsive d-lg-none"
+	                                                src="${pdict.blog5Image.src.desktop}" alt="${pdict.blog5ImageAltTag}" />
+	                                        </isif>
+	                                        <isprint value="${pdict.blog5Description}" encoding="off" />
+	                                        <isif condition="${pdict.blog5Link != null && pdict.blog5Text != null}">
+	                                            <a class="red" href="${pdict.blog5Link}">${pdict.blog5Text}</a>
+	                                        </isif>
+	                                    </div>
+	                                </div>
+	                            </article>
+	                        </isif>
+                        </div>
+                    </div>
+                    <div class="image-container d-none d-lg-block">
+                        <isif condition="${pdict.blog1Image != null}">
+                            <img id="headingOne-img" class="img-responsive show" src="${pdict.blog1Image.src.desktop}"
+                                alt="${pdict.blog1ImageAltTag}" />
+                        </isif>
+                        <isif condition="${pdict.blog2Image != null}">
+                            <img id="headingTwo-img" class="img-responsive" src="${pdict.blog2Image.src.desktop}"
+                                alt="${pdict.blog2ImageAltTag}" />
+                        </isif>
+                        <isif condition="${pdict.blog3Image != null}">
+                            <img id="headingThree-img" class="img-responsive" src="${pdict.blog3Image.src.desktop}"
+                                alt="${pdict.blog3ImageAltTag}" />
+                        </isif>
+                        <isif condition="${pdict.blog4Image != null}">
+                            <img id="headingFour-img" class="img-responsive" src="${pdict.blog4Image.src.desktop}"
+                                alt="${pdict.blog4ImageAltTag}" />
+                        </isif>
+                        <isif condition="${pdict.blog5Image != null}">
+                            <img id="headingFive-img" class="img-responsive" src="${pdict.blog5Image.src.desktop}"
+                                alt="${pdict.blog5ImageAltTag}" />
+                        </isif>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+</div>

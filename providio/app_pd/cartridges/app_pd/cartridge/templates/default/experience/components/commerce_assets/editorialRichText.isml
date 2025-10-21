@@ -1,0 +1,19 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets.js');
+    assets.addCss('/css/experience/editorialText.css');
+</isscript>
+<isif condition="${!empty(pdict.anchorLink)}">
+    <a href="${pdict.anchorLink}" target="${pdict.target}" title="${pdict.anchorTitle}" class="editorialRichText-component-container ${pdict.editorClassNames ? pdict.editorClassNames : ''}" style="${!empty(pdict.color) ? pdict.color + ';' : ''} ${!empty(pdict.bgcolor) ? pdict.bgcolor + ';' : ''}">
+        <isif condition="${!empty(pdict.icon)}">
+            <span class="${pdict.icon}"></span>
+        </isif>
+        <isprint value="${pdict.richText.replace(/&nbsp;/g, ' ')}" encoding="off"/>
+    </a>
+<iselse/>
+    <div class="editorialRichText-component-container ${pdict.editorClassNames ? pdict.editorClassNames : ''}" style="${!empty(pdict.color) ? pdict.color + ';' : ''} ${!empty(pdict.bgcolor) ? pdict.bgcolor + ';' : ''}">
+        <isif condition="${!empty(pdict.icon)}">
+            <span class="${pdict.icon}"></span>
+        </isif>
+        <isprint value="${pdict.richText.replace('&nbsp;', ' ')}" encoding="off"/>
+    </div>
+</isif>

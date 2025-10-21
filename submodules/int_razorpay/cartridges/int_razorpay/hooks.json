@@ -1,0 +1,8 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.razor_pay",
+            "script": "./cartridge/scripts/hooks/payment/processor/RAZORPAY_PAYMENT"
+        }
+    ]
+}

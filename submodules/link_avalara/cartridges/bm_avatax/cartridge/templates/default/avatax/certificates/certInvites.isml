@@ -1,0 +1,123 @@
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avalara | Manage Exemption Certificates</title>
+
+    <script src="//code.jquery.com/jquery-1.12.4.js"></script>
+    <isset name="loaderimgurl" value="${URLUtils.staticURL('/images/loader.gif')}" scope="page" />
+    <isset name="closeimgurl" value="${URLUtils.staticURL('/images/close-icon.png')}" scope="page" />
+
+    <link rel="stylesheet"
+        href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css" />
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/DataTables/buttons.datatables.min.css')}">
+    <link rel="stylesheet" href="${URLUtils.staticURL('/css/avacustomers.css')}" />
+
+</head>
+
+<isdecorate template="application/MenuFrame">
+    <iscontent type="text/html" charset="UTF-8" />
+    <isinclude template="inc/Modules" />
+
+    <isset name="TOP_URL"
+        value="${URLUtils.url('SiteNavigationBar-ShowMenuitemOverview', 'CurrentMenuItemId', pdict.CurrentMenuItemId)}"
+        scope="page" />
+    <isbreadcrumb name1="${pdict.mainmenuname}" url1="${TOP_URL}" name2="${pdict.menuname}" />
+
+    <div id="main-pane" class="main-pane" data-ajax="false" data-img="${URLUtils.staticURL('/icons/spinner.gif')}">
+        <!-- errors -->
+        <isif condition="${!!pdict.errormsg}">
+            <!-- or any other useful error condition -->
+            <table border="0" cellspacing="0" cellpadding="4" width="100%" class="error_box n s e w">
+                <tr valign="top">
+                    <td class="error_icon top e">
+                        <img src="${URLUtils.webRoot()}/images/error.gif" width="16" height="15" alt="" border="0" />
+                    </td>
+                    <td class="error top" width="100%">
+                        <p>
+                            Error:
+                            <isprint value="${pdict.errormsg}" />
+                            <br />
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </isif>
+
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td width="100%" class="w e s table_title">Certificate Invites</td>
+            </tr>
+
+            <tr>
+                <td class="w e s">
+                    <img src="/on/demandware.static/Sites-Site/-/default/vbb6ced9dcf76be8340a5f0be590d1bfce47e377f/images/space.gif"
+                        width="1" height="2" alt="" border="0">
+                </td>
+            </tr>
+
+            <tr>
+                <td valign="top" class="table_title_description w e s">
+                    <p>
+                        <isprint
+                            value="${Resource.msg('instructions.invitespage.one', 'avcertificates', null)}"
+                            encoding="off" />
+                    </p>
+                </td>
+            </tr>
+        </table>
+
+        <isscript>
+			var settings = pdict.settings;
+		</isscript>
+
+
+        <div id="main-area" class="main-area">
+            <isif condition="${!pdict.invitations && !!pdict.errormsg}">
+                <p>${pdict.errormsg}</p>
+            <iselse/>
+                <table class="invites-table" id="invites-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Recipient</th>
+                            <th scope="col">Customer Code</th>
+                            <th scope="col">Delivery Method</th>
+                            <th scope="col">Email Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <isloop items="${pdict.invitations}" var="record" status="loopstatus">
+                            <tr>
+                                <td>${record.id || '-'}</td>
+                                <td>${record.recipient || '-'}</td>
+                                <td>${record.customerCode || '-'}</td>
+                                <td>${record.deliveryMethod || '-'}</td>
+                                <td>${record.emailStatus || '-'}</td>
+                            </tr>
+                        </isloop>
+                    </tbody>
+                </table>
+            </isif>
+        </div>
+    </div>
+    <iscomment> To display modals </iscomment>
+    <div id="dummy-div" class="dummy-div"></div>
+
+
+</isdecorate>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-loading-overlay/2.1.7/loadingoverlay.min.js"
+    integrity="sha512-hktawXAt9BdIaDoaO9DlLp6LYhbHMi5A36LcXQeHgVKUH6kJMOQsAtIw2kmQ9RERDpnSTlafajo6USh9JUXckw=="
+    crossorigin="anonymous"></script>
+<script src="${URLUtils.staticURL('/js/jquery-ui.min.js')}"></script>
+
+<script src="${URLUtils.staticURL('/DataTables/datatables.min.js')}"></script>
+<script src="${URLUtils.staticURL('/DataTables/datatables.buttons.min.js')}"></script>
+
+<iscomment>
+    <script src="${URLUtils.staticURL('/js/notify.min.js')}"></script>
+</iscomment>
+<script src="${URLUtils.staticURL('/js/certInvites.js')}"></script>

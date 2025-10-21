@@ -1,0 +1,4 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+<div class="${pdict.cssClassName}">
+    <iscontentasset aid="${pdict.contentassetID}" />
+</div>

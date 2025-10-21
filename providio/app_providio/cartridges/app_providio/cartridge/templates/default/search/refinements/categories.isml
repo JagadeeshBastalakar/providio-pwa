@@ -1,0 +1,31 @@
+<ul class="values content">
+    <isloop items="${categories}" var="category">
+        <li>
+            <button data-href="${category.url}" <isif condition="${category.seoUrl}">data-seourl="${category.seoUrl}"</isif>>
+                <!--- Radio button --->
+                <isif condition="${category.selected}">
+                    <i class="fa fa-check-circle"></i>
+                <iselse>
+                    <i class="fa fa-circle-o"></i>
+                </isif>
+
+                <!--- Label --->
+                <span title="${category.title}" class="refinement-value ${category.selected ? 'selected' : ''}" aria-hidden="true">
+                    ${category.displayValue}
+                </span>
+                <span class="sr-only selected-assistive-text">
+                    ${category.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                    ${category.title}
+                </span>
+                <isif condition="${!category.subCategories.length}">
+                    <isif condition="${category.hitCount !== 0}">
+                        <span>(${(category.hitCount).toFixed(0)})</span>
+                    </isif>
+                </isif>
+            </button>
+            <!--- Process subcategories --->
+            <isset name="categories" value="${category.subCategories}" scope="page" />
+            <isinclude template="search/refinements/categories" />
+        </li>
+    </isloop>
+</ul>

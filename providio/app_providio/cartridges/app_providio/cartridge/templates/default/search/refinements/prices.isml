@@ -1,0 +1,27 @@
+<ul class="values content">
+    <isloop items="${refinement.values}" var="refinementValue"  status="loopState">
+        <li class="col-md-12">
+            <button data-href="${refinementValue.url}" <isif condition="${refinementValue.seoUrl}">data-seourl="${refinementValue.seoUrl}"</isif>>
+                <isif condition="${refinementValue.selected}">
+                    <label for="priceRefinement-${loopState.count}">
+                        <i class="sr-only">price</i>
+                    </label>
+                    <input type="radio" id="priceRefinement-${loopState.count}" name="" value="${refinementValue.displayValue}" checked>
+                <iselse>
+                    <label for="priceRefinement-${loopState.count}">
+                        <i class="sr-only">price</i>
+                    </label>
+                    <input type="radio" id="priceRefinement-${loopState.count}" name="" value="${refinementValue.displayValue}">
+                </isif>
+
+                <span aria-hidden="true">
+                    ${refinementValue.displayValue}
+                </span>
+                <span class="sr-only selected-assistive-text">
+                    ${refinementValue.selected ? Resource.msg('msg.assistive.selected.text', 'common', null) : ''}
+                    ${refinementValue.title}
+                </span>
+            </button>
+        </li>
+    </isloop>
+</ul>

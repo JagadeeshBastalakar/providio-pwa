@@ -1,0 +1,25 @@
+<isset name="loopState" value="${{count: 1}}" scope="page" />
+<label for="quantity-${loopState && loopState.count ? loopState.count : '1'}">${Resource.msg('label.quantity', 'common', null)}</label>
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('enableCustomQuantitySelector')}">
+    <div class="customQty">
+        <div class="customqty-stepper">
+            <span class="qty-minus"><i class="fa fa-minus" aria-hidden="true"></i></span>
+            <input name="quantity" type="number" class="quantity-select" value="${pdict.selectedQuantity || '1'}"  min="1" data-qty="1"
+                data-preqty="1" data-end="${product.customMaxOrderQuantity}" data-pid="${product.id}"
+                data-url="${URLUtils.url('Product-Variation', 'pid', product.id)}" pattern="[0-9]"
+                id="quantity-${loopState && loopState.count ? loopState.count : '1'}"/>
+            <span class="qty-plus"><i class="fa fa-plus" aria-hidden="true"></i></span>
+        </div>
+    </div>
+    <label class="customQtyMessage text-danger d-none">${product.availability.customQtyMessage}</label>
+<iselse/>
+<select class="quantity-select custom-select form-control" id="quantity-${loopState && loopState.count ? loopState.count : '1' }">
+    <isloop items="${product.quantities}" var="quantity">
+        <option value="${quantity.value}"
+            <isif condition="${product.productType !== 'bundle'}">data-url="${quantity.url}"</isif>
+            ${quantity.selected ? 'selected' : ''}>
+            ${quantity.value}
+        </option>
+    </isloop>
+</select>
+</isif>

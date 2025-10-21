@@ -1,0 +1,5 @@
+<isinclude template="/components/modules" sf-toolkit="off" />
+
+<div class="store-locator-wrapper">
+    <isinclude template="storeLocator/storeLocatorNoDecorator" />
+</div>

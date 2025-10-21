@@ -1,0 +1,105 @@
+<!-- Modal -->
+<isset name="paymentProvider" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('paymentProvider')}" scope="page" />
+<div class="modal fade buy-now" id="buyNowModal" tabindex="-1" role="dialog" aria-labelledby="buyNowModalLabel"
+    aria-hidden="true" data-clearbasket-url="${URLUtils.url('BuyNow-Cancel')}">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="ModalLabel">${Resource.msg('button.buynow', 'common', null)} : ${pdict.product.productName}</h5>
+                <a href="${URLUtils.url('BuyNow-Cancel')}" class="btn btn-primary buynow-close">
+                    <span class="btn-close" aria-hidden="true">&times;</span>
+                </a>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="item-image">
+                            <img class="product-image" src="${pdict.product.images.small[0].url}"
+                                alt="${pdict.product.images.small[0].url}" title="${pdict.product.productName}">
+                        </div>
+                    </div>
+                    <div class="col-sm-10">
+                        <h4>${pdict.product.productName}</h4>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="headings">${Resource.msg('lable.ship.to', 'checkout', null)}</div>
+                    </div>
+                    <div class="col-sm-10">
+                        ${pdict.defaultAddress && pdict.defaultAddress.fullName}
+                        <div class="ship-to-block">
+                            ${pdict.defaultAddress && pdict.defaultAddress.address1},
+                            <isif condition="${pdict.defaultAddress && pdict.defaultAddress.address2}">
+                                ${pdict.defaultAddress && pdict.defaultAddress.address2},
+                            </isif>
+                            ${pdict.defaultAddress && pdict.defaultAddress.city},
+                            <isif condition="${pdict.defaultAddress && pdict.defaultAddress.stateCode && pdict.defaultAddress.stateCode !== 'N/A'}">
+                                ${pdict.defaultAddress.stateCode},
+                            </isif>
+                            <isif condition="${pdict.defaultAddress && pdict.defaultAddress.postalCode && pdict.defaultAddress.postalCode !== 'N/A'}">
+                                ${pdict.defaultAddress.postalCode},
+                            </isif>
+                            ${pdict.defaultAddress && pdict.defaultAddress.countryCode.value}
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="headings">${Resource.msg('lable.pay.with', 'checkout', null)}</div>
+                    </div>
+                    <div class="col-sm-10">
+                        <div class="paywithblock">
+                        <isif condition="${paymentProvider == 'braintree'}">
+                            ${pdict.defaultPaymentInstrument.paymentMethod}
+                            <isif condition="${pdict.defaultPaymentInstrument && pdict.defaultPaymentInstrument.paymentMethod == 'CREDIT_CARD'}">
+                                ${pdict.defaultPaymentInstrument.creditCardType}
+                                ${pdict.defaultPaymentInstrument.creditCardNumber}
+                            <iselseif condition="${pdict.defaultPaymentInstrument && pdict.defaultPaymentInstrument.paymentMethod == 'PayPal'}">
+                                - ${pdict.defaultPaymentInstrument.custom.braintreePaypalAccountEmail}
+                            </isif>
+                        <iselseif condition="${pdict.defaultPaymentInstrument && paymentProvider == 'stripe'}" />
+                            ${pdict.defaultPaymentInstrument.creditCardHolder}
+                            ${pdict.defaultPaymentInstrument.creditCardType}
+                            ${pdict.defaultPaymentInstrument.creditCardNumber}
+                        </isif>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="headings">${Resource.msg('label.total.price', 'cart', null)}</div>
+                    </div>
+                    <div class="col-sm-10">
+                        <div class="paywithblock">
+                            ${pdict.formattedTotal}
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                </div>
+            </div>
+            <div class="ml-3 mb-3 mt-1">
+                 ${Resource.msg('label.buynow.Policy.text', 'common', null)}
+            </div>
+            <div class="modal-footer">
+                <a href="${URLUtils.url('BuyNow-Cancel')}" class="btn btn-primary buynow-close">
+                    ${Resource.msg('button.close', 'search', null)}
+                </a>
+                <isif condition="${paymentProvider == 'stripe'}">
+                    <button type="submit" class="btn btn-primary buynow-placeorder-stripePayment" value="${URLUtils.https('StripePayments-CardPaymentSubmitOrder')}">
+                        ${Resource.msg('button.place.order', 'checkout', null)}
+                    </button>
+                <iselse/>
+                    <a href="${URLUtils.url('BuyNow-PlaceOrder')}" class="btn btn-primary buynow-placeorder">
+                        ${Resource.msg('button.place.order', 'checkout', null)}
+                    </a>
+                </isif>
+            </div>
+        </div>
+    </div>
+</div>

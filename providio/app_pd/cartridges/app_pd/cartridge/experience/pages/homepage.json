@@ -1,0 +1,10 @@
+{
+    "name": "Homepage",
+    "description": "Our homepage layout",
+    "region_definitions": [
+        {
+            "id": "main",
+            "name": "Main region"
+        }
+    ]
+}

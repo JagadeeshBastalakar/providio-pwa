@@ -1,0 +1,146 @@
+@import "~base/account/account";
+@import "../variables";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins/breakpoints";
+
+.account-image {
+    background-image: url(../../images/account.jpg);
+}
+
+.account-header {
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.card-header, .card-footer , .fulfillment-status-row  {
+    a:not(.btn) {
+        color: var(--color-blue) !important;
+        text-decoration: underline;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+.error-messaging {
+    z-index: 99;
+}
+
+.my-account {
+    a {
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.account-wishlist-item  {
+    .col-2 {
+        text-align: right;
+    }
+
+    .line-item-attributes {
+        font-size: 1rem;
+    }
+
+}
+
+.payment-method-braintree .form-group {
+    margin-bottom: 1rem;
+}
+
+.payment-method-braintree .error {
+    min-height: 0.5em!important;
+}
+
+.custom-account--page {
+    &.container {
+        @include media-breakpoint-up(lg) {
+            max-width: 62.5rem;
+        }
+    }
+
+    .account-page-title {
+        font-size: 2rem;
+        margin-top: 2rem;
+        margin-bottom: 0;
+    }
+
+    .account-header {
+        h2 {
+            font-size: 1.5rem;
+        }
+    }
+
+    .profile-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .card {
+        background: $grey2;
+        border-radius: 8px;
+        border: 0;
+
+        .card-header,
+        .card-footer {
+            background: $grey2;
+            border: 0;
+
+             > a.btn {
+                text-decoration: none;
+             }
+        }
+
+        .card-header {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .card-footer {
+            border-bottom-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+        }
+    }
+
+    .remove-address {
+        &.btn-light {
+            background: $grey2;
+            border-bottom-right-radius: 8px;
+        }
+    }
+
+    .address-list {
+        .card {
+            min-height: 15rem;
+        }
+    }
+}
+
+.myaccount-braintree {
+    z-index: 9;
+
+    .card {
+        border: 1px solid rgba(0,0,0,.125) !important;
+        padding: 1.25rem;
+    }
+
+    .custom-btn button {
+        background-color: transparent;
+        color: black !important;
+        text-decoration: underline !important;
+    }
+}
+
+.add-paypal-account {
+    width: 76px;
+    height: 30px;
+    margin: 0 auto;
+}

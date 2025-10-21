@@ -1,0 +1,535 @@
+<?xml version="1.0"?>
+
+<form xmlns="http://www.demandware.com/xml/form/2008-04-19">
+	<field formid="stateCode" label="label.input.stateus" type="string" mandatory="true" binding="stateCode" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeUS" label="label.input.stateus" type="string" mandatory="true" binding="stateCodeUS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCA" label="label.input.stateca" type="string" mandatory="true" binding="stateCodeCA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGB" label="label.input.stategb" type="string" mandatory="true" binding="stateCodeGB" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAU" label="label.input.stateau" type="string" mandatory="true" binding="stateCodeAU" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNZ" label="label.input.statenz" type="string" mandatory="true" binding="stateCodeNZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeFR" label="label.input.statefr" type="string" mandatory="true" binding="stateCodeFR" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCN" label="label.input.statecn" type="string" mandatory="true" binding="stateCodeCN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeJP" label="label.input.statejp" type="string" mandatory="true" binding="stateCodeJP" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeIT" label="label.input.stateit" type="string" mandatory="true" binding="stateCodeIT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDE" type="string" mandatory="true" binding="stateCodeDE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeEG" label="label.input.stateeg" type="string" mandatory="true" binding="stateCodeEG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeIE" label="label.input.stateie" type="string" mandatory="true" binding="stateCodeIE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodePT" label="label.input.statept" type="string" mandatory="true" binding="stateCodePT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeRO" label="label.input.statero" type="string" mandatory="true" binding="stateCodeRO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeES" label="label.input.statees" type="string" mandatory="true" binding="stateCodeES" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAX" type="string" mandatory="true" binding="stateCodeAX" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAL" type="string" mandatory="true" binding="stateCodeAL" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeEH" type="string" mandatory="true" binding="stateCodeEH" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDZ" type="string" mandatory="true" binding="stateCodeDZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAD" type="string" mandatory="true" binding="stateCodeAD" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAO" type="string" mandatory="true" binding="stateCodeAO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAI" type="string" mandatory="true" binding="stateCodeAI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAG" type="string" mandatory="true" binding="stateCodeAG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAW" type="string" mandatory="true" binding="stateCodeAw" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeAT" type="string" mandatory="true" binding="stateCodeAT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBB" type="string" mandatory="true" binding="stateCodeBB" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBE" type="string" mandatory="true" binding="stateCodeBE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBZ" type="string" mandatory="true" binding="stateCodeBZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBJ" type="string" mandatory="true" binding="stateCodeBJ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBM" type="string" mandatory="true" binding="stateCodeBM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBA" type="string" mandatory="true" binding="stateCodeBA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeVG" type="string" mandatory="true" binding="stateCodeVG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBG" type="string" mandatory="true" binding="stateCodeBG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBF" type="string" mandatory="true" binding="stateCodeBF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBI" type="string" mandatory="true" binding="stateCodeBI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCM" type="string" mandatory="true" binding="stateCodeCM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCV" type="string" mandatory="true" binding="stateCodeCV" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBQ" type="string" mandatory="true" binding="stateCodeBQ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCG" type="string" mandatory="true" binding="stateCodeCG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCD" type="string" mandatory="true" binding="stateCodeCD" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeHR" type="string" mandatory="true" binding="stateCodeHR" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCW" type="string" mandatory="true" binding="stateCodeCW" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCZ" type="string" mandatory="true" binding="stateCodeCZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDK" type="string" mandatory="true" binding="stateCodeDK" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDJ" type="string" mandatory="true" binding="stateCodeDJ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDM" type="string" mandatory="true" binding="stateCodeDM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeDO" type="string" mandatory="true" binding="stateCodeDO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeER" type="string" mandatory="true" binding="stateCodeER" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSZ" type="string" mandatory="true" binding="stateCodeSZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeET" type="string" mandatory="true" binding="stateCodeET" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeFK" type="string" mandatory="true" binding="stateCodeFK" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeFO" type="string" mandatory="true" binding="stateCodeFO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeFI" type="string" mandatory="true" binding="stateCodeFI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodePF" type="string" mandatory="true" binding="stateCodePF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGA" type="string" mandatory="true" binding="stateCodeGA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGM" type="string" mandatory="true" binding="stateCodeGM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGI" type="string" mandatory="true" binding="stateCodeGI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGR" type="string" mandatory="true" binding="stateCodeGR" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGL" type="string" mandatory="true" binding="stateCodeGL" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGD" type="string" mandatory="true" binding="stateCodeGD" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGP" type="string" mandatory="true" binding="stateCodeGP" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGG" type="string" mandatory="true" binding="stateCodeGG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGN" type="string" mandatory="true" binding="stateCodeGN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGW" type="string" mandatory="true" binding="stateCodeGW" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGY" type="string" mandatory="true" binding="stateCodeGY" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeHU" type="string" mandatory="true" binding="stateCodeHU" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeIN" type="string" mandatory="true" binding="stateCodeIN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeIS" type="string" mandatory="true" binding="stateCodeIS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeIM" type="string" mandatory="true" binding="stateCodeIM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeJM" type="string" mandatory="true" binding="stateCodeJM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeJE" type="string" mandatory="true" binding="stateCodeJE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeKE" type="string" mandatory="true" binding="stateCodeKE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLV" type="string" mandatory="true" binding="stateCodeLV" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLY" type="string" mandatory="true" binding="stateCodeLY" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLI" type="string" mandatory="true" binding="stateCodeLI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLT" type="string" mandatory="true" binding="stateCodeLT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLU" type="string" mandatory="true" binding="stateCodeLU" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMG" type="string" mandatory="true" binding="stateCodeMG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMW" type="string" mandatory="true" binding="stateCodeMW" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeML" type="string" mandatory="true" binding="stateCodeML" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMT" type="string" mandatory="true" binding="stateCodeMT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMQ" type="string" mandatory="true" binding="stateCodeMQ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMD" type="string" mandatory="true" binding="stateCodeMD" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMC" type="string" mandatory="true" binding="stateCodeMC" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeME" type="string" mandatory="true" binding="stateCodeME" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMS" type="string" mandatory="true" binding="stateCodeMS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMA" type="string" mandatory="true" binding="stateCodeMA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMZ" type="string" mandatory="true" binding="stateCodeMZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNA" type="string" mandatory="true" binding="stateCodeNA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNL" type="string" mandatory="true" binding="stateCodeNL" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNC" type="string" mandatory="true" binding="stateCodeNC" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNE" type="string" mandatory="true" binding="stateCodeNE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNF" type="string" mandatory="true" binding="stateCodeNF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMK" type="string" mandatory="true" binding="stateCodeMK" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeNO" type="string" mandatory="true" binding="stateCodeNO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodePN" type="string" mandatory="true" binding="stateCodePN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodePL" type="string" mandatory="true" binding="stateCodePL" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeRE" type="string" mandatory="true" binding="stateCodeRE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeRW" type="string" mandatory="true" binding="stateCodeRW" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeWS" type="string" mandatory="true" binding="stateCodeWS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSM" type="string" mandatory="true" binding="stateCodeSM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeST" type="string" mandatory="true" binding="stateCodeST" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSN" type="string" mandatory="true" binding="stateCodeSN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeRS" type="string" mandatory="true" binding="stateCodeRS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSI" type="string" mandatory="true" binding="stateCodeSI" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSO" type="string" mandatory="true" binding="stateCodeSO" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeGS" type="string" mandatory="true" binding="stateCodeGS" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeBL" type="string" mandatory="true" binding="stateCodeBL" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeKN" type="string" mandatory="true" binding="stateCodeKN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeLC" type="string" mandatory="true" binding="stateCodeLC" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeMF" type="string" mandatory="true" binding="stateCodeMF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodePM" type="string" mandatory="true" binding="stateCodePM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeVC" type="string" mandatory="true" binding="stateCodeVC" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSR" type="string" mandatory="true" binding="stateCodeSR" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSJ" type="string" mandatory="true" binding="stateCodeSJ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSE" type="string" mandatory="true" binding="stateCodeSE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCH" type="string" mandatory="true" binding="stateCodeCH" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTZ" type="string" mandatory="true" binding="stateCodeTZ" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTF" type="string" mandatory="true" binding="stateCodeTF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTG" type="string" mandatory="true" binding="stateCodeTG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTT" type="string" mandatory="true" binding="stateCodeTT" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTN" type="string" mandatory="true" binding="stateCodeTN" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeTV" type="string" mandatory="true" binding="stateCodeTV" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeUM" type="string" mandatory="true" binding="stateCodeUM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeUG" type="string" mandatory="true" binding="stateCodeUG" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeUA" type="string" mandatory="true" binding="stateCodeUA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeVA" type="string" mandatory="true" binding="stateCodeVA" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeWF" type="string" mandatory="true" binding="stateCodeWF" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeZM" type="string" mandatory="true" binding="stateCodeZM" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeCY" type="string" mandatory="true" binding="stateCodeCY" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeSK" type="string" mandatory="true" binding="stateCodeSK" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+
+	<field formid="stateCodeEE" type="string" mandatory="true" binding="stateCodeEE" missing-error="address.state.missing" value-error="address.field.invalid" parse-error="error.message.required">
+		<options optionid-binding="ID" value-binding="name" label-binding="ID" />
+	</field>
+</form>

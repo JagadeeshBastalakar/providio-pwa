@@ -1,0 +1,34 @@
+{
+	"viewTypeMapping": {
+		"hi-res": "large",
+		"medium": "large",
+		"small": "large",
+		"large": "large",
+		"pdp": "large"
+	},
+	"hi-res": {
+		"scaleWidth": 1000,
+		"scaleHeight": 1000,
+		"scaleMode": "fit"
+	},
+	"pdp": {
+		"scaleWidth": 600,
+		"scaleHeight": 600,
+		"scaleMode": "fit"
+	},
+	"medium": {
+		"scaleWidth": 300,
+		"scaleHeight": 300,
+		"scaleMode": "fit"
+	},
+	"small": {
+		"scaleWidth": 100,
+		"scaleHeight": 100,
+		"scaleMode": "fit"
+	},
+	"missingImages": {
+		"large": "images/noimagelarge.png",
+		"medium": "images/noimagemedium.png",
+		"small": "images/noimagesmall.png"
+	}
+}

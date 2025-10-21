@@ -1,0 +1,14 @@
+<isset name="product" value="${typeof product === 'undefined' || empty(product) ? pdict.product : product}" scope="page" />
+<isif condition="${product.promotions}">
+    <isloop items="${product.promotions}" var="promotion" status="promdet">
+        <isif condition="${promotion.calloutMsg != ''}">
+            <div class="row collapsible-promotions">
+                <div class="col-12 pdp-promotion-block" data-pmid="${promotion.id}" data-pmName="${promotion.name}">
+                    <button type="button" class="title callout btn text-left btn-block pdp-promotion">
+                        <isprint value="${promotion.calloutMsg}" encoding="off" />
+                    </button>
+                </div>
+            </div>
+        </isif>
+    </isloop>
+</isif>

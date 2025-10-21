@@ -1,0 +1,192 @@
+<isscript>
+    var assets = require('*/cartridge/scripts/assets');
+    assets.addJs('/js/productDetail.js');
+    assets.addCss('/css/product/detail.css');
+</isscript>
+
+<isset name="product" value="${pdict.product}" scope="page" />
+<isset name="isQuickView" value="${false}" scope="page" />
+<isset name="isProductSet" value="${pdict.product.productType === 'set'}" scope="page" />
+<isset name="gaData" value="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('isGoogleAnalyticsEnabled') ? JSON.stringify(require('*/cartridge/scripts/ga/helper').getProductDetails(product, false, 1)) : ''}" scope="page" />
+
+<isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('Listrak_Cartridge_Enabled')}">
+    <isinclude url="${URLUtils.https('ltkActivityTracking-TrackRequest', 'pid', product.id)}"/>
+</isif>
+
+<isobject object="${product.raw}" view="detail" />
+    <div class="container-fluid product-detail product-wrapper pt-3" data-pid="${product.id}"  data-gtmdata="${gaData}">
+
+        <iscomment> Mobile top breacrumb content </iscomment>
+        <div class="row d-block d-md-none">
+            <div class="col-12 product-breadcrumb">
+                <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+            </div>
+            <div class="col-12 product-number">
+                <isinclude template="product/components/productNumber" />
+            </div>
+            <div class="col-12">
+                <h1 class="product-name">${product.productName}</h1>
+            </div>
+        </div>
+
+        <iscomment> Desktop top breacrumb content</iscomment>
+        <div class="container d-none d-md-block">
+            <div class="row">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <!--Breadcrumbs-->
+                        <div class="product-breadcrumb col-12 col-sm-8">
+                            <isinclude template="components/breadcrumbs/pageBreadcrumbs" />
+                        </div>
+
+                        <!-- Product Number -->
+                        <div class="col-12 col-md-4 col-xl-3">
+                            <div class="product-number d-flex align-items-center ">
+                                <isinclude template="product/components/productNumber" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-sm-8">
+                        <!-- Product Images Carousel -->
+                        <isinclude template="product/components/imageCarousel" />
+                    </div>
+
+                    <div class="col-12 col-md-4 col-xl-3">
+                        <!-- Product Name -->
+                        <div class="row">
+                            <div class="col">
+                                <h1 class="product-name hidden-sm-down">${product.productName}</h1>
+                            </div>
+                        </div>
+                        <!-- videoly video -->
+                        <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('videoProvider') == 'videoly'}">
+                            <div class="row">
+                                <div class="col">
+                                    <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('videolyEnabled')}">
+                                        <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('isDisplayVideolyUnderProductName')}">
+                                            <div id="videoly-videobox-placeholder"></div>
+                                        </isif>
+                                        <div id="videoly-product-title" style="display:none;">${product.productName}</div>
+                                        <div id="videoly-product-id" style="display:none;">${product.id}</div>
+                                        <div id="videoly-product-sku" style="display:none;">${product.id}</div>
+                                        <div id="videoly-product-brand" style="display:none;">${!empty(product.brand) ? product.brand : ''}</div>
+                                    </isif>
+                                </div>
+                            </div>
+                        </isif>
+
+                        <div class="product-price-rating clearfix">
+                            <isinclude template="product/components/pidRating" />
+                        </div>
+
+                        <hr>
+
+                        <div class="attributes px-0">
+                            <!-- write review section -->
+                            <div class="pr-custom-write-review">
+                                <div id="pr-reviewsnippet"></div>
+                            </div>
+
+                            <!-- Attributes and Quantity -->
+                            <isinclude template="product/components/mainAttributes" />
+
+                            <isset name="isBundle" value="${false}" scope="page" />
+                            <isset name="loopState" value="{count: 1}" scope="page" />
+                            <isloop items="${product.variationAttributes}" var="attr" status="attributeStatus">
+                                <div data-attr="${attr.id}">
+                                    <isinclude template="product/components/variationAttribute" />
+                                </div>
+                            </isloop>
+
+                            <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('subscriptionProvider') == 'ordergroove'}">
+                                <isinclude template="product/components/ogsubscriptionoptions" />
+                            </isif>
+
+                            <div class="simple-quantity">
+                                <isinclude template="product/components/quantity" />
+                            </div>
+
+                            <!-- Product Availability -->
+                            <isinclude template="product/components/productAvailability" />
+
+                            <div class="product-options">
+                                <isif condition="${product.options && product.options.length > 0}">
+                                    <isinclude template="product/components/options" />
+                                </isif>
+                            </div>
+
+                            <!-- Applicable Promotions -->
+                            <div class="row">
+                                <div class="col-12 promotions">
+                                    <isinclude template="product/components/promotions" />
+                                </div>
+                            </div>
+
+                            <div class="prices-add-to-cart-actions">
+                                <!-- Cart and [Optionally] Apple Pay -->
+                                <isinclude template="product/components/addToCartProduct" />
+                            </div>
+
+                            <isif condition="${dw.system.Site.getCurrent().getCustomPreferenceValue('bnplProvider') == 'affirm' && dw.system.Site.getCurrent().getCustomPreferenceValue('AffirmOnline')}">
+                                <isinclude template="util/affirmModule"/>
+                                <isaffirmpromo context="pdp" fpname="${require('*/cartridge/scripts/utils/affirmUtils').getFPNameForPDP(product)}">
+                            </isif>
+
+                            <!-- Social Sharing Icons -->
+                            <div class="row">
+                                <isinclude template="product/components/socialIcons" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <isslot id="cts-recommendations-m" description="Complete the set products" context="global" context-object="${pdict.product.raw}" />
+        </div>
+
+        <isset name="loopState" value="{count: 1}" scope="page" />
+        <isinclude template="product/components/descriptionAndDetails" />
+
+        <div class="recommendations">
+            <isslot id="product-recommendations-m" description="Recommended products" context="global" context-object="${pdict.product.raw}" />
+        </div>
+
+        <!-- Marketing cloud personalized recommendations -->
+        <div class="marketing-product-recommendation">
+            <div class="col-12">
+                <isslot id="personalization-article-recommendation" context="global" description="Personalization Article Recommendation" />
+            </div>
+        </div>
+
+        <!-- Display review section -->
+        <div class="pr-custom-review-display">
+            <div id="pr-reviewdisplay"></div>
+        </div>
+
+        <isif condition="${require('dw/system/Site').getCurrent().getCustomPreferenceValue('powerReviewsQAFeatureEnabled')}">
+            <div class="pr-custom-question-answer">
+                <div id="pr-questiondisplay"></div>
+            </div>
+        </isif>
+    </div>
+</isobject>
+
+<iscomment>Videoly script include</iscomment>
+<isif condition="${'videolyEnabled' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom.videolyEnabled}">
+        <isprint value="${'videolyScript' in dw.system.Site.current.preferences.custom && dw.system.Site.current.preferences.custom.videolyScript}" encoding="off" />
+</isif>
+
+<isif condition="${customer.authenticated}">
+    <div class="buynowpoupwindow" id="buynowpoupwindow"></div>
+</isif>
+
+<isinclude template="experience/components/dynamic/backtotop/backtotop" />

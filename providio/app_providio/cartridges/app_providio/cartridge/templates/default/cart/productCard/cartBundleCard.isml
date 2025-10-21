@@ -1,0 +1,49 @@
+<div class="card product-info uuid-${lineItem.UUID}">
+    <!--- name and remove buttons --->
+    <isinclude template="cart/productCard/cartProductCardHeader" />
+
+    <div class="bundle-includes"><isprint value="${Resource.msg('msg.bundle.includes','cart',null)}" encoding="on" /></div>
+
+    <!--- individual bundled line items --->
+    <isinclude template="cart/productCard/cartProductCardBundledItems" />
+
+    <div class="clearfix"><hr class="line-item-divider"></div>
+    <div class="row bundle-card-footer">
+        <div class="col-lg-5 d-flex flex-column justify-content-lg-center bundle-misc">
+            <div class="line-item-availability availability-${lineItem.UUID}">
+                <isloop items="${lineItem.availability.messages}" var="message">
+                    <isprint value="${message}" encoding="on" />
+                </isloop>
+                <isif condition="${lineItem.availability.inStockDate}">
+                    <div class="line-item-instock-date">
+                        <isprint value="${lineItem.availability.inStockDate}" encoding="on" />
+                    </div>
+                </isif>
+            </div>
+            <div class="d-flex align-items-center">
+                <div class="product-move">
+                    <a href="${URLUtils.url('Wishlist-AddProduct')}" class="move d-flex align-items-center"
+                        data-pid="${lineItem.id}"
+                        data-name="${lineItem.productName}"
+                        data-action="${URLUtils.url('Cart-RemoveProductLineItem')}"
+                        data-uuid="${lineItem.UUID}"
+                        data-login="${URLUtils.url('Wishlist-Show')}"
+                        title="${Resource.msg('link.move.to.wishlist', 'cart', null)}"><isprint value="${Resource.msg('link.move.to.wishlist', 'cart', null)}" encoding="on" /></a>
+                </div>
+            </div>
+        </div>
+
+        <isinclude template="cart/productCard/cartProductCardProductPrice" />
+
+        <isif condition="${!lineItem.isBonusProductLineItem}"/>
+            <div class="hidden-md-down custom-delete">
+                <isinclude template="components/deleteButton" />
+            </div>
+        </isif>
+    </div>
+
+    <isset name="enableStorePickUp" value="${pdict.enableStorePickUp  || require('dw/system/Site').getCurrent().getCustomPreferenceValue('enableStorePickUp')}" scope="pdict"/>
+    <isif condition="${pdict.enableStorePickUp}">
+        <isinclude template="cart/deliveryOptions"/>
+    </isif>
+</div>

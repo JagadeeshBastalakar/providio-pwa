@@ -1,0 +1,22 @@
+<isdecorate template="common/layout/page">
+    <isset name="notFoundCallout" value="${require('dw/content/ContentMgr').getContent('404-callout')}" scope="page" />
+
+    <isif condition="${notFoundCallout && notFoundCallout.online}">
+        <isprint value="${notFoundCallout.custom.body}" encoding="off"/>
+    <iselse/>
+        <div class="hero slant-down error-hero">
+            <h1 class="page-title">${Resource.msg('heading.error.general', 'error', null)}</h1>
+        </div>
+        <div class="container">        
+            <h2 class='text-center error-message'>${Resource.msg('message.page.not.found', 'error', null)}</h2>
+            <div class="row">
+                <div class="col-sm-6 offset-sm-3">
+                    <a href="${URLUtils.url('Home-Show')}" class="btn btn-primary btn-block error continue-shopping" role="button" aria-pressed="true">
+                        ${Resource.msg('button.continue.shopping', 'confirmation', null)}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </isif>
+
+</isdecorate>

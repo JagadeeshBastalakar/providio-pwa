@@ -1,0 +1,12 @@
+{
+    "hooks": [
+        {
+            "name": "app.payment.processor.google_pay",
+            "script": "./cartridge/scripts/hooks/payment/processor/GOOGLE_PAYMENT"
+        },
+        {
+            "name": "app.payment.google_pay",
+            "script": "./cartridge/scripts/hooks/payment/processor/GOOGLE_PAYMENT"
+        }
+     ]
+ }

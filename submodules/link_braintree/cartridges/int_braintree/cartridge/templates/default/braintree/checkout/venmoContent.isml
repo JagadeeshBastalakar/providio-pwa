@@ -1,0 +1,55 @@
+<isset name="braintreeVenmoPaymentMethodNonce" value="${pdict.braintree.venmoConfig.braintreePaymentMethodNonce}" scope="page" />
+<isset name="braintreeVenmoUserId" value="${pdict.braintree.venmoConfig.braintreeVenmoUserId || 'Venmo'}" scope="page" />
+<isset name="isSessionAccount" value="${!!braintreeVenmoPaymentMethodNonce}" scope="page" />
+
+<div class="tab-pane venmo-content js_braintree_venmoContent" id="venmo-content" role="tabpanel" data-paypal-is-hide-continue-button="${pdict.braintree.venmoConfig.isNeedHideContinueButton}" data-braintree-config="${JSON.stringify(pdict.braintree.venmoButtonConfig)}">
+    <fieldset class="payment-form-fields">
+        <input type="hidden" class="form-control" name="isBraintree" value="true" disabled="disabled" />
+        <input type="hidden" class="form-control" name="${pdict.forms.billingForm.paymentMethod.htmlName}" value="Venmo" />
+
+        <div class="form-group js_braintree_used_venmo_account ${!empty(pdict.braintree.venmoConfig.customerVenmoPaymentInstruments) || !empty(braintreeVenmoPaymentMethodNonce) ? '' : 'used-venmo-account-hide'}">    
+            <label class="form-control-label" for="braintreeVenmoAccountsList">${Resource.msg('braintree.checkout.venmoaccountlist.label','locale',null)}</label>
+            <select name="braintreeVenmoAccountList" id="braintreeVenmoAccountsList" class="form-control"  data-customer-authenticated="${customer.authenticated}">
+                
+                <option id="newVenmoAccount" value="newaccount" <isif condition="${pdict.braintree.venmoConfig.newAccountSelected && !isSessionAccount}">'selected="selected"'</isif>>${Resource.msg('braintree.checkout.venmoaccountlist.newaccount','locale',null)}</option>
+                
+                <option id="sessionVenmoAccount"
+                        value="${braintreeVenmoUserId}"
+                        class="form-account ${isSessionAccount ? '' : 'used-venmo-account-hide'}"
+                        data-nonce="${braintreeVenmoPaymentMethodNonce}"
+                        ${isSessionAccount ? 'selected="selected"' : ''}
+                >
+                    ${Resource.msgf('braintree.checkout.venmoaccountlist.option', 'locale', null, braintreeVenmoUserId)}
+                </option>
+
+                <isif condition="${customer.authenticated && !empty(pdict.braintree.venmoConfig.customerVenmoPaymentInstruments)}">
+                    <isloop items="${pdict.braintree.venmoConfig.customerVenmoPaymentInstruments}" var="instrument">
+                        <option value="${instrument.UUID}" data-default="${instrument.custom.braintreeDefaultCard}" data-id="${instrument.UUID}" <isif condition="${instrument.custom.braintreeDefaultCard && !isSessionAccount}">selected="selected" </isif>>
+                            ${Resource.msgf('braintree.checkout.venmoaccountlist.option', 'locale', null, instrument.custom.braintreeVenmoUserId)}
+                        </option>
+                    </isloop>
+                </isif>
+            </select>
+        </div>
+
+        <input id="braintreeVenmoUserId" type="hidden" name="braintreeVenmoUserId" value="${braintreeVenmoUserId}"/>
+
+        <div class="braintree-billingpage-venmo-buttons-wrap js_braintree_venmoButtonsWrap">
+            <div class="braintree-billingpage-venmo-button-wrap">
+                <div class="braintree-billingpage-venmo-button js_braintree_venmo_button" data-is-valid-stage="false" data-braintree-config="${JSON.stringify(pdict.braintree.venmoButtonConfig)}" data-is-hide-venmo-button="${pdict.braintree.venmoConfig.isNeedHideVenmoButton}">
+                </div>
+            </div>
+        </div>
+
+        <isif condition="${customer.authenticated && pdict.braintree.prefs.vaultMode}">
+            <div id="braintreeSaveVenmoAccountContainer" class="form-group custom-control custom-checkbox">
+                <input class="custom-control-input" name="braintreeSaveVenmoAccount" id="braintreeSaveVenmoAccount" type="checkbox" checked="checked" value="true" />
+                <label class="custom-control-label" for="braintreeSaveVenmoAccount"><span>${Resource.msg('braintree.checkout.venmo.saveaccount', 'locale', null)}</span></label>
+            </div>
+        </isif>
+
+        <input type="hidden" id="braintreeVenmoNonce" name="braintreeVenmoNonce" value="${braintreeVenmoPaymentMethodNonce}"/>
+        <input type="hidden" id="braintreeVenmoDeviceData" name="braintreeVenmoRiskData" value=""/>
+        <input type="hidden" id="braintreeVenmoBilling" name="braintreeVenmoBilling"/>
+    </fieldset>
+</div>
